@@ -11,5 +11,7 @@ link: "https://slot.meteucar.com"
 linkLabel:
   tr: "Uygulamayı aç"
   en: "Open app"
+image: "../../assets/projects/slot.png"
+imagePosition: "center 28%"
 order: 1
 ---

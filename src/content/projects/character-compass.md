@@ -11,5 +11,7 @@ link: "https://compass.meteucar.com"
 linkLabel:
   tr: "Uygulamayı aç"
   en: "Open app"
+image: "../../assets/projects/compass.png"
+imagePosition: "left center"
 order: 2
 ---

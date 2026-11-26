@@ -14,5 +14,8 @@ linkLabel:
 badge:
   tr: "açık kaynak"
   en: "open source"
+image: "../../assets/projects/deskhub.png"
+imageFit: "contain"
+imageBg: "#FFFFFF"
 order: 3
 ---
