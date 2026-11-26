@@ -13,9 +13,9 @@ export const defaultLang: Lang = 'tr';
 
 const tr = {
   // ---------- meta ----------
-  'meta.title': 'Mete Uçar — Full-stack Developer',
+  'meta.title': 'Mete Uçar — Frontend Developer',
   'meta.description':
-    'Mete Uçar — kurumsal sigorta ürünleri üzerine çalışan mid-level Full-stack developer. React, TypeScript, MUI, React Hook Form, Zod.',
+    'Mete Uçar — kurumsal web uygulamaları geliştiren, 3 yıllık deneyimli Frontend Developer. React, TypeScript, MUI, React Hook Form, Zod, Spring Boot.',
   'meta.404.title': 'Sayfa bulunamadı — Mete Uçar',
   'meta.404.description':
     'Aradığınız sayfa bulunamadı. Ana sayfaya dönebilir veya doğrudan iletişime geçebilirsiniz.',
@@ -42,9 +42,9 @@ const tr = {
   'hero.line2': 'güvenilir sistemlere',
   'hero.line3': 'dönüştürüyorum.',
   'hero.sub':
-    "32Bit bünyesinde kurumsal sigorta ürünleri geliştiren bir full-stack developer'ım; React ve TypeScript ile tip güvenli arayüzler, Java ve Spring Boot ile bunları besleyen servisler kuruyorum.",
+    "32Bit'te Allianz Türkiye'nin bankasürans ve acente kampanya platformlarını geliştiren bir frontend developer'ım; React ve TypeScript ile ölçeklenebilir arayüzler kuruyor, gerektiğinde Java ve Spring Boot ile arkasındaki servisleri de yazıyorum.",
   'hero.cta.primary': 'İletişime geç',
-  'hero.byline.role': 'Full-stack developer',
+  'hero.byline.role': 'Frontend developer',
   'hero.cv.label': 'CV indir (PDF)',
   'hero.photo.alt': 'Mete Uçar',
 
@@ -57,30 +57,36 @@ const tr = {
   // ---------- hakkimda ----------
   'about.title': 'Hakkımda',
   'about.p1':
-    "32Bit'te full-stack developer olarak enterprise ölçekli sigorta ürünleri geliştiriyorum. İşimin çoğu, karmaşık iş kurallarını — prim hesaplamalarından çok adımlı başvuru akışlarına kadar — güvenilir, tip güvenli arayüzlere dönüştürmekten oluşuyor. React ve TypeScript'i temel alıyor, React Hook Form ve Zod ile form mimarilerini uçtan uca kurguluyor, Material UI üzerinde kurumsal tasarım sistemlerine sadık kalarak üretim yapıyorum.",
+    "3 yıldır kurumsal ölçekte web uygulamaları geliştiren bir frontend developer'ım. Eylül 2023'ten beri 32Bit'te, Allianz Türkiye'nin bankasürans komisyon yönetimi ve acente kampanya platformları üzerinde çalışıyorum. React, TypeScript ve ölçeklenebilir frontend mimarisi üzerine uzmanlaşıyor; temiz, sürdürülebilir ve ekibin rahatça devralabileceği kod yazmaya odaklanıyorum.",
   'about.p2':
-    "Bir ürünü uçtan uca düşünmeyi seviyorum: React ve TypeScript ile arayüzü kurarken, Java ve Spring Boot ile arkasındaki servisleri de yazıyor, gerektiğinde tasarımı kendim kurguluyorum. Bu, bir işi 'sadece verilen tasarımı koda dökmek' olarak değil, problemin bütününü — veri modelinden son kullanıcının gördüğü ekrana kadar — sahiplenmek olarak görmemi sağlıyor. Beni motive eden şey; hatanın maliyetinin yüksek olduğu sistemlerde sade ve öngörülebilir çözümler kurabilmek.",
+    "Bir ürünü uçtan uca düşünmeyi seviyorum: arayüzü React ve TypeScript ile kurarken, raporlama ve kampanya modüllerinin arkasındaki REST servislerini de Java ve Spring Boot ile yazıyorum. Ekipte kurduğum React Hook Form + Zod form katmanı ortak standart haline geldi; yapay zekâ destekli geliştirme akışımızı — bilgi tabanı ve konvansiyon dosyasıyla — da ben kurup iç oturumlarla ekibe tanıttım. Beni motive eden şey, hatanın maliyetinin yüksek olduğu sistemlerde sade ve öngörülebilir çözümler kurabilmek.",
   'about.facts.company.label': 'şirket',
-  'about.facts.company.value': '32Bit',
+  'about.facts.company.value': '32Bit · Eyl 2023 – günümüz',
   'about.facts.field.label': 'alan',
-  'about.facts.field.value': 'Kurumsal sigorta ürünleri',
+  'about.facts.field.value': 'Kurumsal sigorta platformları (Allianz Türkiye)',
   'about.facts.location.label': 'konum',
-  'about.facts.location.value': 'Aydın, Türkiye · Remote',
+  'about.facts.location.value': 'İstanbul, Türkiye · Remote',
+  'about.facts.education.label': 'eğitim',
+  'about.facts.education.value': 'Sakarya Üniversitesi · Bilgisayar Mühendisliği',
 
   // ---------- ne yapiyorum ----------
   'work.title': 'Ne yapıyorum',
-  'work.card1.file': 'Form akışları',
-  'work.card1.title': 'Çok adımlı poliçe başvuru akışları',
+  'work.card1.file': 'Bankasürans platformu',
+  'work.card1.title': 'İş kuralı yoğun komisyon arayüzleri',
   'work.card1.desc':
-    'Koşullu dallanan, çok adımlı başvuru akışları kuruyorum — React Hook Form ve Zod discriminated union şemalarıyla; adım bazlı doğrulama, taslak kaydetme ve şemadan otomatik türetilen tipler işin standart parçası.',
-  'work.card2.file': 'Performans',
-  'work.card2.title': 'Gerçek zamanlı prim hesaplama ekranları',
+    "Allianz Türkiye'nin komisyon yönetim sisteminin frontend'ini sıfırdan kurdum: React/TypeScript/MUI mimarisi ve ekip standardı haline gelen React Hook Form + Zod form katmanı. Katılımcılar arasında yüzdeleri otomatik normalize eden komisyon paylaşım kuralları ve ağırlıklı performans dönemi puanlama slider'ı gibi kural ağırlıklı ekranlar geliştirdim.",
+  'work.card2.file': 'Veri tabloları',
+  'work.card2.title': 'Büyük veri setleri için grid katmanı',
   'work.card2.desc':
-    'Karmaşık iş kurallarına bağlı, alan değiştikçe anlık güncellenen hesaplama arayüzleri kuruyorum — büyük veri setleriyle performanslı çalışan MUI tablo ve form kombinasyonlarıyla.',
-  'work.card3.file': 'Tasarım sistemi',
-  'work.card3.title': 'Kurumsal form bileşen kütüphaneleri',
+    "Material React Table üzerinde server-side sayfalama, filtreleme ve sıralama yapan bir grid katmanı kurdum; büyük komisyon verileri arayüzü yavaşlatmadan gezilebiliyor.",
+  'work.card3.file': 'Kampanya yönetimi',
+  'work.card3.title': 'Acente hedef ve performans takibi',
   'work.card3.desc':
-    'Kurumsal marka kurallarına uygun, erişilebilirlik standartlarına uyumlu, farklı ekiplerin ortak kullandığı form bileşenleri kütüphaneleri kuruyorum — MUI temasını genişleterek.',
+    'Kampanya hedef ve gerçekleşme modüllerini, çift halkalı gauge görselleştirmesi ve iş kurallarını birebir yansıtan barem hesaplamalarıyla geliştiriyorum. AgentBar performans özetini CSS container query ile kompakt/geniş çift yerleşimli ve tam i18n destekli kurdum.',
+  'work.card4.file': 'Servis katmanı',
+  'work.card4.title': 'Kimlik doğrulama, API ve backend',
+  'work.card4.desc':
+    "CAS single sign-on entegrasyonunu yaptım; Axios interceptor'larıyla merkezi kimlik doğrulama, hata yönetimi ve istek yaşam döngüsü kuran bir servis katmanı tasarladım. Raporlama ve kampanya verileri için kurumsal güvenlik standartlarına uygun Spring Boot REST servisleri yazıyor, Docker/nginx dağıtımına destek veriyorum.",
 
   // ---------- projeler ----------
   'projects.title': 'Projeler',
@@ -112,7 +118,7 @@ const tr = {
   // ---------- iletisim ----------
   'contact.title': 'Birlikte çalışalım',
   'contact.intro':
-    'Kurumsal ölçekli bir ürün için full-stack desteğine mi ihtiyacınız var, yoksa sadece merhaba mı demek istiyorsunuz — yazın.',
+    'Kurumsal ölçekli bir ürün için frontend desteğine mi ihtiyacınız var, yoksa sadece merhaba mı demek istiyorsunuz — yazın.',
   'contact.info.title': 'İletişim Bilgileri',
   'contact.info.email': 'e-posta',
   'contact.info.linkedin': 'profesyonel profil',
@@ -156,9 +162,9 @@ export type UIKey = keyof typeof tr;
 
 const en: Record<UIKey, string> = {
   // ---------- meta ----------
-  'meta.title': 'Mete Uçar — Full-stack Developer',
+  'meta.title': 'Mete Uçar — Frontend Developer',
   'meta.description':
-    'Mete Uçar — mid-level full-stack developer building enterprise insurance products. React, TypeScript, MUI, React Hook Form, Zod.',
+    'Mete Uçar — Frontend Developer with 3 years of experience building enterprise web applications. React, TypeScript, MUI, React Hook Form, Zod, Spring Boot.',
   'meta.404.title': 'Page not found — Mete Uçar',
   'meta.404.description':
     "The page you're looking for doesn't exist. Head back home or get in touch directly.",
@@ -185,9 +191,9 @@ const en: Record<UIKey, string> = {
   'hero.line2': 'business rules into',
   'hero.line3': 'systems you can trust.',
   'hero.sub':
-    'A full-stack developer building enterprise insurance products at 32Bit — type-safe interfaces with React and TypeScript, backed by services I build with Java and Spring Boot.',
+    "A frontend developer at 32Bit building Allianz Turkey's bancassurance and agent campaign platforms — scalable interfaces with React and TypeScript, and the Java/Spring Boot services behind them when needed.",
   'hero.cta.primary': 'Get in touch',
-  'hero.byline.role': 'Full-stack developer',
+  'hero.byline.role': 'Frontend developer',
   'hero.cv.label': 'Download CV (PDF)',
   'hero.photo.alt': 'Mete Uçar',
 
@@ -200,30 +206,36 @@ const en: Record<UIKey, string> = {
   // ---------- hakkimda ----------
   'about.title': 'About',
   'about.p1':
-    'I build enterprise-scale insurance products as a full-stack developer at 32Bit. Most of my work is about turning complex business rules — from premium calculations to multi-step application flows — into reliable, type-safe interfaces. I build on React and TypeScript, architect forms end to end with React Hook Form and Zod, and ship on top of Material UI while staying true to enterprise design systems.',
+    "I'm a frontend developer with 3 years of professional experience building enterprise-grade web applications. Since September 2023 I've been at 32Bit, working on Allianz Turkey's bancassurance commission management and agent campaign platforms. I specialize in React, TypeScript and scalable frontend architecture, with a strong focus on clean, maintainable, team-friendly code.",
   'about.p2':
-    "I like thinking a product through end to end: building the interface with React and TypeScript while also writing the services behind it in Java and Spring Boot, and shaping the design myself when needed. It means I don't see the job as merely turning a given design into code, but as owning the whole problem — from the data model to the screen the user sees. What drives me is building simple, predictable solutions in systems where the cost of a mistake is high.",
+    "I like thinking a product through end to end: building the interface with React and TypeScript while also writing the REST services behind the reporting and campaign modules in Java and Spring Boot. The React Hook Form + Zod form layer I built became the team standard, and I set up our AI-assisted development workflow — a structured knowledge base and conventions file — and introduced it through internal sessions. What drives me is building simple, predictable solutions in systems where the cost of a mistake is high.",
   'about.facts.company.label': 'company',
-  'about.facts.company.value': '32Bit',
+  'about.facts.company.value': '32Bit · Sep 2023 – present',
   'about.facts.field.label': 'field',
-  'about.facts.field.value': 'Enterprise insurance products',
+  'about.facts.field.value': 'Enterprise insurance platforms (Allianz Turkey)',
   'about.facts.location.label': 'location',
-  'about.facts.location.value': 'Aydın, Türkiye · Remote',
+  'about.facts.location.value': 'İstanbul, Türkiye · Remote',
+  'about.facts.education.label': 'education',
+  'about.facts.education.value': 'Sakarya University · Computer Engineering',
 
   // ---------- ne yapiyorum ----------
   'work.title': 'What I do',
-  'work.card1.file': 'form flows',
-  'work.card1.title': 'Multi-step policy application flows',
+  'work.card1.file': 'bancassurance platform',
+  'work.card1.title': 'Business-rule-heavy commission interfaces',
   'work.card1.desc':
-    'I build conditionally branching, multi-step application flows — with React Hook Form and Zod discriminated-union schemas. Step-level validation, draft saving, and types auto-derived from the schema are all part of the standard setup.',
-  'work.card2.file': 'performance',
-  'work.card2.title': 'Real-time premium calculation screens',
+    "I built the frontend of Allianz Turkey's commission management system from the ground up: the React/TypeScript/MUI architecture and a React Hook Form + Zod form layer that became the team standard. I developed rule-heavy screens such as commission sharing with auto-normalizing percentage distribution across participants, and a weighted performance-period scoring slider.",
+  'work.card2.file': 'data grids',
+  'work.card2.title': 'A grid layer for large datasets',
   'work.card2.desc':
-    'I build calculation interfaces driven by complex business rules that update instantly as fields change — with MUI table and form combinations that stay performant on large datasets.',
-  'work.card3.file': 'design system',
-  'work.card3.title': 'Enterprise form component libraries',
+    'I built the data-grid layer on Material React Table with server-side pagination, filtering and sorting, so large commission datasets stay fast to browse.',
+  'work.card3.file': 'campaign management',
+  'work.card3.title': 'Agent targets and performance tracking',
   'work.card3.desc':
-    'I build shared form component libraries used across teams — aligned with corporate brand guidelines and accessibility standards — by extending the MUI theme.',
+    "I'm developing the campaign target and achievement modules with a dual-ring gauge visualization and tier-based (barem) calculations that mirror business rules exactly. I built the AgentBar performance summary with CSS container queries — a dual compact/wide layout with full i18n support.",
+  'work.card4.file': 'service layer',
+  'work.card4.title': 'Authentication, APIs and backend',
+  'work.card4.desc':
+    'I integrated CAS single sign-on and designed a service layer with Axios interceptors for centralized authentication, error handling and request lifecycle. I write Spring Boot REST services for reporting and campaign data in line with enterprise security standards, and support Docker/nginx deployment.',
 
   // ---------- projeler ----------
   'projects.title': 'Projects',
@@ -255,7 +267,7 @@ const en: Record<UIKey, string> = {
   // ---------- iletisim ----------
   'contact.title': "Let's work together",
   'contact.intro':
-    'Whether you need full-stack support for an enterprise-scale product or just want to say hello — drop me a line.',
+    'Whether you need frontend support for an enterprise-scale product or just want to say hello — drop me a line.',
   'contact.info.title': 'Contact Info',
   'contact.info.email': 'email',
   'contact.info.linkedin': 'professional profile',
