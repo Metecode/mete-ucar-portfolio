@@ -40,6 +40,8 @@ const articles = defineCollection({
     excerpt: localized(z.string()),
     readingTime: localized(z.string()),
     date: z.coerce.date(),
+    // konu etiketleri (teknoloji/alan adlari dilden bagimsiz, cevrilmez)
+    topics: z.array(z.string()).min(1),
     link: z.string(),
     featured: z.boolean(),
     order: z.number(),

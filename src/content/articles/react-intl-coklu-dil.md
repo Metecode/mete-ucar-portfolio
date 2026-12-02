@@ -9,6 +9,7 @@ readingTime:
   tr: "4 dk okuma"
   en: "4 min read"
 date: 2024-09-08
+topics: ["React", "react-intl", "i18n"]
 link: "https://medium.com/@i.meteucar/react-intl-ve-provider-yapısını-kullanarak-çoklu-dil-desteği-oluşturun-b8c28e98038d"
 featured: false
 order: 2
