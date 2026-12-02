@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      update_snapshots:
+        description: 'Gorsel baseline’lari bastan uret (tasarim bilincli degistiyse)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Tip kontrolu (astro check)
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+
+      - name: Playwright tarayicisi
+        run: npx playwright install --with-deps chromium
+
+      # Baseline modu:
+      #  - manuel tetikleme + update_snapshots: hepsi yeniden yazilir
+      #  - baseline klasoru hic yoksa (ilk kosu): eksikler yazilir, test gecer
+      #  - aksi halde: commit'li baseline'larla karsilastirilir
+      - name: Testler (smoke + gorsel regresyon)
+        run: |
+          if [ "${{ inputs.update_snapshots }}" = "true" ]; then
+            npx playwright test --update-snapshots=all
+          elif [ ! -d tests/__screenshots__/linux ]; then
+            npx playwright test --update-snapshots=missing
+          else
+            npx playwright test
+          fi
+
+      # Yeni/guncel baseline'lar artifact olarak indirilir ve repoya commit edilir:
+      # tests/__screenshots__/linux/ altina acilir.
+      - name: Baseline'lari yukle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-baselines-linux
+          path: tests/__screenshots__/linux/
+          if-no-files-found: ignore
+
+      - name: Playwright raporu
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/

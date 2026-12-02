@@ -72,11 +72,13 @@ input,textarea{font:inherit;color:inherit;}
 }
 
 /* ---------- reveal-on-scroll ---------- */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity 620ms var(--ease-smooth),transform 620ms var(--ease-smooth);}
+/* Baslangic durumlari yalnizca html.js altinda (BaseLayout'taki inline script
+   ekler): JS kapaliysa ya da hata verirse icerik gizli kalmaz. */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity 620ms var(--ease-smooth),transform 620ms var(--ease-smooth);}
 .reveal.is-visible{opacity:1;transform:translateY(0);}
-.reveal-item{opacity:0;transform:translateY(16px);transition:opacity 640ms var(--ease-smooth),transform 640ms var(--ease-smooth);}
+.js .reveal-item{opacity:0;transform:translateY(16px);transition:opacity 640ms var(--ease-smooth),transform 640ms var(--ease-smooth);}
 .reveal-item.is-visible{opacity:1;transform:translateY(0);}
-.reveal-wipe{clip-path:inset(0 100% 0 0);transition:clip-path 760ms var(--ease-smooth);}
+.js .reveal-wipe{clip-path:inset(0 100% 0 0);transition:clip-path 760ms var(--ease-smooth);}
 .reveal-wipe.is-visible{clip-path:inset(0 0 0 0);}
 
 /* ---------- grain overlay ---------- */
@@ -136,6 +138,10 @@ body::after{
 .work-card p{color:var(--text-secondary);font-size:14.5px;line-height:1.65;}
 
 /* ---------- tag list (stack strip + project cards) ---------- */
-.tag-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:18px;}
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;}
+/* yalnizca proje kartinda etiketler kartin dibine yaslanir. Genel kuralda
+   margin-top:auto, stack strip'te gerilen grid hucresinde etiketleri etiket
+   basligindan koparip en alta itiyordu (T4). */
+.work-card-body .tag-list{margin-top:auto;padding-top:18px;}
 .tag-list li{font-family:var(--font-mono);font-size:12px;color:var(--text-secondary);background:var(--surface);
   border:1px solid var(--border);border-radius:20px;padding:6px 13px;}

@@ -48,9 +48,11 @@
 
 /* temadan bagimsiz tokenler */
 :root{
-  --font-display:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --font-mono:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;
+  /* --font-instrument-sans vb. Astro Fonts API'den gelir (astro.config.mjs);
+     metrikleri eslenmis fallback ailesini de icerir. */
+  --font-display:var(--font-instrument-sans);
+  --font-body:var(--font-inter);
+  --font-mono:var(--font-jetbrains-mono);
   --radius-sm:4px;
   --radius-md:8px;
   --container:1120px;

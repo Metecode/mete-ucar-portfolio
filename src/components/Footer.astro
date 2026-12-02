@@ -1,9 +1,11 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { getLangFromUrl, stripLangFromPath, t } from '../i18n/ui';
+import { getLangFromUrl, stripLangFromPath, t, fill } from '../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
 const path = stripLangFromPath(Astro.url);
+// build anindaki yil; site her yayinda yeniden derlendigi icin elle guncelleme gerekmez
+const year = new Date().getFullYear();
 
 // bkz. Nav.astro: ana sayfa disinda capalar once o dilin ana sayfasina yonlendirilir
 const home = path === '' ? '' : getRelativeLocaleUrl(lang, '');
@@ -17,7 +19,7 @@ const footerItems = [
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>{t('footer.copyright', lang)}</p>
+    <p>{fill(t('footer.copyright', lang), { year })}</p>
     <nav aria-label={t('footer.aria', lang)}>
       <ul>
         {footerItems.map((item) => (

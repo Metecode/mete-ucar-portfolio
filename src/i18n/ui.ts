@@ -146,7 +146,7 @@ const tr = {
     'Sunucuya ulaşılamadı. Bağlantını kontrol edip tekrar dene veya {email} adresine yaz.',
 
   // ---------- footer ----------
-  'footer.copyright': '© 2026 Mete Uçar',
+  'footer.copyright': '© {year} Mete Uçar',
   'footer.aria': 'Footer navigasyon',
 
   // ---------- 404 ----------
@@ -294,7 +294,7 @@ const en: Record<UIKey, string> = {
     "Couldn't reach the server. Check your connection and try again, or email {email}.",
 
   // ---------- footer ----------
-  'footer.copyright': '© 2026 Mete Uçar',
+  'footer.copyright': '© {year} Mete Uçar',
   'footer.aria': 'Footer navigation',
 
   // ---------- 404 ----------

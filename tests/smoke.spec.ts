@@ -1,0 +1,118 @@
+// Faz 0 kabul kriterlerinin otomatik kontrolu: JS'siz gorunurluk, 3. taraf
+// istek yoklugu, SEO etiketleri. Redesign boyunca regresyon agi olarak kalir.
+import { test, expect } from '@playwright/test';
+
+const PAGES = [
+  { path: '/', lang: 'tr', ogLocale: 'tr_TR' },
+  { path: '/en/', lang: 'en', ogLocale: 'en_US' },
+] as const;
+
+for (const { path, lang, ogLocale } of PAGES) {
+  test.describe(`${path}`, () => {
+    test('JS kapaliyken tum icerik gorunur (K1)', async ({ browser }) => {
+      const context = await browser.newContext({ javaScriptEnabled: false });
+      const page = await context.newPage();
+      await page.goto(path);
+
+      // html.js sinifi hic eklenmemeli; gizli baslangic durumlari uygulanmamali
+      await expect(page.locator('html')).not.toHaveClass(/\bjs\b/);
+
+      const mustBeVisible = ['#hero h1', '#hakkimda', '#iletisim', '#projeler'];
+      for (const selector of mustBeVisible) {
+        const el = page.locator(selector).first();
+        await expect(el).toBeVisible();
+        await expect(el).toHaveCSS('opacity', '1');
+      }
+      // hero basliginin satirlari kaydirilmis (translateY) olmamali
+      const spans = page.locator('#hero h1 .line span');
+      for (const span of await spans.all()) {
+        await expect(span).toHaveCSS('transform', 'none');
+      }
+      // reveal ogeleri (grid cocuklari dahil) gizli kalmamali
+      for (const el of await page.locator('.reveal, .reveal-wipe').all()) {
+        await expect(el).toHaveCSS('opacity', '1');
+        await expect(el).not.toHaveCSS('clip-path', /inset\(0px 100%/);
+      }
+      await context.close();
+    });
+
+    test('ucuncu taraf kaynak istegi yok (fontlar self-host)', async ({ page, baseURL }) => {
+      const origin = new URL(baseURL!).origin;
+      const external: string[] = [];
+      page.on('request', (req) => {
+        const url = req.url();
+        if (!url.startsWith(origin) && !url.startsWith('data:')) external.push(url);
+      });
+      await page.goto(path, { waitUntil: 'networkidle' });
+      expect(external).toEqual([]);
+      // fontlar gercekten yuklenmis olmali
+      const loaded = await page.evaluate(async () => {
+        await document.fonts.ready;
+        return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family);
+      });
+      expect(loaded.some((f) => f.startsWith('Instrument Sans'))).toBe(true);
+    });
+
+    test('SEO: canonical, hreflang, Open Graph, JSON-LD', async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://meteucar.com${path}`);
+      await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(3);
+
+      const og = async (prop: string) =>
+        page.locator(`meta[property="${prop}"]`).getAttribute('content');
+      expect(await og('og:locale')).toBe(ogLocale);
+      expect(await og('og:image')).toBe(`https://meteucar.com/og-${lang}.png`);
+      expect(await og('og:url')).toBe(`https://meteucar.com${path}`);
+      await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+
+      const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+      const person = ld['@graph'].find((n: { '@type': string }) => n['@type'] === 'Person');
+      expect(person.name).toBe('Mete Uçar');
+      expect(person.sameAs).toContain('https://github.com/Metecode');
+
+      const img = await page.request.get(`/og-${lang}.png`);
+      expect(img.status()).toBe(200);
+      expect(img.headers()['content-type']).toContain('image/png');
+    });
+
+    test('footer yili build yilina esit (K8)', async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('.site-footer')).toContainText(`© ${new Date().getFullYear()} Mete Uçar`);
+    });
+  });
+}
+
+test('sitemap ve robots.txt', async ({ request }) => {
+  const robots = await request.get('/robots.txt');
+  expect(robots.status()).toBe(200);
+  expect(await robots.text()).toContain('Sitemap: https://meteucar.com/sitemap-index.xml');
+
+  const sitemap = await (await request.get('/sitemap-0.xml')).text();
+  expect(sitemap).toContain('<loc>https://meteucar.com/</loc>');
+  expect(sitemap).toContain('<loc>https://meteucar.com/en/</loc>');
+  expect(sitemap).not.toContain('404');
+});
+
+test('404 sayfasinda hreflang/JSON-LD yok', async ({ page }) => {
+  await page.goto('/404');
+  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+});
+
+test('iletisim karti gecerli <dl>: her <dd> bir <dt> ile (K7)', async ({ page }) => {
+  await page.goto('/');
+  const list = page.locator('.contact-info-list');
+  await expect(list.locator('dt')).toHaveCount(3);
+  await expect(list.locator('dd')).toHaveCount(3);
+});
+
+test('stack strip: etiketler grup basliginin hemen altinda (T4)', async ({ page }) => {
+  await page.goto('/');
+  for (const group of await page.locator('.stack-group').all()) {
+    const label = await group.locator('.stack-group-label').boundingBox();
+    const tags = await group.locator('.tag-list').boundingBox();
+    // baslik ile etiketler arasindaki bosluk flex gap'i (12px) kadar olmali
+    expect(tags!.y - (label!.y + label!.height)).toBeLessThanOrEqual(14);
+  }
+});

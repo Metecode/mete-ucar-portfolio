@@ -1,5 +1,6 @@
 ---
 import { getLangFromUrl, t } from '../i18n/ui';
+import { SOCIAL } from '../lib/seo';
 
 const lang = getLangFromUrl(Astro.url);
 
@@ -29,14 +30,19 @@ const formStrings = {
       <div class="contact-info-card">
         <h3 class="contact-info-title">{t('contact.info.title', lang)}</h3>
         <dl class="contact-info-list">
+          <!-- her deger bir terimle eslesir (gecerli <dl>); terimler simdilik
+               yalnizca ekran okuyucuya, gorunen tasarim degismedi -->
           <div>
+            <dt class="sr-only">{t('contact.info.email', lang)}</dt>
             <dd><a href="mailto:i.meteucar@gmail.com">i.meteucar@gmail.com</a></dd>
           </div>
           <div>
-            <dd><a href="https://www.linkedin.com/in/meteucar/" target="_blank" rel="noopener">LinkedIn</a></dd>
+            <dt class="sr-only">{t('contact.info.linkedin', lang)}</dt>
+            <dd><a href={SOCIAL.linkedin} target="_blank" rel="noopener">LinkedIn</a></dd>
           </div>
           <div>
-            <dd><a href="https://github.com/Metecode" target="_blank" rel="noopener">GitHub</a></dd>
+            <dt class="sr-only">{t('contact.info.github', lang)}</dt>
+            <dd><a href={SOCIAL.github} target="_blank" rel="noopener">GitHub</a></dd>
           </div>
         </dl>
       </div>
@@ -117,26 +123,27 @@ const formStrings = {
 
 <script>
   // contact form -> Formspree (AJAX; sayfa yonlendirilmez)
-  var form = document.getElementById('contact-form');
-  var status = document.getElementById('form-status');
-  var submitBtn = form.querySelector('button[type="submit"]');
+  // elemanlar bu bilesenin markup'inda her zaman var
+  var form = document.getElementById('contact-form') as HTMLFormElement;
+  var status = document.getElementById('form-status')!;
+  var submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   var submitMarkup = submitBtn.innerHTML;
   var sending = false;
 
   var MAILTO = 'i.meteucar@gmail.com';
 
   // aktif dilin metinleri sunucudan gelir (bkz. frontmatter'daki formStrings)
-  var TEXT = JSON.parse(form.dataset.i18n);
+  var TEXT: Record<string, string> = JSON.parse(form.dataset.i18n ?? '{}');
 
-  function fill(text, values){
-    return text.replace(/\{(\w+)\}/g, function(match, key){
+  function fill(text: string, values: Record<string, string | number>){
+    return text.replace(/\{(\w+)\}/g, function(match: string, key: string){
       return key in values ? String(values[key]) : match;
     });
   }
 
   // her hata ayni cumleye dusmesin: sebebe gore ne oldugunu ve ne yapilacagini soyle
-  function errorMessage(err, timedOut){
-    var s = err && typeof err.status === 'number' ? err.status : 0;
+  function errorMessage(err: unknown, timedOut: boolean){
+    var s = err instanceof Response ? err.status : 0;
     var text =
       timedOut ? TEXT.timeout :
       !navigator.onLine ? TEXT.offline :
@@ -148,7 +155,7 @@ const formStrings = {
     return fill(text, { email: MAILTO, status: s });
   }
 
-  function setStatus(text, state){
+  function setStatus(text: string, state: 'success' | 'error' | null){
     status.textContent = text;
     status.classList.toggle('is-success', state === 'success');
     status.classList.toggle('is-error', state === 'error');

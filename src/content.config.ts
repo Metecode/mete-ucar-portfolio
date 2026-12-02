@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 /**
@@ -9,7 +10,7 @@ import { glob } from 'astro/loaders';
  * dosyanin birbirinden kaymasi imkansiz olur. Sayfada pick(alan, lang) ile
  * o anki dilin degeri secilir.
  */
-const localized = <T extends z.ZodTypeAny>(inner: T) =>
+const localized = <T extends z.ZodType>(inner: T) =>
   z.object({ tr: inner, en: inner });
 
 const projects = defineCollection({

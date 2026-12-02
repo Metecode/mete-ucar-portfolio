@@ -125,10 +125,11 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
   .nav-links{display:none;align-items:center;gap:4px;font-size:13.5px;color:var(--text-secondary);
     border:1px solid var(--border);background:var(--surface);
     border-radius:999px;padding:6px;}
-  .nav-links a{position:relative;padding:8px 15px;border-radius:999px;opacity:0;transform:translateY(-10px);
+  .nav-links a{position:relative;padding:8px 15px;border-radius:999px;
     transition:color var(--dur) var(--ease),background var(--dur) var(--ease),
     opacity 560ms var(--ease-smooth),transform 560ms var(--ease-smooth);}
-  body.is-ready .nav-links a{opacity:1;transform:translateY(0);}
+  .js .nav-links a{opacity:0;transform:translateY(-10px);}
+  .js body.is-ready .nav-links a{opacity:1;transform:translateY(0);}
   .nav-links a:nth-child(1){transition-delay:40ms;}
   .nav-links a:nth-child(2){transition-delay:90ms;}
   .nav-links a:nth-child(3){transition-delay:140ms;}
@@ -199,10 +200,10 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
   /* nav CTA button */
   .nav-cta-btn{display:none;align-items:center;gap:7px;height:38px;padding-inline:16px;
     background:var(--accent);color:var(--accent-on);border-radius:999px;font-size:13.5px;font-weight:500;
-    opacity:0;translate:0 -10px;
     transition:background var(--dur) var(--ease),opacity 560ms var(--ease-smooth) 300ms,
     translate 560ms var(--ease-smooth) 300ms,scale 100ms ease-out;}
-  body.is-ready .nav-cta-btn{opacity:1;translate:0 0;}
+  .js .nav-cta-btn{opacity:0;translate:0 -10px;}
+  .js body.is-ready .nav-cta-btn{opacity:1;translate:0 0;}
   .nav-cta-btn:hover{background:var(--accent-hover);}
   .nav-cta-btn:active{scale:.96;}
   .nav-cta-btn svg{transition:transform var(--dur) var(--ease);}
@@ -235,13 +236,14 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
 <script>
   // Hamburger'in acik/kapali aria-label'lari sunucuda sozlukten cozulup data-*
   // ile aktarilir; boylece istemci script'i sozlugu import etmek zorunda kalmaz.
-  var navToggleEl = document.getElementById('nav-toggle');
-  var labelMenuOpen = navToggleEl.dataset.labelOpen;
-  var labelMenuClose = navToggleEl.dataset.labelClose;
+  // bu elemanlar Nav markup'inda her zaman var; non-null iddiasi bu yuzden guvenli
+  var navToggleEl = document.getElementById('nav-toggle')!;
+  var labelMenuOpen = navToggleEl.dataset.labelOpen ?? '';
+  var labelMenuClose = navToggleEl.dataset.labelClose ?? '';
 
   // header border on scroll -- histerezis: esigin tam ustunde gidip gelen
   // kucuk scroll oynamalari sinifi surekli acip kapatmasin
-  var header = document.getElementById('site-header');
+  var header = document.getElementById('site-header')!;
   var isScrolled = false;
   var headerTicking = false;
   function applyScrolledState(){
@@ -256,7 +258,7 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
   applyScrolledState();
 
   // tema degistirme: <html data-theme> + localStorage
-  var themeToggle = document.querySelector('.theme-toggle');
+  var themeToggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
   if(themeToggle){
     // BaseLayout'un head'deki senkron script'i data-theme'i sayfa boyanmadan once
     // yazar; burada gercek degeri okuyup baslangic aria-pressed'i duzeltiyoruz
@@ -266,7 +268,7 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
       var current = document.documentElement.getAttribute('data-theme');
       var next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      themeToggle.setAttribute('aria-pressed', String(next === 'dark'));
+      themeToggle!.setAttribute('aria-pressed', String(next === 'dark'));
       // tarayici cubugu / kaydirma cubugu da yeni temaya gecsin
       var meta = document.querySelector('meta[name="theme-color"]');
       if(meta) meta.setAttribute('content', next === 'dark' ? '#0C0D0D' : '#F2F3F1');
@@ -277,9 +279,9 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
 
   // mobile nav toggle -- acilis/kapanis "hidden" ile degil kisa bir opacity/translate
   // gecisiyle oluyor; kapanista gecis bitene kadar "hidden" eklenmiyor ki transition kesilmesin
-  var toggle = document.getElementById('nav-toggle');
-  var mobileNav = document.getElementById('mobile-nav');
-  var mobileNavCloseTimer = null;
+  var toggle = navToggleEl;
+  var mobileNav = document.getElementById('mobile-nav')!;
+  var mobileNavCloseTimer: ReturnType<typeof setTimeout> | undefined;
   function openMobileNav(){
     clearTimeout(mobileNavCloseTimer);
     mobileNav.removeAttribute('hidden');
@@ -300,7 +302,7 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
     if(open){ closeMobileNav(); } else { openMobileNav(); }
   });
   mobileNav.addEventListener('click', function(e){
-    if(e.target.tagName === 'A'){ closeMobileNav(); }
+    if((e.target as Element | null)?.tagName === 'A'){ closeMobileNav(); }
   });
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true'){
@@ -318,7 +320,7 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
   function updateActiveLink(){
     var scrollTop = window.scrollY;
     var refLine = scrollTop + window.innerHeight * 0.35;
-    var currentId = null;
+    var currentId: string | null = null;
     for(var i = 0; i < navSections.length; i++){
       var el = navSections[i];
       if(!el) continue;
