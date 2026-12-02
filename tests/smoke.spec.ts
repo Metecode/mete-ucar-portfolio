@@ -186,3 +186,18 @@ test('reveal: reduced-motion altinda tum gecikmeler 0s', async ({ browser }) => 
   }
   await context.close();
 });
+
+// Tek font preload'u: Instrument Sans latin (ilk ekrandaki metnin tamami).
+// Hash'li dosya adina guvenilmez; indirilen baytlar repodaki dosyayla karsilastirilir.
+test('font preload: tam 1 adet, Instrument Sans latin', async ({ page, request }) => {
+  const { readFile } = await import('node:fs/promises');
+  const expected = await readFile('src/assets/fonts/instrument-sans/instrument-sans-latin.woff2');
+  for (const path of ['/', '/en/']) {
+    await page.goto(path);
+    const preloads = page.locator('link[rel="preload"][as="font"]');
+    await expect(preloads).toHaveCount(1);
+    const href = (await preloads.getAttribute('href'))!;
+    const body = await (await request.get(href)).body();
+    expect(body.equals(expected), `${path}: ${href} instrument-sans-latin.woff2 degil`).toBe(true);
+  }
+});
