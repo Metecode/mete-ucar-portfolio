@@ -146,10 +146,19 @@ html.theme-transitions-enabled .site-header{
   transition:background-color var(--dur-3) ease,color var(--dur-3) ease,
              border-color var(--dur-2) var(--ease-out);
 }
+/* Bu iki kart grid cocugu oldugu icin ayni zamanda .reveal-item: bu kural
+   (0,2,1) .js .reveal-item'in (0,2,0) shorthand'ini ezdigi icin reveal
+   gecisleri (opacity + transform) ve stagger gecikmesi burada tekrar edilir.
+   Gecikme yalnizca opacity/transform'da; renk gecisleri aninda baslar.
+   Yan etki: article-card hover yukselmesi de --dur-4 ve sirasina gore
+   gecikmeli calisir (2. kart 50ms). */
 html.theme-transitions-enabled .work-card,
 html.theme-transitions-enabled .article-card{
   transition:background-color var(--dur-3) ease,color var(--dur-3) ease,
-             border-color var(--dur-2) var(--ease-out),transform var(--dur-2) var(--ease-out);
+             border-color var(--dur-2) var(--ease-out),
+             opacity var(--dur-4) var(--ease-emph),transform var(--dur-4) var(--ease-emph);
+  transition-delay:0s,0s,0s,
+             calc(var(--i, 0) * var(--stagger)),calc(var(--i, 0) * var(--stagger));
 }
 html.theme-transitions-enabled .form-field input,
 html.theme-transitions-enabled .form-field textarea{

@@ -19,13 +19,13 @@ jobs:
   check-and-test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Gorsel baseline'lar bu imajla uretilir (README); render farki olmasin diye CI
+    # da ayni imajda kosar. Surum @playwright/test ile ayni olmali.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --user 1001
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
 
       - run: npm ci
 
@@ -38,21 +38,27 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Playwright tarayicisi
-        run: npx playwright install --with-deps chromium
+      # Fontlar repodan geliyor; yine de bir config hatasi @font-face'i
+      # dusururse build hatasiz biter ve site yedek fontlarla cikar. Bunu yakala.
+      - name: Font denetimi (dist'te @font-face var mi)
+        run: |
+          for f in dist/index.html dist/en/index.html; do
+            n=$(grep -o '@font-face' "$f" | wc -l)
+            echo "$f: $n @font-face"
+            [ "$n" -gt 0 ] || { echo "::error file=$f::@font-face yok, fontlar build'e girmemis"; exit 1; }
+          done
 
       # Baseline modu:
-      #  - manuel tetikleme + update_snapshots: hepsi yeniden yazilir
-      #  - baseline klasoru hic yoksa (ilk kosu): eksikler yazilir, test gecer
-      #  - aksi halde: commit'li baseline'larla karsilastirilir
+      #  - manuel tetikleme + update_snapshots: hepsi yeniden yazilir (artifact'tan commit'lenir)
+      #  - aksi halde: commit'li baseline'larla karsilastirilir; baseline EKSIKSE
+      #    test basarisiz olur (--update-snapshots=none). Yeni ekran goruntusu testi
+      #    ekleyen PR baseline'ini da commit'lemelidir.
       - name: Testler (smoke + gorsel regresyon)
         run: |
           if [ "${{ inputs.update_snapshots }}" = "true" ]; then
             npx playwright test --update-snapshots=all
-          elif [ ! -d tests/__screenshots__/linux ]; then
-            npx playwright test --update-snapshots=missing
           else
-            npx playwright test
+            npx playwright test --update-snapshots=none
           fi
 
       # Yeni/guncel baseline'lar artifact olarak indirilir ve repoya commit edilir:

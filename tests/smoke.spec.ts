@@ -141,3 +141,48 @@ test('design system: Inter yuklenmiyor, form gonder butonu submit tipinde', asyn
   expect(fonts.reduce((a, f) => a + f.bytes, 0)).toBeLessThanOrEqual(125 * 1024);
   await expect(page.locator('#contact-form button[type="submit"]')).toHaveCount(1);
 });
+
+// Grid cocuklarinin reveal gecisi (opacity + transform, stagger gecikmeli)
+// kartlarin kendi transition kurallari tarafindan ezilmemeli.
+async function revealTiming(page: import('@playwright/test').Page, selector: string, index: number) {
+  return page.locator(selector).nth(index).evaluate((el) => {
+    const cs = getComputedStyle(el);
+    const props = cs.transitionProperty.split(',').map((s) => s.trim());
+    const delays = cs.transitionDelay.split(',').map((s) => s.trim());
+    // CSS: delay listesi kisaysa dongusel tekrarlanir
+    const delayOf = (p: string) => {
+      const i = props.indexOf(p);
+      return i < 0 ? null : delays[i % delays.length];
+    };
+    return { props, delays, opacity: delayOf('opacity'), transform: delayOf('transform'), colorDelay: delayOf('border-color') };
+  });
+}
+
+test('reveal: proje ve yazi kartlarinda opacity gecisi + stagger gecikmesi', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/theme-transitions-enabled/);
+  for (const sel of ['.project-grid > .work-card', '.article-grid > .article-card']) {
+    const first = await revealTiming(page, sel, 0);
+    expect(first.props, sel).toContain('opacity');
+    expect(first.props, sel).toContain('transform');
+  }
+  const second = await revealTiming(page, '.project-grid > .work-card', 1);
+  expect(second.opacity).toBe('0.05s');
+  expect(second.transform).toBe('0.05s');
+  // renk gecisleri gecikmesiz kalir
+  expect(second.colorDelay).toBe('0s');
+});
+
+test('reveal: reduced-motion altinda tum gecikmeler 0s', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/theme-transitions-enabled/);
+  for (const sel of ['.project-grid > .work-card', '.article-grid > .article-card', '.reveal-item']) {
+    for (const el of await page.locator(sel).all()) {
+      const delays = await el.evaluate((e) => getComputedStyle(e).transitionDelay.split(',').map((s) => s.trim()));
+      expect(delays.every((d) => d === '0s'), `${sel}: ${delays}`).toBe(true);
+    }
+  }
+  await context.close();
+});
