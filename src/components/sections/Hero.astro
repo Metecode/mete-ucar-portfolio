@@ -1,6 +1,7 @@
 ---
-import { Image } from 'astro:assets';
-import heroPhoto from '../../assets/hero.jpg';
+import { Picture } from 'astro:assets';
+// siyah fonlu portre: kare kirpim, polodaki iki leke rotuslu (kaynak: image.png)
+import heroPhoto from '../../assets/portrait.jpg';
 import Button from '../ui/Button.astro';
 import TextLink from '../ui/TextLink.astro';
 import { getLangFromUrl, t } from '../../lib/i18n/ui';
@@ -32,7 +33,11 @@ const lang = getLangFromUrl(Astro.url);
 
     <div class="hero-photo">
       <div class="hero-photo-frame" style="--i:3">
-        <Image src={heroPhoto} alt={t('hero.photo.alt', lang)} loading="eager" fetchpriority="high" />
+        <!-- cerceve: mobilde en fazla 420px (kenar bosluklari 2x20), 860px ustunde
+             ~0.43 kolon, 420px tavan -->
+        <Picture src={heroPhoto} alt={t('hero.photo.alt', lang)} formats={['avif', 'webp']}
+          widths={[320, 420, 640, 840]} sizes="(min-width: 860px) min(420px, 40vw), min(420px, calc(100vw - 40px))"
+          loading="eager" fetchpriority="high" />
       </div>
     </div>
   </div>
@@ -68,7 +73,14 @@ const lang = getLangFromUrl(Astro.url);
     border-radius:var(--radius-2);overflow:hidden;border:var(--border-w) solid var(--rule);background:var(--paper-raised);}
   .js .hero-photo-frame{opacity:0;transition:opacity var(--dur-5) var(--ease-emph) calc(var(--i, 0) * var(--stagger));}
   .hero.is-ready .hero-photo-frame{opacity:1;}
+  .hero-photo-frame picture{display:block;height:100%;}
   .hero-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+  /* koyu tema (data-theme yokken de varsayilan koyu): fotografin siyah fonu
+     zemine karissin. Cerceve zemini --paper; lighten ile #000 piksel tam olarak
+     --paper olur, yuz ve polo (zeminden acik) aynen kalir. Acik temada
+     fotograf cercevenin icinde siyah fonuyla durur. */
+  :root:not([data-theme="light"]) .hero-photo-frame{background:var(--paper);}
+  :root:not([data-theme="light"]) .hero-photo-frame img{mix-blend-mode:lighten;}
 
 </style>
 
