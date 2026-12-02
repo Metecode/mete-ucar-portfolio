@@ -215,4 +215,80 @@ test('yazi kartlari: tarih ve konular', async ({ page }) => {
     }
     await expect(cards.first().locator('time')).toHaveText(date);
   }
+test('mobil menu: ilk linke odak, arka plan inert, odak tuzagi, Esc', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'hamburger yalnizca mobilde');
+  await page.goto('/');
+  const toggle = page.locator('#nav-toggle');
+  const links = page.locator('#mobile-nav a');
+  const isInert = () => page.locator('#main').evaluate((el) => (el as HTMLElement).inert);
+
+  await toggle.click();
+  await expect(links.first()).toBeFocused();
+  expect(await isInert()).toBe(true);
+
+  // son linkten Tab -> hamburger, hamburger'den Shift+Tab -> son link
+  await links.last().focus();
+  await page.keyboard.press('Tab');
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(links.last()).toBeFocused();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(links.first()).toBeFocused();
+
+  await page.keyboard.press('Escape');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toBeFocused();
+  expect(await isInert()).toBe(false);
+});
+
+test('iletisim formu: satir ici hata (aria-invalid + aria-describedby)', async ({ page }) => {
+  await page.goto('/');
+  const form = page.locator('#contact-form');
+  await form.locator('button[type="submit"]').click();
+
+  for (const id of ['name', 'email', 'message']) {
+    const input = form.locator(`#${id}`);
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+    await expect(input).toHaveAttribute('aria-describedby', `${id}-error`);
+    await expect(page.locator(`#${id}-error`)).toBeVisible();
+    await expect(page.locator(`#${id}-error`)).not.toBeEmpty();
+  }
+  await expect(form.locator('#name')).toBeFocused();
+
+  // yazdikca duzelir
+  await form.locator('#name').fill('Ada');
+  await expect(form.locator('#name')).not.toHaveAttribute('aria-invalid');
+  await expect(form.locator('#name')).not.toHaveAttribute('aria-describedby');
+  await expect(page.locator('#name-error')).toBeHidden();
+
+  // gecersiz e-posta kendi mesajini alir
+  await form.locator('#email').fill('ada@');
+  await expect(page.locator('#email-error')).toHaveText('Geçerli bir e-posta adresi gir, ör. ad@ornek.com.');
+});
+
+test('iletisim formu: gonderilirken buton genisligi sabit', async ({ page }) => {
+  let release!: () => void;
+  const held = new Promise<void>((r) => { release = r; });
+  await page.route('https://formspree.io/**', async (route) => {
+    await held;
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+  });
+  await page.goto('/');
+  const form = page.locator('#contact-form');
+  const btn = form.locator('button[type="submit"]');
+  await form.locator('#name').fill('Ada');
+  await form.locator('#email').fill('ada@example.com');
+  await form.locator('#message').fill('Merhaba');
+  await btn.scrollIntoViewIfNeeded();
+  const before = (await btn.boundingBox())!.width;
+
+  await btn.click();
+  await expect(btn).toHaveAttribute('aria-busy', 'true');
+  await expect(btn).toBeDisabled();
+  expect((await btn.boundingBox())!.width).toBe(before);
+  await expect(page.locator('#form-status')).toHaveText('Gönderiliyor...');
+
+  release();
+  await expect(page.locator('#form-status')).toHaveClass(/is-success/);
 });

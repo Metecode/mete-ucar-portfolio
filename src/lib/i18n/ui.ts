@@ -129,6 +129,10 @@ const tr = {
   'contact.form.message': 'Mesaj',
   'contact.form.submit': 'Gönder',
   'contact.form.sending': 'Gönderiliyor...',
+  'contact.field.name.required': 'İsim boş bırakılamaz.',
+  'contact.field.email.required': 'E-posta boş bırakılamaz.',
+  'contact.field.email.invalid': 'Geçerli bir e-posta adresi gir, ör. ad@ornek.com.',
+  'contact.field.message.required': 'Mesaj boş bırakılamaz.',
   'contact.form.success': 'Mesajın iletildi, teşekkürler.',
   // {email} ve {status} calisma aninda doldurulan yer tutuculardir
   'contact.error.timeout':
@@ -279,6 +283,10 @@ const en: Record<UIKey, string> = {
   'contact.form.message': 'Message',
   'contact.form.submit': 'Send',
   'contact.form.sending': 'Sending...',
+  'contact.field.name.required': 'Name is required.',
+  'contact.field.email.required': 'Email is required.',
+  'contact.field.email.invalid': 'Enter a valid email address, e.g. name@example.com.',
+  'contact.field.message.required': 'Message is required.',
   'contact.form.success': 'Your message has been sent — thank you.',
   'contact.error.timeout':
     "The request didn't finish within 15 seconds. Your connection may be slow — try again or email {email}.",
