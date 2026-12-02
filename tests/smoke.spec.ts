@@ -291,4 +291,91 @@ test('iletisim formu: gonderilirken buton genisligi sabit', async ({ page }) => 
 
   release();
   await expect(page.locator('#form-status')).toHaveClass(/is-success/);
+// Performans: sayfada tek scroll dinleyicisi (ortak rAF dongusu, src/lib/scroll.ts)
+test('scroll: tek dinleyici', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __scrollListeners: number };
+    w.__scrollListeners = 0;
+    for (const target of [EventTarget.prototype]) {
+      const orig = target.addEventListener;
+      target.addEventListener = function (this: EventTarget, type: string, ...rest: unknown[]) {
+        if (type === 'scroll' && (this === window || this === document)) w.__scrollListeners++;
+        return (orig as (...a: unknown[]) => void).call(this, type, ...rest);
+      } as typeof orig;
+    }
+  });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  expect(await page.evaluate(() => (window as unknown as { __scrollListeners: number }).__scrollListeners)).toBe(1);
+});
+
+async function progressScale(page: import('@playwright/test').Page) {
+  return page.locator('#scroll-progress').evaluate((el) => {
+    const m = getComputedStyle(el).transform;
+    return m === 'none' ? 1 : new DOMMatrix(m).a;
+  });
+}
+async function scrollToEnd(page: import('@playwright/test').Page) {
+  await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await page.waitForTimeout(200);
+}
+
+for (const mode of ['css', 'js'] as const) {
+  test(`scroll progress (${mode}): width degil transform scaleX`, async ({ page }) => {
+    if (mode === 'js') {
+      // scroll-timeline desteklemeyen tarayiciyi taklit et: JS yedegi devreye girer
+      await page.addInitScript(() => {
+        const orig = CSS.supports.bind(CSS);
+        CSS.supports = ((...a: [string, string?]) =>
+          (a.join(' ').includes('animation-timeline') ? false : orig(...(a as [string])))) as typeof CSS.supports;
+        document.addEventListener('DOMContentLoaded', () => {
+          const s = document.createElement('style');
+          s.textContent = '.scroll-progress{animation:none !important}';
+          document.head.append(s);
+        });
+      });
+    }
+    await page.goto('/');
+    const bar = page.locator('#scroll-progress');
+    const vw = page.viewportSize()!.width;
+    expect((await bar.boundingBox())!.width).toBeCloseTo(0, 0);
+    await expect(bar).toHaveCSS('width', `${vw}px`);
+    await scrollToEnd(page);
+    expect(await progressScale(page)).toBeCloseTo(1, 2);
+    if (mode === 'js') expect(await bar.evaluate((el) => el.style.width)).toBe('');
+  });
+}
+
+test('scroll progress: reduced-motion altinda da kaydirmayi izler', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await scrollToEnd(page);
+  expect(await progressScale(page)).toBeCloseTo(1, 2);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(200);
+  expect(await progressScale(page)).toBeCloseTo(0, 2);
+  await context.close();
+});
+
+// CLS < 0.05: yukleme + tum sayfayi kaydirma boyunca (kullanici girdisi
+// sonrasi olmayan) layout shift toplami
+test('CLS < 0.05', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __cls: number };
+    w.__cls = 0;
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) {
+        if (!e.hadRecentInput) w.__cls += e.value;
+      }
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 300) {
+      scrollTo({ top: y, behavior: 'instant' });
+      await new Promise((r) => setTimeout(r, 30));
+    }
+  });
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBeLessThan(0.05);
 });
