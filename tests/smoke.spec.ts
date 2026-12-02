@@ -116,3 +116,28 @@ test('stack strip: etiketler grup basliginin hemen altinda (T4)', async ({ page 
     expect(tags!.y - (label!.y + label!.height)).toBeLessThanOrEqual(14);
   }
 });
+
+test('nav CTA: mobilde gizli, masaustunde gorunur (Button specificity)', async ({ page }, testInfo) => {
+  await page.goto('/');
+  const cta = page.locator('.site-header .nav-cta-btn');
+  if (testInfo.project.name === 'mobile') await expect(cta).toBeHidden();
+  else await expect(cta).toBeVisible();
+});
+
+test('design system: Inter yuklenmiyor, form gonder butonu submit tipinde', async ({ page }) => {
+  const fonts: { url: string; bytes: number }[] = [];
+  page.on('requestfinished', async (r) => {
+    if (r.resourceType() !== 'font') return;
+    const sizes = await r.sizes();
+    fonts.push({ url: r.url(), bytes: sizes.responseBodySize });
+  });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const families = await page.evaluate(() => [...document.fonts].map((f) => f.family));
+  expect(families.some((f) => f.startsWith('Inter'))).toBe(false);
+  // Font butcesi (TR sayfasi): Turkce karakterler latin-ext altkumesini de
+  // gerektirdigi icin Sans + Mono x (latin, latin-ext) = 4 dosya. Serif italik
+  // yalnizca .emph kullanilinca iner.
+  expect(fonts.length).toBeLessThanOrEqual(4);
+  expect(fonts.reduce((a, f) => a + f.bytes, 0)).toBeLessThanOrEqual(125 * 1024);
+  await expect(page.locator('#contact-form button[type="submit"]')).toHaveCount(1);
+});

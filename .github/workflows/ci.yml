@@ -32,6 +32,9 @@ jobs:
       - name: Tip kontrolu (astro check)
         run: npm run check
 
+      - name: Design token denetimi (kontrast + ham deger)
+        run: npm run tokens
+
       - name: Build
         run: npm run build
 

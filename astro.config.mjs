@@ -24,19 +24,27 @@ export default defineConfig({
       provider: fontProviders.google(),
       name: 'Instrument Sans',
       cssVariable: '--font-instrument-sans',
-      weights: [400, 500, 600],
+      // Baslik ve govde tek ailede (Inter cikarildi: bir dosya eksik, daha az
+      // "jenerik" bir govde). Degisken font: wght 400-600 + wdth (dar -> normal);
+      // dar genislik hero'daki dev baslik icin (font-stretch ile secilir).
+      weights: ['400 600'],
+      stretch: '75% 100%',
       styles: ['normal'],
       subsets,
       fallbacks: ['sans-serif'],
+      options: {
+        experimental: { variableAxis: { wdth: [['75', '100']] } },
+      },
     },
     {
+      // Yalnizca italik vurgu ("guvenilir") ve makale basliklari
       provider: fontProviders.google(),
-      name: 'Inter',
-      cssVariable: '--font-inter',
-      weights: [400, 500, 600],
-      styles: ['normal'],
+      name: 'Instrument Serif',
+      cssVariable: '--font-instrument-serif',
+      weights: [400],
+      styles: ['italic'],
       subsets,
-      fallbacks: ['sans-serif'],
+      fallbacks: ['serif'],
     },
     {
       provider: fontProviders.google(),

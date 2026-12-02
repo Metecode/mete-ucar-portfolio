@@ -1,0 +1,56 @@
+---
+// Metin linki: CV, "Medium'da tumu", proje linkleri.
+// Alt cizgi --rule-strong; hover'da --accent ile soldan saga cizilir.
+// min-height 44px: dokunma hedefi (WCAG 2.5.8), gorsel yukseklik metin kadar.
+// external: yeni sekmede acar (rel=noopener noreferrer) ve varsayilan ikon
+// capraz ok olur.
+import type { HTMLAttributes } from 'astro/types';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  external?: boolean;
+  /** Metnin sagindaki ikon; null ile kapatilir. */
+  icon?: IconName | null;
+  /** default: --ink · muted: --ink-2 · accent: --accent */
+  tone?: 'default' | 'muted' | 'accent';
+}
+
+const {
+  external = false,
+  icon = external ? 'arrow-up-right' : null,
+  tone = 'default',
+  class: className,
+  ...rest
+} = Astro.props;
+const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<a class:list={['text-link', `text-link-${tone}`, className]} {...externalAttrs} {...rest}>
+  <span class="text-link-label"><slot /></span>
+  {icon && <Icon name={icon} class="text-link-icon" />}
+</a>
+
+<style>
+  .text-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;
+    font-size:14px;font-weight:500;transition:color var(--dur-2) var(--ease-out);}
+  .text-link-default{color:var(--ink);}
+  .text-link-muted{color:var(--ink-2);}
+  .text-link-accent{color:var(--accent);}
+  .text-link:hover{color:var(--accent);}
+
+  /* iki katmanli alt cizgi: altta sabit --rule-strong, ustte hover'da 0 -> %100
+     genisleyen --accent. text-decoration ile bu "cizilme" yapilamiyor. */
+  .text-link-label{padding-bottom:3px;
+    background-image:linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--rule-strong),var(--rule-strong));
+    background-size:0% var(--border-w),100% var(--border-w);
+    background-position:0 100%,0 100%;
+    background-repeat:no-repeat;
+    transition:background-size var(--dur-3) var(--ease-in-out);}
+  .text-link:hover .text-link-label{background-size:100% var(--border-w),100% var(--border-w);}
+
+  .text-link :global(.text-link-icon){transition:transform var(--dur-2) var(--ease-out);}
+  .text-link:hover :global(.icon-arrow-right){transform:translateX(3px);}
+  .text-link:hover :global(.icon-arrow-up-right){transform:translate(2px,-2px);}
+  .text-link:hover :global(.icon-download){animation:nudge-down var(--dur-4) var(--ease-emph);}
+</style>

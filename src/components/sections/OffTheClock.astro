@@ -1,10 +1,10 @@
 ---
 import { Image } from 'astro:assets';
-import fishing from '../assets/off-the-clock/fishing.jpeg';
-import hiking from '../assets/off-the-clock/hiking.jpeg';
-import paddleboard from '../assets/off-the-clock/paddleboard.jpeg';
+import fishing from '../../assets/off-the-clock/fishing.jpeg';
+import hiking from '../../assets/off-the-clock/hiking.jpeg';
+import paddleboard from '../../assets/off-the-clock/paddleboard.jpeg';
 
-import { getLangFromUrl, t } from '../i18n/ui';
+import { getLangFromUrl, t } from '../../lib/i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
 
@@ -47,14 +47,14 @@ const photos = [
     /* buyuk kartin yuksekligi yanindaki iki kartin toplamidir; gorsel bosluga yayilir */
     .photo-card.is-lead .photo-media{aspect-ratio:auto;flex:1;}
   }
-  .photo-card{display:flex;flex-direction:column;border:1px solid var(--border-strong);
-    border-radius:var(--radius-md);overflow:hidden;background:var(--surface);margin:0;}
+  .photo-card{display:flex;flex-direction:column;border:1px solid var(--rule-strong);
+    border-radius:var(--radius-2);overflow:hidden;background:var(--paper-raised);margin:0;}
 
-  .photo-media{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--surface);}
+  .photo-media{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--paper-raised);}
 
   .photo-img{width:100%;height:100%;object-fit:cover;display:block;}
   .photo-card.is-lead .photo-img{position:absolute;inset:0;}
 
   .photo-caption{padding:10px 14px;font-family:var(--font-mono);
-    font-size:11.5px;color:var(--text-muted);border-top:1px solid var(--border);flex-shrink:0;}
+    font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--rule);flex-shrink:0;}
 </style>

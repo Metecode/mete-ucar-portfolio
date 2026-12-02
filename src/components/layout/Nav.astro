@@ -1,8 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import logoMark from '../assets/logo-mark.png';
-import { getLangFromUrl, stripLangFromPath, t, languages, type Lang } from '../i18n/ui';
+import logoMark from '../../assets/logo-mark.png';
+import { getLangFromUrl, stripLangFromPath, t, languages, type Lang } from '../../lib/i18n/ui';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
 
 interface Props {
   /**
@@ -47,8 +49,8 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
     </a>
 
     <nav class="nav-links" aria-label={t('nav.aria.main', lang)} id="nav-links">
-      {navItems.map((item) => (
-        <a href={`${home}#${item.id}`}>{t(item.key, lang)}</a>
+      {navItems.map((item, i) => (
+        <a href={`${home}#${item.id}`} style={`--i:${i + 1}`}>{t(item.key, lang)}</a>
       ))}
     </nav>
 
@@ -70,14 +72,11 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
       </div>
 
       <button class="theme-toggle" type="button" aria-label={t('nav.aria.theme', lang)} aria-pressed="false">
-        <svg class="icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-        <svg class="icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <Icon name="sun" size={18} class="theme-icon" />
+        <Icon name="moon" size={18} class="theme-icon" />
       </button>
 
-      <a href={`${home}#iletisim`} class="nav-cta-btn">
-        {t('nav.contact', lang)}
-        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <Button href={`${home}#iletisim`} variant="secondary" size="sm" class="nav-cta-btn">{t('nav.contact', lang)}</Button>
 
       <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label={t('nav.aria.menuOpen', lang)}
         data-label-open={t('nav.aria.menuOpen', lang)} data-label-close={t('nav.aria.menuClose', lang)}>
@@ -103,43 +102,40 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
   /* fixed: yukseklik degisimi (76 -> 60) akisi etkilemesin. Sticky iken bu 16px'lik
      kayma scroll anchoring ile geri sariliyor ve esik civarinda titremeye yol aciyordu.
      body'ye var(--header-h) kadar padding-top verilerek yer ayriliyor. */
-  .site-header{position:fixed;top:0;left:0;right:0;z-index:100;background:color-mix(in srgb, var(--bg) 88%, transparent);
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:100;background:color-mix(in srgb, var(--paper) 88%, transparent);
     backdrop-filter:saturate(1.1) blur(8px);-webkit-backdrop-filter:saturate(1.1) blur(8px);
-    border-bottom:1px solid transparent;transition:border-color var(--dur) var(--ease);
+    border-bottom:var(--border-w) solid transparent;transition:border-color var(--dur-2) var(--ease-out);
     /* sabit header'i kok View Transition grubundan ayirir; yoksa dil degisirken
        sayfa icerigiyle birlikte capraz-solurken sabit konumda "hayalet" gibi ikiye
        katlanmis gorunurdu. */
     view-transition-name:site-header;}
-  .site-header.scrolled{border-bottom-color:var(--border);}
+  .site-header.scrolled{border-bottom-color:var(--rule);}
   .nav-inner{display:flex;align-items:center;justify-content:space-between;height:var(--header-h);
-    transition:height 320ms var(--ease-smooth);}
+    transition:height var(--dur-3) var(--ease-emph);}
   .site-header.scrolled .nav-inner{height:var(--header-h-sm);}
   /* min-height: header icinde dikey olarak 44px'lik dokunma hedefi birakir */
-  .logo{display:flex;align-items:center;min-height:44px;gap:9px;font-family:var(--font-display);font-weight:500;font-size:16px;letter-spacing:.01em;}
-  .logo-mark{height:22px;width:auto;display:block;filter:invert(1);transition:height 320ms var(--ease-smooth);}
+  .logo{display:flex;align-items:center;min-height:44px;gap:9px;font-family:var(--font-sans);font-weight:500;font-size:16px;letter-spacing:.01em;}
+  .logo-mark{height:22px;width:auto;display:block;filter:invert(1);transition:height var(--dur-3) var(--ease-emph);}
   /* logo mark koyu zemin icin beyaza cevrilir; acik temada ham hali gorunur kalir */
   [data-theme="light"] .logo-mark{filter:none;}
   .site-header.scrolled .logo-mark{height:19px;}
 
   /* pill capsule */
-  .nav-links{display:none;align-items:center;gap:4px;font-size:13.5px;color:var(--text-secondary);
-    border:1px solid var(--border);background:var(--surface);
-    border-radius:999px;padding:6px;}
-  .nav-links a{position:relative;padding:8px 15px;border-radius:999px;
-    transition:color var(--dur) var(--ease),background var(--dur) var(--ease),
-    opacity 560ms var(--ease-smooth),transform 560ms var(--ease-smooth);}
+  .nav-links{display:none;align-items:center;gap:4px;font-size:13.5px;color:var(--ink-2);
+    border:1px solid var(--rule);background:var(--paper-raised);
+    border-radius:var(--radius-pill);padding:6px;}
+  .nav-links a{position:relative;padding:8px 15px;border-radius:var(--radius-pill);
+    transition:color var(--dur-2) var(--ease-out),background var(--dur-2) var(--ease-out),
+    opacity var(--dur-4) var(--ease-emph),transform var(--dur-4) var(--ease-emph);}
   .js .nav-links a{opacity:0;transform:translateY(-10px);}
   .js body.is-ready .nav-links a{opacity:1;transform:translateY(0);}
-  .nav-links a:nth-child(1){transition-delay:40ms;}
-  .nav-links a:nth-child(2){transition-delay:90ms;}
-  .nav-links a:nth-child(3){transition-delay:140ms;}
-  .nav-links a:nth-child(4){transition-delay:190ms;}
-  .nav-links a:nth-child(5){transition-delay:240ms;}
-  .nav-links a:hover{color:var(--text-primary);}
-  .nav-links a.active{color:var(--text-primary);}
+  /* giris sirasi: --i her linke markup'ta yazilir */
+  .js .nav-links a{transition-delay:0s,0s,calc(var(--i, 0) * var(--stagger)),calc(var(--i, 0) * var(--stagger));}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a.active{color:var(--ink);}
   .nav-links a::before{content:"";position:absolute;bottom:4px;left:15px;right:15px;height:1.5px;
     border-radius:1px;background:var(--accent);transform:scaleX(0);transform-origin:center;
-    transition:transform 260ms var(--ease-smooth);}
+    transition:transform var(--dur-3) var(--ease-emph);}
   .nav-links a.active::before{transform:scaleX(1);}
 
   /* nav sag grup: tema butonu + CTA + hamburger.
@@ -150,8 +146,8 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
      Gorsel yukseklik 38px kalir; ::after ile 44px'lik dokunma alani eklenir
      (WCAG 2.5.8) — kapsulun disina tasar ama tiklamayi engellemez. */
   .lang-switch{position:relative;display:flex;align-items:center;gap:2px;height:38px;padding:3px;
-    border:1px solid var(--border);background:var(--surface);
-    border-radius:999px;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;}
+    border:1px solid var(--rule);background:var(--paper-raised);
+    border-radius:var(--radius-pill);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;}
   /* aktif dili gosteren kayar "hap": TR/EN arasinda ayri bir arkaplan yerine tek
      bir elemani kaydirarak geciyor. Ayni sayfada JS yok; gecis dil linkine tiklayip
      tam sayfa navigasyonuyla oluyor, bu yuzden asil "kayma" native View Transitions
@@ -159,15 +155,15 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
      transform burada yalnizca reduced-motion / desteklenmeyen tarayicilarda anlik
      ama en azindan tutarli bir dususe fallback olarak duruyor. */
   .lang-switch-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 4px);
-    border-radius:999px;background:var(--accent);transition:transform 360ms var(--ease-smooth);
+    border-radius:var(--radius-pill);background:var(--accent);transition:transform var(--dur-3) var(--ease-emph);
     view-transition-name:lang-pill;}
   .lang-switch-thumb.is-en{transform:translateX(calc(100% + 2px));}
   .lang-switch-link{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;
-    min-width:32px;height:100%;padding-inline:9px;border-radius:999px;color:var(--text-muted);
-    transition:color var(--dur) var(--ease),scale 100ms ease-out;}
+    min-width:32px;height:100%;padding-inline:9px;border-radius:var(--radius-pill);color:var(--ink-3);
+    transition:color var(--dur-2) var(--ease-out),scale var(--dur-1) var(--ease-out);}
   .lang-switch-link::after{content:"";position:absolute;top:50%;left:50%;
     transform:translate(-50%,-50%);width:100%;height:44px;}
-  .lang-switch-link:hover{color:var(--text-primary);}
+  .lang-switch-link:hover{color:var(--ink);}
   .lang-switch-link.is-active{color:var(--accent-on);}
   .lang-switch-link:active{scale:.92;}
 
@@ -178,17 +174,17 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
     transform:translate(-50%,-50%);width:44px;height:44px;}
   .theme-toggle{position:relative;
     display:inline-flex;align-items:center;justify-content:center;
-    width:38px;height:38px;flex:none;border-radius:999px;color:var(--text-secondary);
-    border:1px solid var(--border);background:var(--surface);
-    transition:color var(--dur) var(--ease),border-color var(--dur) var(--ease),
-    background var(--dur) var(--ease),scale 100ms ease-out;}
-  .theme-toggle:hover{color:var(--text-primary);border-color:var(--accent);}
+    width:38px;height:38px;flex:none;border-radius:var(--radius-pill);color:var(--ink-2);
+    border:1px solid var(--rule);background:var(--paper-raised);
+    transition:color var(--dur-2) var(--ease-out),border-color var(--dur-2) var(--ease-out),
+    background var(--dur-2) var(--ease-out),scale var(--dur-1) var(--ease-out);}
+  .theme-toggle:hover{color:var(--ink);border-color:var(--accent);}
   .theme-toggle:active{scale:.9;}
 
   /* iki ikon da her zaman DOM'da ve boyalı; display yerine transform/opacity ile
      degisirler ki gecis anime olabilsin. Ust uste, buton icinde ortalanmis. */
-  .theme-toggle .icon{position:absolute;inset:0;margin:auto;width:18px;height:18px;
-    transition:transform 400ms cubic-bezier(.16,1,.3,1),opacity 300ms ease;}
+  .theme-toggle .icon{position:absolute;inset:0;margin:auto;
+    transition:transform var(--dur-3) var(--ease-emph),opacity var(--dur-2) ease;}
   /* varsayilan (data-theme henuz yokken) koyu tema durumu */
   .theme-toggle .icon-moon{transform:rotate(0) scale(1);opacity:1;}
   .theme-toggle .icon-sun{transform:rotate(-90deg) scale(0);opacity:0;}
@@ -198,42 +194,42 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
   [data-theme="light"] .theme-toggle .icon-moon{transform:rotate(90deg) scale(0);opacity:0;}
 
   /* nav CTA button */
-  .nav-cta-btn{display:none;align-items:center;gap:7px;height:38px;padding-inline:16px;
-    background:var(--accent);color:var(--accent-on);border-radius:999px;font-size:13.5px;font-weight:500;
-    transition:background var(--dur) var(--ease),opacity 560ms var(--ease-smooth) 300ms,
-    translate 560ms var(--ease-smooth) 300ms,scale 100ms ease-out;}
-  .js .nav-cta-btn{opacity:0;translate:0 -10px;}
-  .js body.is-ready .nav-cta-btn{opacity:1;translate:0 0;}
-  .nav-cta-btn:hover{background:var(--accent-hover);}
-  .nav-cta-btn:active{scale:.96;}
-  .nav-cta-btn svg{transition:transform var(--dur) var(--ease);}
-  .nav-cta-btn:hover svg{transform:translateX(3px);}
+  /* gorunum Button (secondary/sm) bileseninden; burada yalnizca yerlesim ve giris */
+  .site-header .nav-actions .nav-cta-btn{display:none;
+    transition:border-color var(--dur-2) var(--ease-out),
+      opacity var(--dur-4) var(--ease-emph) calc(6 * var(--stagger)),
+      translate var(--dur-4) var(--ease-emph) calc(6 * var(--stagger)),
+      transform var(--dur-1) var(--ease-emph);}
+  .js .site-header .nav-actions .nav-cta-btn{opacity:0;translate:0 -10px;}
+  .js body.is-ready .site-header .nav-actions .nav-cta-btn{opacity:1;translate:0 0;}
 
   .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;
-    align-items:center;transition:scale 100ms ease-out;}
+    align-items:center;transition:scale var(--dur-1) var(--ease-out);}
   .nav-toggle:active{scale:.9;}
-  .nav-toggle-bar{width:20px;height:1.5px;background:var(--text-primary);transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease);}
+  .nav-toggle-bar{width:20px;height:1.5px;background:var(--ink);transition:transform var(--dur-2) var(--ease-out),opacity var(--dur-2) var(--ease-out);}
   .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
   .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2){opacity:0;}
   .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
 
-  @media (min-width:900px){
+  @media (min-width:860px){
     .nav-links{display:flex;}
-    .nav-cta-btn{display:inline-flex;}
+    .site-header .nav-actions .nav-cta-btn{display:inline-flex;}
     .nav-toggle{display:none;}
   }
 
-  .mobile-nav{border-top:1px solid var(--border);background:var(--bg);
+  .mobile-nav{border-top:1px solid var(--rule);background:var(--paper);
     max-height:calc(100dvh - var(--header-h-sm));overflow-y:auto;
-    opacity:0;translate:0 -8px;transition:opacity 220ms var(--ease-smooth),translate 220ms var(--ease-smooth);}
+    opacity:0;translate:0 -8px;transition:opacity var(--dur-2) var(--ease-emph),translate var(--dur-2) var(--ease-emph);}
   .mobile-nav[hidden]{display:none;}
   .mobile-nav.is-open{opacity:1;translate:0 0;}
   .mobile-nav ul{display:flex;flex-direction:column;padding:12px 24px 24px;}
-  .mobile-nav a{display:block;padding:14px 0;font-size:16px;color:var(--text-secondary);border-bottom:1px solid var(--border);}
+  .mobile-nav a{display:block;padding:14px 0;font-size:16px;color:var(--ink-2);border-bottom:1px solid var(--rule);}
   .mobile-nav a:last-child{border-bottom:none;color:var(--accent);}
 </style>
 
 <script>
+  import { THEME_COLOR, type Theme } from '../../lib/theme';
+
   // Hamburger'in acik/kapali aria-label'lari sunucuda sozlukten cozulup data-*
   // ile aktarilir; boylece istemci script'i sozlugu import etmek zorunda kalmaz.
   // bu elemanlar Nav markup'inda her zaman var; non-null iddiasi bu yuzden guvenli
@@ -266,12 +262,12 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
     themeToggle.setAttribute('aria-pressed', String(document.documentElement.getAttribute('data-theme') === 'dark'));
     themeToggle.addEventListener('click', function(){
       var current = document.documentElement.getAttribute('data-theme');
-      var next = current === 'dark' ? 'light' : 'dark';
+      var next: Theme = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       themeToggle!.setAttribute('aria-pressed', String(next === 'dark'));
       // tarayici cubugu / kaydirma cubugu da yeni temaya gecsin
       var meta = document.querySelector('meta[name="theme-color"]');
-      if(meta) meta.setAttribute('content', next === 'dark' ? '#0C0D0D' : '#F2F3F1');
+      if(meta) meta.setAttribute('content', THEME_COLOR[next]);
       // engellenmis site verisinde firlatir; tema yine de degissin diye sarmalanir
       try { localStorage.setItem('theme', next); } catch(e) {}
     });

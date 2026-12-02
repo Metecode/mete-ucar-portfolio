@@ -1,0 +1,26 @@
+---
+// Numarali form satiri etiketi — sitenin imza ogesi ("doldurulmus police
+// formu"): mono, kucuk, numara accent renginde ve tabular. Ornek:
+//   <FieldLabel no={1}>Bankasurans platformu</FieldLabel>  ->  01 Bankasurans platformu
+// Numara dekoratiftir; anlam metinde oldugu icin ekran okuyucuya da okunur
+// (sira bilgisi zararsiz). Pencere kromu / editor sekmesi taklidi yok.
+interface Props {
+  /** 1 -> "01". Verilmezse yalnizca metin. */
+  no?: number;
+  as?: 'p' | 'span' | 'div';
+  class?: string;
+}
+
+const { no, as: Tag = 'p', class: className } = Astro.props;
+---
+
+<Tag class:list={['field-label', className]}>
+  {no !== undefined && <span class="field-no">{String(no).padStart(2, '0')}</span>}
+  <slot />
+</Tag>
+
+<style>
+  .field-label{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--space-1) 10px;
+    font-family:var(--font-mono);font-size:12px;line-height:var(--leading--2);color:var(--ink-3);}
+  .field-no{color:var(--accent);font-variant-numeric:tabular-nums;}
+</style>
