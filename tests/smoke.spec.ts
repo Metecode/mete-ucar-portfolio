@@ -215,6 +215,8 @@ test('yazi kartlari: tarih ve konular', async ({ page }) => {
     }
     await expect(cards.first().locator('time')).toHaveText(date);
   }
+});
+
 test('mobil menu: ilk linke odak, arka plan inert, odak tuzagi, Esc', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile', 'hamburger yalnizca mobilde');
   await page.goto('/');
@@ -291,6 +293,8 @@ test('iletisim formu: gonderilirken buton genisligi sabit', async ({ page }) => 
 
   release();
   await expect(page.locator('#form-status')).toHaveClass(/is-success/);
+});
+
 // Performans: sayfada tek scroll dinleyicisi (ortak rAF dongusu, src/lib/scroll.ts)
 test('scroll: tek dinleyici', async ({ page }) => {
   await page.addInitScript(() => {
