@@ -229,6 +229,7 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
 
 <script>
   import { THEME_COLOR, type Theme } from '../../lib/theme';
+  import { onScroll } from '../../lib/scroll';
 
   // Hamburger'in acik/kapali aria-label'lari sunucuda sozlukten cozulup data-*
   // ile aktarilir; boylece istemci script'i sozlugu import etmek zorunda kalmaz.
@@ -240,18 +241,22 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
   // header border on scroll -- histerezis: esigin tam ustunde gidip gelen
   // kucuk scroll oynamalari sinifi surekli acip kapatmasin
   var header = document.getElementById('site-header')!;
+  // scroll progress yedegi: #scroll-progress BaseLayout'ta; scroll() zaman
+  // cizelgesini desteklemeyen tarayicida transform: scaleX ile (width degil,
+  // layout tetiklemez). Burada, cunku ortak scroll dongusu bu script'te yuklu.
+  var progressBar = document.getElementById('scroll-progress');
+  if(progressBar && !CSS.supports('animation-timeline: scroll()')){
+    onScroll(function(y){
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar!.style.transform = 'scaleX(' + (docHeight > 0 ? Math.min(y / docHeight, 1) : 0) + ')';
+    });
+  }
+
   var isScrolled = false;
-  var headerTicking = false;
-  function applyScrolledState(){
-    headerTicking = false;
-    var y = window.scrollY;
+  onScroll(function(y){
     if(!isScrolled && y > 24){ isScrolled = true; header.classList.add('scrolled'); }
     else if(isScrolled && y < 6){ isScrolled = false; header.classList.remove('scrolled'); }
-  }
-  document.addEventListener('scroll', function(){
-    if(!headerTicking){ requestAnimationFrame(applyScrolledState); headerTicking = true; }
-  }, {passive:true});
-  applyScrolledState();
+  });
 
   // tema degistirme: <html data-theme> + localStorage
   var themeToggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
@@ -311,10 +316,8 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
   var navSections = ['hakkimda','ne-yapiyorum','projeler','yazilar','off-the-clock','iletisim']
     .map(function(id){ return document.getElementById(id); });
   var navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-  var ticking = false;
 
-  function updateActiveLink(){
-    var scrollTop = window.scrollY;
+  onScroll(function(scrollTop){
     var refLine = scrollTop + window.innerHeight * 0.35;
     var currentId: string | null = null;
     for(var i = 0; i < navSections.length; i++){
@@ -328,10 +331,5 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
         link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
       });
     }
-    ticking = false;
-  }
-  document.addEventListener('scroll', function(){
-    if(!ticking){ requestAnimationFrame(updateActiveLink); ticking = true; }
-  }, {passive:true});
-  updateActiveLink();
+  });
 </script>

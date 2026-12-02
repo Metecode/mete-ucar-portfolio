@@ -120,20 +120,10 @@ const jsonLd = buildJsonLd(lang, site, pageUrl);
   <slot />
 
   <script>
-    // scroll progress bar (rAF-throttled)
-    var progressBar = document.getElementById('scroll-progress')!;
-    var ticking = false;
-
-    function updateOnScroll(){
-      var scrollTop = window.scrollY;
-      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
-      ticking = false;
-    }
-    document.addEventListener('scroll', function(){
-      if(!ticking){ requestAnimationFrame(updateOnScroll); ticking = true; }
-    }, {passive:true});
-    updateOnScroll();
+    // scroll progress bar (#scroll-progress, yukarida): destekleyen tarayicida
+    // tamamen CSS (animation-timeline: scroll(), global.css). JS yedegi Nav
+    // script'inde, ortak scroll dongusunde. Bu script import'suz kalir ki
+    // HTML'e inline gomulsun (ayri bir JS istegi olmasin).
 
     // entrance animations on load (nav links etc. keyed off body.is-ready)
     // tema renk gecisleri de ilk frame'den sonra acilir: ilk boyama flash'siz,

@@ -93,8 +93,19 @@ input,textarea{font:inherit;color:inherit;}
 .reveal-wipe.is-visible{clip-path:inset(0 0 0 0);}
 
 /* ---------- scroll progress ---------- */
-.scroll-progress{position:fixed;top:0;left:0;height:2px;width:0%;background:var(--accent);
-  z-index:var(--z-progress);}
+/* Tam genislik, scaleX ile olceklenir (width animasyonu her karede layout
+   tetikliyordu). scroll() destekleniyorsa kaydirma zaman cizelgesine bagli CSS
+   animasyonu; yoksa BaseLayout'taki JS ayni transform'u yazar. */
+.scroll-progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--accent);
+  z-index:var(--z-progress);transform-origin:0 50%;transform:scaleX(0);}
+@supports (animation-timeline: scroll()){
+  .scroll-progress{animation:scroll-progress auto linear both;}
+  /* timeline ayri secicide: ayni kuralda olunca build'in CSS kucultucusu ikisini
+     tek `animation` kisayoluna birlestiriyor; Chrome kisayolda timeline kabul
+     etmedigi icin bildirim gecersiz sayiliyordu */
+  html .scroll-progress{animation-timeline:scroll(root block);}
+}
+@keyframes scroll-progress{to{transform:scaleX(1);}}
 
 /* ---------- skip link ---------- */
 .skip-link{position:absolute;left:var(--space-4);top:-60px;background:var(--accent);color:var(--accent-on);
