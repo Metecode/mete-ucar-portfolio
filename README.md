@@ -13,7 +13,7 @@ Kişisel portfolyo sitem — kurumsal frontend geliştirici olarak
 - **Elde yazılmış CSS** — CSS custom property'leriyle kurulmuş tasarım
   token'ları (`src/styles/tokens.css`), framework yok
 - İçerik yönetimi için **Astro Content Collections** (Zod şemalı)
-- **Astro Fonts API** — fontlar build sırasında indirilip self-host ediliyor
+- **Astro Fonts API** (local) — fontlar repoda (`src/assets/fonts/`, OFL); build ağa bağlı değil
   (3. taraf istek yok, fallback metrikleri eşlenmiş)
 - **@astrojs/sitemap**, Open Graph ve JSON-LD (`src/lib/seo.ts`)
 - **Playwright** — smoke testleri ve görsel regresyon
@@ -47,11 +47,18 @@ Görsel testler (`tests/visual.spec.ts`) font render'ı işletim sistemine göre
 değiştiği için yalnızca Linux'ta (CI) koşar; baseline'lar
 `tests/__screenshots__/linux/` altında tutulur.
 
-- **İlk kurulum:** CI ilk koşuda eksik baseline'ları üretir ve
-  `visual-baselines-linux` artifact'ı olarak yükler. İndirip
-  `tests/__screenshots__/linux/` altına commit edin.
-- **Tasarım bilinçli olarak değiştiyse:** Actions → CI → *Run workflow* →
-  `update_snapshots` işaretli çalıştırın, yeni artifact'ı commit edin.
+- Baseline eksikse test **başarısız** olur (CI `--update-snapshots=none`).
+  Yeni bir ekran görüntüsü testi ekleyen PR, baseline'ını da commit'ler.
+- **Tasarım bilinçli olarak değiştiyse:** baseline'ları CI ile aynı imajda
+  yerelde üretin (imaj sürümü `@playwright/test` ile aynı olmalı; anonim
+  `node_modules` volume'ü Windows/macOS'ta derlenmiş native paketleri gizler):
+
+  ```sh
+  docker run --rm -v "${PWD}:/work" -v /work/node_modules -w /work     mcr.microsoft.com/playwright:v1.65.2-noble     bash -c "npm ci && npm run build && npx playwright test --update-snapshots"
+  ```
+
+  Alternatif: Actions → CI → *Run workflow* → `update_snapshots` işaretli
+  çalıştırın, `visual-baselines-linux` artifact'ını commit edin.
 - **Yerelde denemek için:** `VISUAL=1 npm test` (çıktısı git'e girmez).
 
 ## Yapı

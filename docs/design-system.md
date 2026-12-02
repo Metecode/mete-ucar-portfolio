@@ -22,6 +22,10 @@ Kaynaklar:
 5. Aynı ekranda en fazla bir hareketli öğe dikkat çeker.
 6. Animasyonlar yalnızca `transform`, `opacity` ve `clip-path` üzerinde çalışır;
    başlangıç durumları `html.js` altında tanımlanır (JS yoksa içerik görünür).
+   **Bilinçli istisna:** `TextLink` alt çizgisi `background-size` ile anime edilir
+   (accent katmanı 0 → %100). Çizgi metnin satır kırılımlarını izlemeli; bunu
+   `transform` ya da `clip-path` ile çok satırlı bir linkte yapmak mümkün değil.
+   Süre kısa (`--dur-2`) ve yalnızca hover'da çalıştığı için maliyeti ihmal edilebilir.
 
 ## Renk
 
@@ -78,7 +82,11 @@ ile üretilir; elle düzenlenmez.
 | Instrument Serif, yalnızca italik | `--font-serif` (`.emph`) | Tek kelimelik vurgu, makale başlıkları |
 | JetBrains Mono | `--font-mono` | Alan etiketi, numara, künye |
 
-Fontlar Astro Fonts API ile self-host edilir (`latin` + `latin-ext`).
+Fontlar repodadır (`src/assets/fonts/`, her ailenin yanında `OFL.txt`) ve Astro Fonts
+API'nin local sağlayıcısıyla servis edilir: build ağa bağlı değildir. Dosyalar Google
+Fonts'un `latin` + `latin-ext` alt kümeleridir (Türkçe: `ı` latin'de; `ş ğ İ`
+latin-ext'te), `unicode-range` ile yalnızca gereken dosya iner. Yalnızca Sans
+`latin` preload edilir. Bütçe (TR ana sayfa): ≤ 4 dosya, ≤ 125 KB (test edilir).
 
 | Token | Boyut (mobil → masaüstü) | Satır yüksekliği | Kullanım |
 | --- | --- | --- | --- |
@@ -127,7 +135,7 @@ Fontlar Astro Fonts API ile self-host edilir (`latin` + `latin-ext`).
 
 | Bileşen | Props | Not |
 | --- | --- | --- |
-| `Button` | `variant` `primary` \| `secondary`, `size` `sm` (40px) \| `md` (48px), `icon`, `href?` | `href` varsa `<a>`, yoksa `<button type="button">`. Press `scale(.97)` |
+| `Button` | `variant` `primary` \| `secondary`, `size` `sm` (40px) \| `md` (48px), `icon`, `href?` | `href` varsa `<a>`, yoksa `<button type="button">`. Press `scale(.97)`. Loading durumunda genişlik sabit kalır (F5: Contact gönder butonu metin yerine gösterge aldığında yer değiştirmez; normal durumdaki genişlik `min-width` olarak korunur) |
 | `TextLink` | `href`, `external?`, `icon?`, `tone` `default` \| `muted` \| `accent` | Alt çizgi hover'da accent ile soldan sağa çizilir; 44px dokunma hedefi |
 | `FieldLabel` | `no?`, `as?` | `01 Bankasürans platformu`: imza öğesi |
 | `TagList` | `items`, `label?` | Mono, 2px köşe; hap değil |
