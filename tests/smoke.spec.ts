@@ -201,3 +201,18 @@ test('font preload: tam 1 adet, Instrument Sans latin', async ({ page, request }
     expect(body.equals(expected), `${path}: ${href} instrument-sans-latin.woff2 degil`).toBe(true);
   }
 });
+
+// Yazi kartlari: tarih (<time datetime>) ve konu listesi; dile gore bicim
+test('yazi kartlari: tarih ve konular', async ({ page }) => {
+  for (const [path, date] of [['/', '13 Şub 2026'], ['/en/', 'Feb 13, 2026']] as const) {
+    await page.goto(path);
+    const cards = page.locator('.article-card');
+    const n = await cards.count();
+    expect(n).toBeGreaterThan(0);
+    for (const card of await cards.all()) {
+      await expect(card.locator('.article-meta time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
+      expect(await card.locator('.article-topics li').count()).toBeGreaterThan(0);
+    }
+    await expect(cards.first().locator('time')).toHaveText(date);
+  }
+});

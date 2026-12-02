@@ -101,6 +101,7 @@ const tr = {
   // ---------- yazilar ----------
   'writing.title': 'Yazılar',
   'writing.all': "Medium'da tümünü gör →",
+  'writing.topics': 'Konular',
   'writing.empty.text': 'Henüz burada yazı yok. Yeniler',
   'writing.empty.link': 'Medium hesabımda',
   'writing.empty.suffix': 'yayımlanıyor.',
@@ -250,6 +251,7 @@ const en: Record<UIKey, string> = {
   // ---------- yazilar ----------
   'writing.title': 'Writing',
   'writing.all': 'See all on Medium →',
+  'writing.topics': 'Topics',
   'writing.empty.text': 'No posts here yet. New ones go up',
   'writing.empty.link': 'on my Medium',
   'writing.empty.suffix': '.',

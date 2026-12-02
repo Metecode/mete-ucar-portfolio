@@ -9,6 +9,11 @@ const lang = getLangFromUrl(Astro.url);
 const articles = (await getCollection('articles')).sort(
   (a, b) => a.data.order - b.data.order
 );
+
+// tarih UTC gece yarisi olarak parse edilir; saat dilimi kaydirip gunu degistirmesin
+const dateFmt = new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-US', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+});
 ---
 
 <section id="yazilar" class="section">
@@ -39,9 +44,15 @@ const articles = (await getCollection('articles')).sort(
           target="_blank"
           rel="noopener"
         >
-          <p class="article-meta">{pick(article.data.readingTime, lang)}</p>
+          <p class="article-meta">
+            <time datetime={article.data.date.toISOString().slice(0, 10)}>{dateFmt.format(article.data.date)}</time>
+            <span aria-hidden="true"> · </span>{pick(article.data.readingTime, lang)}
+          </p>
           <h3>{pick(article.data.title, lang)}</h3>
           <p>{pick(article.data.excerpt, lang)}</p>
+          <ul class="article-topics" aria-label={t('writing.topics', lang)}>
+            {article.data.topics.map((topic) => <li>{topic}</li>)}
+          </ul>
         </a>
       ))}
     </div>
@@ -60,6 +71,10 @@ const articles = (await getCollection('articles')).sort(
   .article-card:hover{border-color:var(--accent);transform:translateY(-2px);}
   .article-meta{font-family:var(--font-mono);font-size:12px;color:var(--ink-3);margin-bottom:10px;}
   .article-card h3{font-size:17px;margin-bottom:8px;font-weight:500;}
+  /* konular: meta satiriyla ayni mono dil, kapsul yok; "/" ile ayrilir */
+  .article-topics{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:14px;
+    font-family:var(--font-mono);font-size:12px;color:var(--ink-3);}
+  .article-topics li+li::before{content:"/" / "";margin-inline:8px;color:var(--rule-strong);}
   .article-card p{color:var(--ink-2);font-size:14px;line-height:1.6;}
   @media (min-width:860px){
     .article-card.is-featured{padding:32px;border-left:2px solid var(--accent);}
