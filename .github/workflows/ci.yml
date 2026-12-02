@@ -19,13 +19,13 @@ jobs:
   check-and-test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Gorsel baseline'lar bu imajla uretilir (README); render farki olmasin diye CI
+    # da ayni imajda kosar. Surum @playwright/test ile ayni olmali.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --user 1001
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
 
       - run: npm ci
 
@@ -47,9 +47,6 @@ jobs:
             echo "$f: $n @font-face"
             [ "$n" -gt 0 ] || { echo "::error file=$f::@font-face yok, fontlar build'e girmemis"; exit 1; }
           done
-
-      - name: Playwright tarayicisi
-        run: npx playwright install --with-deps chromium
 
       # Baseline modu:
       #  - manuel tetikleme + update_snapshots: hepsi yeniden yazilir (artifact'tan commit'lenir)
