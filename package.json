@@ -9,14 +9,19 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "test": "playwright test",
+    "test:update": "playwright test --update-snapshots",
+    "og": "node --experimental-strip-types --no-warnings scripts/og.mjs"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.2",
-    "astro": "^7.0.7",
-    "tailwindcss": "^4.3.2"
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.0.7"
   },
   "devDependencies": {
-    "playwright-core": "^1.61.1"
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.65.2",
+    "typescript": "^6.0.3"
   }
 }

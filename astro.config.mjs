@@ -1,7 +1,13 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
-import tailwindcss from '@tailwindcss/vite';
+// Fontlar build sirasinda indirilip siteyle birlikte servis edilir (self-host):
+// Google'a 3. taraf istek yok, render'i bloklayan harici CSS yok. Fallback
+// fontlarin metrikleri otomatik eslenir, boylece font yuklenirken CLS olusmaz.
+// latin-ext: Turkce karakterler (ş, ğ, ı, İ ...) icin sart.
+/** @type {[string, ...string[]]} */
+const subsets = ['latin', 'latin-ext'];
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,7 +19,44 @@ export default defineConfig({
     locales: ['tr', 'en'],
     routing: { prefixDefaultLocale: false },
   },
-  vite: {
-    plugins: [tailwindcss()]
-  }
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Instrument Sans',
+      cssVariable: '--font-instrument-sans',
+      weights: [400, 500, 600],
+      styles: ['normal'],
+      subsets,
+      fallbacks: ['sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Inter',
+      cssVariable: '--font-inter',
+      weights: [400, 500, 600],
+      styles: ['normal'],
+      subsets,
+      fallbacks: ['sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'JetBrains Mono',
+      cssVariable: '--font-jetbrains-mono',
+      weights: [400, 500],
+      styles: ['normal'],
+      subsets,
+      fallbacks: ['monospace'],
+    },
+  ],
+  integrations: [
+    sitemap({
+      // 404 sayfasi indekslenmez
+      filter: (page) => !page.includes('/404'),
+      // TR <-> EN sayfalari sitemap'te xhtml:link alternates ile birbirine baglanir
+      i18n: {
+        defaultLocale: 'tr',
+        locales: { tr: 'tr-TR', en: 'en-US' },
+      },
+    }),
+  ],
 });

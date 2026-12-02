@@ -13,6 +13,10 @@ Kişisel portfolyo sitem — kurumsal frontend geliştirici olarak
 - **Elde yazılmış CSS** — CSS custom property'leriyle kurulmuş tasarım
   token'ları (`src/styles/tokens.css`), framework yok
 - İçerik yönetimi için **Astro Content Collections** (Zod şemalı)
+- **Astro Fonts API** — fontlar build sırasında indirilip self-host ediliyor
+  (3. taraf istek yok, fallback metrikleri eşlenmiş)
+- **@astrojs/sitemap**, Open Graph ve JSON-LD (`src/lib/seo.ts`)
+- **Playwright** — smoke testleri ve görsel regresyon
 - **Formspree** — iletişim formu
 - **Netlify** — CI/CD ve hosting
 
@@ -31,7 +35,24 @@ npm install
 npm run dev      # localhost:4321
 npm run build    # üretim derlemesi (dist/)
 npm run preview  # derlemeyi yerelde önizle
+
+npm run check    # astro check (TypeScript + .astro tip kontrolü)
+npm test         # Playwright testleri (önce npm run build)
+npm run og       # paylaşım görsellerini (public/og-*.png) yeniden üret (önce build)
 ```
+
+### Görsel regresyon
+
+Görsel testler (`tests/visual.spec.ts`) font render'ı işletim sistemine göre
+değiştiği için yalnızca Linux'ta (CI) koşar; baseline'lar
+`tests/__screenshots__/linux/` altında tutulur.
+
+- **İlk kurulum:** CI ilk koşuda eksik baseline'ları üretir ve
+  `visual-baselines-linux` artifact'ı olarak yükler. İndirip
+  `tests/__screenshots__/linux/` altına commit edin.
+- **Tasarım bilinçli olarak değiştiyse:** Actions → CI → *Run workflow* →
+  `update_snapshots` işaretli çalıştırın, yeni artifact'ı commit edin.
+- **Yerelde denemek için:** `VISUAL=1 npm test` (çıktısı git'e girmez).
 
 ## Yapı
 
@@ -41,9 +62,12 @@ src/
 ├── content/
 │   ├── projects/   # her proje bir markdown dosyası
 │   └── articles/   # her yazı bir markdown dosyası
-├── layouts/        # BaseLayout: head, tema script'i, global script'ler
-├── pages/          # index.astro, 404.astro
+├── layouts/        # BaseLayout: head, SEO, tema script'i, global script'ler
+├── lib/            # seo.ts: Open Graph + JSON-LD, sosyal linkler
+├── pages/          # index.astro, en/index.astro, 404.astro
 └── styles/         # tokens.css (tasarım token'ları) + global.css
+scripts/og.mjs      # paylaşım görseli üretici
+tests/              # Playwright: smoke + görsel regresyon
 ```
 
 ## İçerik ekleme
