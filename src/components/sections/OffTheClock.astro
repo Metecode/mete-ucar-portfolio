@@ -25,8 +25,10 @@ const photos = [
       {photos.map((photo, i) => (
         <figure class:list={['photo-card', { 'is-lead': i === 0 }]}>
           <div class="photo-media">
-            <!-- buyuk kart iki kat genis gosterildigi icin daha yuksek cozunurlukte uretilir -->
-            <Image src={photo.src} alt={photo.alt} width={i === 0 ? 1200 : 750} height={i === 0 ? 1600 : 1000} format="webp" loading="lazy" class="photo-img" />
+            <!-- buyuk kart iki kat genis gosterildigi icin daha yuksek cozunurlukte uretilir.
+                 Yuruyus fotografi ustten kirpildi (bulut payi azaldi, ~kare): yalnizca
+                 genislik verilir, oran dosyadan gelir; kart yine cover ile doldurur. -->
+            <Image src={photo.src} alt={photo.alt} width={i === 0 ? 1200 : 750} height={i === 0 ? undefined : 1000} format="webp" loading="lazy" class="photo-img" />
           </div>
           <figcaption class="photo-caption">{photo.caption}</figcaption>
         </figure>
@@ -54,6 +56,9 @@ const photos = [
 
   .photo-img{width:100%;height:100%;object-fit:cover;display:block;}
   .photo-card.is-lead .photo-img{position:absolute;inset:0;}
+  /* kart fotograftan dar (3:4 / 4:5): yanlardan kirpilirken kisi ve dag
+     sirti merkezde kalsin diye odak biraz saga */
+  .photo-card.is-lead .photo-img{object-position:60% center;}
 
   .photo-caption{padding:10px 14px;font-family:var(--font-mono);
     font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--rule);flex-shrink:0;}

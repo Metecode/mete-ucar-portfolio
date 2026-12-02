@@ -13,6 +13,6 @@ linkLabel:
   en: "View project"
 repo: "https://github.com/batuhanyavuz466-tech/RFID-QR-APP"
 image: "../../assets/projects/artibir-nfc.jpg"
-imagePosition: "center 54%"
+imageFit: "contain"
 order: 4
 ---
