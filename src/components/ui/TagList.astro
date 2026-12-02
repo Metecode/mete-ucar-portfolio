@@ -1,0 +1,23 @@
+---
+// Teknoloji etiketleri. Hap degil (hap yalnizca dil degistiricide):
+// --radius-1 (2px) kose, mono, ince cetvel cerceve.
+interface Props {
+  items: readonly string[];
+  class?: string;
+  /** Ekran okuyucu icin listeye ad (ornegin "Kullanilan teknolojiler"). */
+  label?: string;
+}
+
+const { items, class: className, label } = Astro.props;
+---
+
+<ul class:list={['tag-list', className]} aria-label={label}>
+  {items.map((item) => <li class="tag">{item}</li>)}
+</ul>
+
+<style>
+  .tag-list{display:flex;flex-wrap:wrap;gap:var(--space-2);}
+  .tag{font-family:var(--font-mono);font-size:12px;line-height:var(--leading--2);color:var(--ink-2);
+    background:var(--paper-raised);border:var(--border-w) solid var(--rule);border-radius:var(--radius-1);
+    padding:5px 10px;}
+</style>

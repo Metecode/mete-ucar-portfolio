@@ -13,7 +13,8 @@
     "check": "astro check",
     "test": "playwright test",
     "test:update": "playwright test --update-snapshots",
-    "og": "node --experimental-strip-types --no-warnings scripts/og.mjs"
+    "og": "node --experimental-strip-types --no-warnings scripts/og.mjs",
+    "tokens": "node scripts/tokens-check.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

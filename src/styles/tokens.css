@@ -1,105 +1,151 @@
-/* ---------- tokens ---------- */
-/* Renk tokenleri temaya gore iki kez tanimlanir; data-theme <html>'de tutulur.
-   :root ve [data-theme="dark"] ayni ozgullukte oldugu icin light bloku sonra gelmeli. */
+/* =====================================================================
+   Design tokens — "Kayit Defteri" (Ledger)
+   ---------------------------------------------------------------------
+   Kural: bilesenlerde ham renk (hex/rgb) veya ham sure (ms/s) yazilmaz;
+   her deger buradan gelir. `npm run tokens` bunu ve kontrast esiklerini
+   denetler (CI'da da kosar). Belge: docs/design-system.md
+   ===================================================================== */
+
+/* ---------- renk: tema bazli ---------- */
 /* Gorsel referans: doldurulmus bir police formu. Zemin notr kagit, vurgu formu
    dolduran kalemin karbon-mavi murekkebi. Kararlar olculerek verildi:
    - Vurgu, Tailwind blue/indigo/sky/slate tonlarinin hepsinden >=6.8 dE2000
      uzakta (koyu #9AA3D5 -> 6.8, acik #3C558B -> 8.5); hazir tema mavisi degil.
    - Zemin bilincli olarak sicak krem DEGIL: sicak krem + turuncu vurgu Claude
      arayuzuyle birebir cakisiyordu (yuzey dE 0.2).
-   - Tum metin/zemin ciftleri AA (>=4.5:1); en dusugu acik temada --success/--bg = 4.78. */
+   - Derinlik golgeyle degil yuzey adimlariyla verilir (paper -> raised).
+   :root ve [data-theme="dark"] ayni ozgullukte; light bloku sonra gelmeli.
+   Not: --paper degerleri src/lib/theme.ts'teki theme-color ile ayni olmali
+   (npm run tokens kontrol eder). */
 :root,
 [data-theme="dark"]{
-  --bg:#0C0D0D;
-  --surface:#151717;
-  --surface-2:#1B1D1D;
-  --border:#272A2A;
-  --border-strong:#383C3C;
-  --text-primary:#ECEEEC;
-  --text-secondary:#A0A5A3;
-  --text-muted:#8C9290;
+  /* kagit: zemin katmanlari */
+  --paper:#0C0D0D;
+  --paper-raised:#151717;
+  --paper-sunken:#090A0A;
+  /* murekkep: metin */
+  --ink:#ECEEEC;
+  --ink-2:#A0A5A3;          /* aciklama */
+  --ink-3:#8C9290;          /* meta, etiket */
+  /* vurgu: odak, aktif cizgi, numaralar, linkler. Ekranin %5'ini gecmez */
   --accent:#9AA3D5;
   --accent-hover:#B4BAE0;
-  --accent-link:#9AA3D5;
-  --accent-on:#0A1020;
-  --success:#6FCF8E;
-  --danger:#FF8A7A;
+  --accent-on:#0A1020;      /* accent zemin uzerindeki metin */
+  /* cetvel: hairline'lar */
+  --rule:#272A2A;           /* ayirici (dekoratif) */
+  --rule-strong:#383C3C;    /* bolum basi (dekoratif) */
+  --rule-control:#626766;   /* form kontrolu siniri: UI bileseni, >=3:1 */
+  /* durum */
+  --ok:#6FCF8E;
+  --error:#FF8A7A;
+  --overlay-shadow:rgb(0 0 0 / .5);
   color-scheme:dark;
 }
 
-/* zemin notr kagit; yuzeyler zeminden ACIK, boylece kartlar hafif yukselmis durur */
 [data-theme="light"]{
-  --bg:#F2F3F1;
-  --surface:#FAFAF9;
-  --surface-2:#FFFFFF;
-  --border:#DCDEDA;
-  --border-strong:#C2C5C0;
-  --text-primary:#181A19;
-  --text-secondary:#515653;
-  --text-muted:#626864;
+  --paper:#F2F3F1;
+  --paper-raised:#FAFAF9;
+  --paper-sunken:#E9EBE7;
+  --ink:#181A19;
+  --ink-2:#515653;
+  --ink-3:#626864;
   --accent:#3C558B;
   --accent-hover:#2F4575;
-  --accent-link:#3C558B;
   --accent-on:#FFFFFF;
-  --success:#1F7A4D;
-  --danger:#B42A2A;
+  --rule:#DCDEDA;
+  --rule-strong:#C2C5C0;
+  --rule-control:#858A86;
+  --ok:#1F7A4D;
+  --error:#B42A2A;
+  --overlay-shadow:rgb(24 26 25 / .18);
   color-scheme:light;
 }
 
-/* temadan bagimsiz tokenler */
+/* ---------- temadan bagimsiz ---------- */
 :root{
-  /* --font-instrument-sans vb. Astro Fonts API'den gelir (astro.config.mjs);
-     metrikleri eslenmis fallback ailesini de icerir. */
-  --font-display:var(--font-instrument-sans);
-  --font-body:var(--font-inter);
+  /* --- font aileleri ---
+     --font-instrument-* Astro Fonts API'den gelir (astro.config.mjs) ve
+     metrikleri eslenmis fallback ailesini de icerir.
+     Serif yalnizca italik vurgu ve makale basliklari icin. */
+  --font-sans:var(--font-instrument-sans);
+  --font-serif:var(--font-instrument-serif);
   --font-mono:var(--font-jetbrains-mono);
-  --radius-sm:4px;
-  --radius-md:8px;
+
+  /* --- tipografi olcegi (mobil -> masaustu) --- */
+  --step-6:clamp(48px, 9vw, 128px);     /* hero basligi */
+  --step-5:clamp(40px, 6vw, 80px);      /* kapanis cumlesi */
+  --step-4:clamp(32px, 4.2vw, 56px);    /* bolum basligi */
+  --step-3:clamp(24px, 2.6vw, 32px);    /* proje basligi, lead madde */
+  --step-2:20px;                        /* alt baslik */
+  --step-1:17px;                        /* lead paragraf */
+  --step-0:16px;                        /* govde */
+  --step--1:13px;                       /* meta, form etiketi */
+  --step--2:11.5px;                     /* kunye, numara (mono) */
+
+  --leading-6:.95;
+  --leading-5:1;
+  --leading-4:1.05;
+  --leading-3:1.2;
+  --leading-2:1.35;
+  --leading-1:1.6;
+  --leading-0:1.65;
+  --leading--1:1.5;
+  --leading--2:1.4;
+
+  --tracking-display:-.03em;
+  --tracking-tight:-.02em;
+  --tracking-mono:.06em;
+
+  /* --- bosluk (4px taban) --- */
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+  --space-7:48px;
+  --space-8:64px;
+  --space-9:96px;
+  --space-10:128px;
+  --space-11:160px;
+
+  /* --- layout --- */
+  /* Not: plan 1240px ongoruyor; bolum kompozisyonlari F3-F5'te yenilenirken
+     genisletilecek. Simdilik mevcut genislik korunuyor. */
   --container:1120px;
+  --measure:65ch;                       /* okuma sutunu */
+  --gutter:clamp(20px, 4vw, 48px);      /* yatay kenar boslugu: mobil 20 -> masaustu 48 */
   --header-h:76px;
   --header-h-sm:60px;
-  --dur:220ms;
-  --ease:cubic-bezier(.2,.7,.2,1);
-  --ease-smooth:cubic-bezier(.16,1,.3,1);
-}
 
-/* ---------- cv linki animasyonu ---------- */
-/* Buradaki :root'un disina, ornegin Hero.astro'nun scoped stiline
-   tasinirsa Astro scope selector'i ekler ve keyframe eslesmez (marquee'de
-   yasanan bug); bu yuzden global tokens.css'te tutuluyor. */
-@keyframes cv-bounce{
-  0%{transform:translateY(0);}
-  40%{transform:translateY(3px);}
-  55%{transform:translateY(-1px);}
-  100%{transform:translateY(0);}
-}
+  /* --- kirilim noktalari (yalnizca belge) ---
+     CSS degiskenleri @media icinde kullanilamadigi icin degerler burada
+     belgelenir; media query'ler yalnizca bu dort degeri kullanir:
+       sm 640px · md 860px · lg 1100px · xl 1440px
+     Bilesen ici duzen icin container query tercih edilir. */
 
-/* ---------- tema gecis animasyonu ---------- */
-/* Sadece renk ozellikleri anime edilir; "all" kullanilmaz, yoksa buton basma,
-   scroll reveal ve hover transformlari bozulur.
-   .theme-transitions-enabled ilk frame'den sonra JS ile eklenir: ilk boyamada
-   renkler solarak gelmez, sonraki toggle'lar yumusak gecer. */
-html.theme-transitions-enabled,
-html.theme-transitions-enabled body,
-html.theme-transitions-enabled .nav-links,
-html.theme-transitions-enabled .stack-strip{
-  transition:background-color 400ms ease,border-color 400ms ease,color 400ms ease;
-}
+  /* --- border, radius --- */
+  --border-w:1px;
+  --focus-w:2px;
+  --focus-offset:3px;
+  --radius-0:0;          /* buton, input, fotograf */
+  --radius-1:2px;        /* etiket */
+  --radius-2:6px;        /* gorsel cercevesi */
+  --radius-pill:999px;   /* yalnizca dil degistirici */
 
-/* Asagidakilerin kendi transition'lari var; shorthand uzerine yazilacagi icin
-   mevcut hover/scroll gecisleri de birlikte yeniden tanimlanir. */
-html.theme-transitions-enabled .site-header{
-  transition:background-color 400ms ease,color 400ms ease,
-             border-color var(--dur) var(--ease);
-}
-html.theme-transitions-enabled .work-card,
-html.theme-transitions-enabled .project-card,
-html.theme-transitions-enabled .article-card{
-  transition:background-color 400ms ease,color 400ms ease,
-             border-color var(--dur) var(--ease),transform var(--dur) var(--ease);
-}
-html.theme-transitions-enabled .form-field input,
-html.theme-transitions-enabled .form-field textarea{
-  transition:background-color 400ms ease,color 400ms ease,
-             border-color var(--dur) var(--ease);
+  /* --- hareket --- */
+  --dur-1:120ms;         /* press, toggle */
+  --dur-2:200ms;         /* hover renk/cizgi */
+  --dur-3:360ms;         /* menu, dil hapi, acilir detay, tema gecisi */
+  --dur-4:640ms;         /* scroll reveal */
+  --dur-5:900ms;         /* hero satir acilisi */
+  --stagger:50ms;        /* ardisik ogeler arasi gecikme (calc ile carpilir) */
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --ease-emph:cubic-bezier(.16,1,.3,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+
+  /* --- katmanlar --- */
+  --z-header:100;
+  --z-skip:200;
+  --z-progress:1000;
 }

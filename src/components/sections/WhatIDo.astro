@@ -1,5 +1,6 @@
 ---
-import { getLangFromUrl, t } from '../i18n/ui';
+import { getLangFromUrl, t } from '../../lib/i18n/ui';
+import FieldLabel from '../ui/FieldLabel.astro';
 
 const lang = getLangFromUrl(Astro.url);
 
@@ -21,10 +22,9 @@ const items = [
     <ol class="work-list">
       {items.map((item, i) => (
         <li class:list={['work-item', { 'is-lead': i === 0 }]}>
-          <p class="field-label work-item-label">
-            <span class="field-no">{String(i + 1).padStart(2, '0')}</span>
+          <FieldLabel no={i + 1} class="work-item-label">
             <span>{t(item.file, lang)}</span>
-          </p>
+          </FieldLabel>
           <h3>{t(item.title, lang)}</h3>
           <p class="work-item-desc">{t(item.desc, lang)}</p>
         </li>
@@ -35,10 +35,10 @@ const items = [
 
 <style is:global>
   /* ---------- what i do ---------- */
-  .work-list{margin-top:36px;border-top:1px solid var(--border-strong);}
-  .work-item{display:grid;gap:10px;padding-block:26px;border-bottom:1px solid var(--border);}
+  .work-list{margin-top:36px;border-top:var(--border-w) solid var(--rule-strong);}
+  .work-item{display:grid;gap:10px;padding-block:26px;border-bottom:1px solid var(--rule);}
   .work-item h3{font-size:19px;line-height:1.3;max-width:24ch;}
-  .work-item-desc{color:var(--text-secondary);font-size:15px;line-height:1.7;max-width:60ch;}
+  .work-item-desc{color:var(--ink-2);font-size:15px;line-height:1.7;max-width:60ch;}
   .work-item.is-lead h3{font-size:clamp(22px,2.4vw,28px);}
   @media (min-width:860px){
     .work-item{grid-template-columns:160px minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:baseline;

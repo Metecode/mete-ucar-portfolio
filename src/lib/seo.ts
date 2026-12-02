@@ -1,6 +1,6 @@
 // Paylasim onizlemesi (Open Graph / Twitter) ve yapisal veri (JSON-LD) uretimi.
 // Kimlik bilgileri tek yerde: sosyal linkler degisirse yalnizca burasi guncellenir.
-import { t, type Lang } from '../i18n/ui';
+import { t, type Lang } from './i18n/ui';
 
 export const SITE_NAME = 'Mete Uçar';
 

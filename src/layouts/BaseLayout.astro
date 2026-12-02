@@ -2,8 +2,9 @@
 import '../styles/global.css';
 import { Font } from 'astro:assets';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
-import { getLangFromUrl, stripLangFromPath, t, languages, type Lang } from '../i18n/ui';
+import { getLangFromUrl, stripLangFromPath, t, languages, type Lang } from '../lib/i18n/ui';
 import { SITE_NAME, OG_LOCALE, ogImagePath, buildJsonLd } from '../lib/seo';
+import { THEME_COLOR } from '../lib/theme';
 
 interface Props {
   title?: string;
@@ -43,7 +44,7 @@ const jsonLd = buildJsonLd(lang, site, pageUrl);
 <!-- color-scheme: tarayici ilk boyamayi ve kendi UI'sini (kaydirma cubugu, form
      kontrolleri, autofill) koyu temaya gore yapsin; yoksa koyu temada beyaz patlar. -->
 <meta name="color-scheme" content="dark light" />
-<meta name="theme-color" content="#0C0D0D" />
+<meta name="theme-color" content={THEME_COLOR.dark} />
 <title>{title}</title>
 <meta name="description" content={description} />
 
@@ -81,8 +82,9 @@ const jsonLd = buildJsonLd(lang, site, pageUrl);
 
 <!-- Tema, sayfa boyanmadan once uygulanir; boylece tema flash'i olmaz.
      is:inline: Astro bu script'i bundle'lamasin, head'de senkron kalsin.
-     theme-color meta'sini guncelledigi icin o meta'dan SONRA gelir. -->
-<script is:inline>
+     theme-color meta'sini guncelledigi icin o meta'dan SONRA gelir.
+     define:vars: renkler tek kaynaktan (src/lib/theme.ts) gelir. -->
+<script is:inline define:vars={{ themeColor: THEME_COLOR }}>
   // localStorage gizli sekmede / site verisi engelliyken firlatabilir;
   // hata script'i durdurup data-theme'i hic yazmamasina yol acmasin diye sarmalanir
   (function () {
@@ -95,14 +97,15 @@ const jsonLd = buildJsonLd(lang, site, pageUrl);
     root.classList.add('js');
     root.setAttribute('data-theme', theme);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0C0D0D' : '#F2F3F1');
+    if (meta) meta.setAttribute('content', themeColor[theme] || themeColor.dark);
   })();
 </script>
 
 <!-- self-host fontlar (bkz. astro.config.mjs). Yalnizca ilk ekranda gorunen
-     aileler preload edilir: baslik (Instrument Sans) ve govde (Inter), latin altkume; ikisi de degisken font, tek dosya tum agirliklari tasir. -->
+     aile preload edilir: Instrument Sans (baslik + govde), latin altkume. Degisken
+     font oldugu icin tek dosya tum agirliklari ve genislikleri tasir. -->
 <Font cssVariable="--font-instrument-sans" preload={[{ subset: 'latin' }]} />
-<Font cssVariable="--font-inter" preload={[{ subset: 'latin' }]} />
+<Font cssVariable="--font-instrument-serif" />
 <Font cssVariable="--font-jetbrains-mono" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="icon" type="image/png" href="/favicon.png" />
@@ -134,7 +137,7 @@ const jsonLd = buildJsonLd(lang, site, pageUrl);
 
     // entrance animations on load (nav links etc. keyed off body.is-ready)
     // tema renk gecisleri de ilk frame'den sonra acilir: ilk boyama flash'siz,
-    // sonraki toggle'lar 400ms yumusak gecisli olur
+    // sonraki toggle'lar --dur-3 ile yumusak gecer
     requestAnimationFrame(function(){
       document.documentElement.classList.add('theme-transitions-enabled');
       requestAnimationFrame(function(){
@@ -146,7 +149,8 @@ const jsonLd = buildJsonLd(lang, site, pageUrl);
     document.querySelectorAll('.work-list, .project-grid, .article-grid, .photo-grid').forEach(function(grid){
       Array.prototype.forEach.call(grid.children, function(child, i){
         child.classList.add('reveal-item');
-        child.style.transitionDelay = (i * 50) + 'ms';
+        // gecikme CSS'te: calc(var(--i) * var(--stagger)) -> sure token'dan gelir
+        child.style.setProperty('--i', String(i));
       });
     });
     var reveals = document.querySelectorAll('.reveal, .reveal-item, .reveal-wipe');

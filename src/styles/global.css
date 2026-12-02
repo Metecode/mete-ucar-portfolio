@@ -1,13 +1,19 @@
 @import "./tokens.css";
 
+/* =====================================================================
+   global.css — reset, temel tipografi, layout yardimcilari, keyframes.
+   Bilesen stilleri bilesenin icinde; buraya yalnizca birden fazla yerde
+   paylasilan ya da scope'lanamayan (keyframes) kurallar girer.
+   ===================================================================== */
+
 /* ---------- reset ---------- */
 *,*::before,*::after{box-sizing:border-box;}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--header-h);}
-body{margin:0;background:var(--bg);color:var(--text-primary);font-family:var(--font-body);
-  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100dvh;
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);
+  font-size:var(--step-0);line-height:var(--leading-0);-webkit-font-smoothing:antialiased;min-height:100dvh;
   /* header sabit konumlu; akista her zaman ayni yer ayrilir, kuculurken sayfa kaymaz */
   padding-top:var(--header-h);}
-h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.25;margin:0;color:var(--text-primary);}
+h1,h2,h3{font-family:var(--font-sans);font-weight:500;line-height:1.25;margin:0;color:var(--ink);}
 p{margin:0;}
 a{color:inherit;text-decoration:none;}
 ul,ol{list-style:none;margin:0;padding:0;}
@@ -15,12 +21,22 @@ img{max-width:100%;display:block;}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
 input,textarea{font:inherit;color:inherit;}
 
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+/* odak halkasi hicbir yerde kaldirilmaz */
+:focus-visible{outline:var(--focus-w) solid var(--accent);outline-offset:var(--focus-offset);border-radius:var(--radius-1);}
+
+/* rakamlar hizali (tablo, sayac, numara) */
+.tabular{font-variant-numeric:tabular-nums;}
+
+/* italik serif vurgu: basliklarda tek kelime ("guvenilir") icin */
+.emph{font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacing:0;}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto;}
-  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;
-    transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+  /* sifira yakin sure: token degil, bir "kapat" anahtari */
+  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important; /* tokens-allow */
+    transition-duration:0.01ms !important;scroll-behavior:auto !important; /* tokens-allow */
+    /* stagger gecikmeleri de kapanir; yoksa ogeler hareketsiz ama gecikmeli belirir */
+    transition-delay:0s !important;animation-delay:0s !important;}
 }
 
 /* ---------- sayfalar arasi native View Transitions ---------- */
@@ -34,69 +50,58 @@ input,textarea{font:inherit;color:inherit;}
   }
 }
 
-/* ---------- layout helpers ---------- */
-.container{max-width:var(--container);margin-inline:auto;padding-inline:24px;}
-@media (min-width:768px){ .container{padding-inline:40px;} }
+/* ---------- layout yardimcilari ---------- */
+.container{max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter);}
 
-.section{padding-block:clamp(64px,9vw,120px);}
-.section-alt{background:var(--surface);}
+.section{padding-block:clamp(var(--space-8), 9vw, var(--space-10));}
+.section-alt{background:var(--paper-raised);}
 
-.section-intro{color:var(--text-secondary);max-width:56ch;margin-top:14px;font-size:16px;}
+.section-intro{color:var(--ink-2);max-width:56ch;margin-top:14px;font-size:var(--step-0);}
 
-.section-header-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;}
+.section-header-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-3);}
 
 /* liste bos donduğunde grid'in yerine gecen aciklama -- bos ekran hic metinsiz kalmasin */
-.empty-state{margin-top:36px;padding:28px 24px;border:1px dashed var(--border-strong);
-  border-radius:var(--radius-md);color:var(--text-secondary);font-size:15px;line-height:1.65;}
-.empty-state a{color:var(--accent-link);border-bottom:1px solid currentColor;}
-
-.text-link{font-size:14px;color:var(--text-secondary);border-bottom:1px solid var(--border-strong);
-  padding-bottom:2px;transition:color var(--dur) var(--ease),border-color var(--dur) var(--ease);}
-.text-link:hover{color:var(--accent-link);border-color:var(--accent-link);}
+.empty-state{margin-top:36px;padding:28px var(--space-5);border:var(--border-w) dashed var(--rule-strong);
+  border-radius:var(--radius-2);color:var(--ink-2);font-size:15px;line-height:var(--leading-0);}
+.empty-state a{color:var(--accent);border-bottom:var(--border-w) solid currentColor;}
 
 /* ---------- dokunmatik hedef boyutu ---------- */
 /* Alti cizili metin baglantilarinda alt cizginin yeri onemli oldugu icin gercek
    yukseklik degil, gorunmez bir ::after ile dokunma alani 44px'e cikarilir
-   (WCAG 2.5.8). Sadece kaba isaretleyicide; farede gorsel hitbox aynen kalir. */
+   (WCAG 2.5.8). Sadece kaba isaretleyicide; farede gorsel hitbox aynen kalir.
+   TextLink bileseni ayni kurali kendi icinde uygular. */
 @media (pointer: coarse){
-  .text-link,
-  .contact-links a,
   .footer-inner nav a{position:relative;}
-  .text-link::after,
-  .contact-links a::after,
   .footer-inner nav a::after{content:"";position:absolute;left:50%;top:50%;
     transform:translate(-50%,-50%);width:100%;min-width:44px;height:44px;}
   /* hedefler buyudugu icin komsulari birbirini yemesin diye araliklar acilir */
-  .contact-links{gap:22px;}
-  .footer-inner nav ul{gap:24px;}
+  .footer-inner nav ul{gap:var(--space-5);}
 }
 
 /* ---------- reveal-on-scroll ---------- */
 /* Baslangic durumlari yalnizca html.js altinda (BaseLayout'taki inline script
-   ekler): JS kapaliysa ya da hata verirse icerik gizli kalmaz. */
-.js .reveal{opacity:0;transform:translateY(14px);transition:opacity 620ms var(--ease-smooth),transform 620ms var(--ease-smooth);}
+   ekler): JS kapaliysa ya da hata verirse icerik gizli kalmaz.
+   .reveal-item gecikmesi: BaseLayout her cocuga --i (sira) yazar. */
+.js .reveal{opacity:0;transform:translateY(14px);
+  transition:opacity var(--dur-4) var(--ease-emph),transform var(--dur-4) var(--ease-emph);}
 .reveal.is-visible{opacity:1;transform:translateY(0);}
-.js .reveal-item{opacity:0;transform:translateY(16px);transition:opacity 640ms var(--ease-smooth),transform 640ms var(--ease-smooth);}
+.js .reveal-item{opacity:0;transform:translateY(16px);
+  transition:opacity var(--dur-4) var(--ease-emph),transform var(--dur-4) var(--ease-emph);
+  transition-delay:calc(var(--i, 0) * var(--stagger));}
 .reveal-item.is-visible{opacity:1;transform:translateY(0);}
-.js .reveal-wipe{clip-path:inset(0 100% 0 0);transition:clip-path 760ms var(--ease-smooth);}
+.js .reveal-wipe{clip-path:inset(0 100% 0 0);transition:clip-path var(--dur-4) var(--ease-emph);}
 .reveal-wipe.is-visible{clip-path:inset(0 0 0 0);}
-
-/* ---------- grain overlay ---------- */
-body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.035;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 
 /* ---------- scroll progress ---------- */
 .scroll-progress{position:fixed;top:0;left:0;height:2px;width:0%;background:var(--accent);
-  z-index:1000;}
+  z-index:var(--z-progress);}
 
 /* ---------- skip link ---------- */
-.skip-link{position:absolute;left:16px;top:-60px;background:var(--accent);color:var(--accent-on);
+.skip-link{position:absolute;left:var(--space-4);top:-60px;background:var(--accent);color:var(--accent-on);
   display:inline-flex;align-items:center;min-height:44px;
-  padding:10px 16px;border-radius:var(--radius-sm);font-size:14px;font-weight:500;z-index:200;
-  transition:top var(--dur) var(--ease);}
-.skip-link:focus{top:16px;}
+  padding:10px var(--space-4);border-radius:var(--radius-0);font-size:14px;font-weight:500;z-index:var(--z-skip);
+  transition:top var(--dur-2) var(--ease-out);}
+.skip-link:focus{top:var(--space-4);}
 
 /* ---------- ekran okuyucuya ozel ---------- */
 /* gorsel olarak gizli ama erisilebilirlik agacinda kalir (ornegin dil
@@ -104,44 +109,60 @@ body::after{
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
   clip-path:inset(50%);white-space:nowrap;border:0;}
 
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding-inline:24px;
-  border-radius:var(--radius-sm);font-size:14px;font-weight:500;transition:background var(--dur) var(--ease),
-  color var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease);}
-.btn-primary{background:var(--accent);color:var(--accent-on);
-  transition:background var(--dur) var(--ease),transform 120ms var(--ease-smooth);}
-.btn-primary:hover{background:var(--accent-hover);}
-.btn:active{transform:scale(.98);}
-.btn-arrow{transition:transform var(--dur) var(--ease);flex-shrink:0;}
-.btn-primary:hover .btn-arrow{transform:translateX(3px);}
-
-/* ---------- form satiri etiketi ---------- */
-/* Gorsel referans (doldurulmus police formu) buradan tasinir: numarali alan +
-   mono etiket. Kartlarin ustundeki editor sekmesi taklidinin yerine gecer;
-   pencere kromu yok, sadece metin. */
-.field-label{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;
-  font-family:var(--font-mono);font-size:12px;color:var(--text-muted);}
-.field-no{color:var(--accent-link);font-variant-numeric:tabular-nums;}
-
-/* ---------- work cards (projects) ---------- */
-/* kartin kendisi tiklanmaz (linkler icinde); bu yuzden hover'da yukselmez,
-   yalnizca cercevesi koyulasir */
+/* ---------- proje kartlari ---------- */
+/* F4'te proje bazli kompozisyonlara donusecek; o zamana kadar ortak kart.
+   Kartin kendisi tiklanmaz (linkler icinde); hover'da yukselmez, yalnizca
+   cercevesi koyulasir. */
 .work-card{display:flex;flex-direction:column;
-  background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;
-  transition:border-color var(--dur) var(--ease);}
-.work-card:hover{border-color:var(--border-strong);}
+  background:var(--paper);border:var(--border-w) solid var(--rule);border-radius:var(--radius-2);overflow:hidden;
+  transition:border-color var(--dur-2) var(--ease-out);}
+.work-card:hover{border-color:var(--rule-strong);}
 
-.work-card-body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px;}
-.work-card-body .field-label{margin-bottom:12px;}
+.work-card-body{display:flex;flex-direction:column;flex:1;padding:22px var(--space-5) var(--space-5);}
+.work-card-body .field-label{margin-bottom:var(--space-3);}
 
-.work-card h3{font-size:17px;margin-bottom:10px;}
-.work-card p{color:var(--text-secondary);font-size:14.5px;line-height:1.65;}
+.work-card h3{font-size:var(--step-1);margin-bottom:10px;}
+.work-card p{color:var(--ink-2);font-size:14.5px;line-height:var(--leading-0);}
 
-/* ---------- tag list (stack strip + project cards) ---------- */
-.tag-list{display:flex;flex-wrap:wrap;gap:8px;}
 /* yalnizca proje kartinda etiketler kartin dibine yaslanir. Genel kuralda
    margin-top:auto, stack strip'te gerilen grid hucresinde etiketleri etiket
    basligindan koparip en alta itiyordu (T4). */
 .work-card-body .tag-list{margin-top:auto;padding-top:18px;}
-.tag-list li{font-family:var(--font-mono);font-size:12px;color:var(--text-secondary);background:var(--surface);
-  border:1px solid var(--border);border-radius:20px;padding:6px 13px;}
+
+/* ---------- tema gecisi ---------- */
+/* Sadece renk ozellikleri anime edilir; "all" kullanilmaz, yoksa buton basma,
+   scroll reveal ve hover transformlari bozulur.
+   .theme-transitions-enabled ilk frame'den sonra JS ile eklenir: ilk boyamada
+   renkler solarak gelmez, sonraki toggle'lar yumusak gecer. */
+html.theme-transitions-enabled,
+html.theme-transitions-enabled body,
+html.theme-transitions-enabled .nav-links,
+html.theme-transitions-enabled .stack-strip{
+  transition:background-color var(--dur-3) ease,border-color var(--dur-3) ease,color var(--dur-3) ease;
+}
+/* Asagidakilerin kendi transition'lari var; shorthand uzerine yazilacagi icin
+   mevcut hover/scroll gecisleri de birlikte yeniden tanimlanir. */
+html.theme-transitions-enabled .site-header{
+  transition:background-color var(--dur-3) ease,color var(--dur-3) ease,
+             border-color var(--dur-2) var(--ease-out);
+}
+html.theme-transitions-enabled .work-card,
+html.theme-transitions-enabled .article-card{
+  transition:background-color var(--dur-3) ease,color var(--dur-3) ease,
+             border-color var(--dur-2) var(--ease-out),transform var(--dur-2) var(--ease-out);
+}
+html.theme-transitions-enabled .form-field input,
+html.theme-transitions-enabled .form-field textarea{
+  transition:background-color var(--dur-3) ease,color var(--dur-3) ease,
+             border-color var(--dur-2) var(--ease-out);
+}
+
+/* ---------- keyframes ---------- */
+/* Keyframe'ler global kalir: scoped bir <style> icine tasinirsa Astro adini
+   scope'lar ve baska bilesenden eslesmez (marquee'de yasanan bug). */
+@keyframes nudge-down{
+  0%{transform:translateY(0);}
+  40%{transform:translateY(3px);}
+  55%{transform:translateY(-1px);}
+  100%{transform:translateY(0);}
+}

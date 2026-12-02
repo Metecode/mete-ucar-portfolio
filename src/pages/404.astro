@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import Nav from '../components/layout/Nav.astro';
+import Footer from '../components/layout/Footer.astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { getLangFromUrl, t } from '../i18n/ui';
+import { getLangFromUrl, t } from '../lib/i18n/ui';
+import Button from '../components/ui/Button.astro';
+import TextLink from '../components/ui/TextLink.astro';
 
 // Statik barindirmada tek bir 404.html her yol icin servis edilir; dil bu yuzden
 // varsayilana (tr) duser ve sayfanin diger dilde birebir karsiligi yoktur:
@@ -25,11 +27,8 @@ const home = getRelativeLocaleUrl(lang, '');
       <h1>{t('notfound.title', lang)}</h1>
       <p class="notfound-text">{t('notfound.text', lang)}</p>
       <div class="notfound-actions">
-        <a href={home} class="btn btn-primary">
-          {t('notfound.home', lang)}
-          <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href={`${home}#iletisim`} class="text-link">{t('notfound.contact', lang)}</a>
+        <Button href={home}>{t('notfound.home', lang)}</Button>
+        <TextLink href={`${home}#iletisim`} tone="muted">{t('notfound.contact', lang)}</TextLink>
       </div>
     </div>
   </main>
@@ -44,6 +43,6 @@ const home = getRelativeLocaleUrl(lang, '');
   .notfound-inner{max-width:52ch;}
   .notfound-code{font-family:var(--font-mono);font-size:13px;color:var(--accent);letter-spacing:.08em;}
   .notfound h1{font-size:clamp(32px,5.4vw,56px);letter-spacing:-.02em;margin-top:14px;}
-  .notfound-text{color:var(--text-secondary);margin-top:18px;font-size:16px;line-height:1.65;}
+  .notfound-text{color:var(--ink-2);margin-top:18px;font-size:16px;line-height:1.65;}
   .notfound-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px;}
 </style>

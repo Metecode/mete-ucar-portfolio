@@ -11,7 +11,7 @@ import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ui } from '../src/i18n/ui.ts';
+import { ui } from '../src/lib/i18n/ui.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const dist = join(root, 'dist');

@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import heroPhoto from '../../assets/hero.jpg';
+import Button from '../ui/Button.astro';
+import TextLink from '../ui/TextLink.astro';
+import { getLangFromUrl, t } from '../../lib/i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+---
+
+<section id="hero" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <!-- isim bir rozet degil, imza satiri: kapsul/zemin yok, duz metin.
+           Rol ve konum burada tekrarlanmaz; tek kaynagi Hakkimda'daki form satirlari. -->
+      <p class="hero-byline hero-slide">
+        <span class="hero-byline-name">Mete Uçar</span>
+        <span class="hero-byline-role">{t('hero.byline.role', lang)}</span>
+      </p>
+      <h1>
+        <span class="line"><span>{t('hero.line1', lang)}</span></span>
+        <span class="line"><span>{t('hero.line2', lang)}</span></span>
+        <span class="line"><span>{t('hero.line3', lang)}</span></span>
+      </h1>
+      <p class="hero-sub hero-slide" style="--i:2">{t('hero.sub', lang)}</p>
+      <!-- tek birincil eylem; ikincisi buton degil metin linki (esit agirlikli ikili buton yok) -->
+      <div class="hero-actions hero-slide" style="--i:4">
+        <Button href="#iletisim">{t('hero.cta.primary', lang)}</Button>
+        <TextLink href="/cv.pdf" download="Mete-Ucar-CV.pdf" icon="download">{t('hero.cv.label', lang)}</TextLink>
+      </div>
+    </div>
+
+    <div class="hero-photo">
+      <div class="hero-photo-frame" style="--i:3">
+        <Image src={heroPhoto} alt={t('hero.photo.alt', lang)} loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* ---------- hero ---------- */
+  .hero{padding-block:clamp(28px,4vw,56px) clamp(64px,10vw,120px);}
+  .hero-byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:22px;}
+  .hero-byline-name{font-family:var(--font-sans);font-size:18px;font-weight:500;color:var(--ink);}
+  .hero-byline-role{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-3);}
+  .hero h1{font-size:clamp(34px,5.4vw,58px);max-width:14ch;letter-spacing:-.02em;line-height:1.12;}
+  .hero h1 .line{display:block;overflow:hidden;}
+  /* gizli baslangic durumlari yalnizca html.js altinda: JS yoksa baslik hemen gorunur */
+  .hero h1 .line span{display:block;}
+  .js .hero h1 .line span{transform:translateY(110%);transition:transform var(--dur-5) var(--ease-emph);}
+  .hero.is-ready h1 .line span{transform:translateY(0);}
+  .hero h1 .line:nth-child(2) span{transition-delay:calc(2 * var(--stagger));}
+  .hero h1 .line:nth-child(3) span{transition-delay:calc(4 * var(--stagger));}
+  .hero-sub{margin-top:18px;color:var(--ink-2);max-width:56ch;font-size:var(--step-1);line-height:var(--leading-0);}
+  .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) 28px;margin-top:28px;}
+
+  .hero-grid{display:grid;gap:40px;align-items:start;}
+  @media (min-width:860px){ .hero-grid{grid-template-columns:1.15fr 0.85fr;gap:var(--space-6);} }
+
+  .js .hero-slide{opacity:0;transform:translateY(10px);
+    transition:opacity var(--dur-4) var(--ease-emph),transform var(--dur-4) var(--ease-emph);
+    transition-delay:calc(var(--i, 0) * var(--stagger));}
+  .hero.is-ready .hero-slide{opacity:1;transform:translateY(0);}
+
+  /* portre kare kirpildi; cerceve onu yeniden kesmesin diye ayni oranda */
+  .hero-photo-frame{aspect-ratio:1/1;max-width:420px;margin-inline:auto;
+    border-radius:var(--radius-2);overflow:hidden;border:var(--border-w) solid var(--rule);background:var(--paper-raised);}
+  .js .hero-photo-frame{opacity:0;transition:opacity var(--dur-5) var(--ease-emph) calc(var(--i, 0) * var(--stagger));}
+  .hero.is-ready .hero-photo-frame{opacity:1;}
+  .hero-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+
+</style>
+
+<script>
+  // hero satir satir acilis
+  var hero = document.getElementById('hero')!;
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      hero.classList.add('is-ready');
+    });
+  });
+</script>
