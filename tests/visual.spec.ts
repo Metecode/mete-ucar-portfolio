@@ -21,13 +21,20 @@ async function settle(page: Page) {
   });
 }
 
+// Yalnizca viewport (fullPage degil): baseline'lar kucuk kalir (toplam <= 2 MB)
+// ve diff'ler ilk ekrandaki degisikliklere odaklanir. Fotograf/ekran goruntusu
+// piksel olarak tasarimin parcasi degil; maskelenir ki gorsel degisince (yeni
+// portre, yeni proje ekrani) test kirmizi olmasin, dosyalar da sisirmesin.
+const MASK = ['.hero-photo-frame img', '.project-card img', '.photo-card img'];
+const shot = (page: Page) => ({ fullPage: false, mask: MASK.map((s) => page.locator(s)) });
+
 for (const theme of ['dark', 'light'] as const) {
   for (const path of ['/', '/en/']) {
     test(`ana sayfa ${path} ${theme}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
       await page.goto(path);
       await settle(page);
-      await expect(page).toHaveScreenshot(`home-${path === '/' ? 'tr' : 'en'}-${theme}.png`, { fullPage: true });
+      await expect(page).toHaveScreenshot(`home-${path === '/' ? 'tr' : 'en'}-${theme}.png`, shot(page));
     });
   }
 }
@@ -36,5 +43,5 @@ test('404', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
   await page.goto('/404');
   await settle(page);
-  await expect(page).toHaveScreenshot('404-dark.png', { fullPage: true });
+  await expect(page).toHaveScreenshot('404-dark.png', shot(page));
 });

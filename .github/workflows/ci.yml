@@ -29,6 +29,16 @@ jobs:
 
       - run: npm ci
 
+      # Imajdaki tarayicilar yalnizca ayni surum @playwright/test ile calisir ve
+      # baseline'lar bu imajla uretildi: package-lock surumu imaj tag'inden
+      # saparsa (ornegin dependabot yalnizca paketi guncellerse) job dursun.
+      - name: Playwright surumu imajla esit mi
+        run: |
+          IMAGE_TAG=v1.65.2
+          v="v$(npx playwright --version | awk '{print $2}')"
+          echo "@playwright/test $v, imaj $IMAGE_TAG"
+          [ "$v" = "$IMAGE_TAG" ] || { echo "::error::@playwright/test $v != imaj $IMAGE_TAG. container.image ve IMAGE_TAG'i birlikte guncelleyin, baseline'lari yeniden uretin."; exit 1; }
+
       - name: Tip kontrolu (astro check)
         run: npm run check
 
