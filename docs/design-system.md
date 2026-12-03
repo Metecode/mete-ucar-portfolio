@@ -21,7 +21,12 @@ Kaynaklar:
 3. Köşe kuralı: header kontrolleri (nav kapsülü, dil değiştirici, tema butonu) hap/daire
    (`--radius-pill`), eylem butonları 8px (`--radius-control`), kartlar 12px (`--radius-card`).
 4. Dekoratif gradient, glow, glassmorphism (header blur hariç), bento ve marquee yok.
-5. Aynı ekranda en fazla bir hareketli öğe dikkat çeker.
+5. Aynı ekranda en fazla bir hareketli öğe dikkat çeker. Sayfa yüklenince tek giriş
+   vardır: hero satır açılışı (byline, alt metin ve eylemler aynı dizinin parçası).
+   Nav ve hero fotoğrafı ilk boyamada görünür. Scroll'da tek reveal türü: `.reveal`
+   (opacity + 12px yükseliş, grid çocuklarında `--i × --stagger`). Header yüksekliği
+   sabittir (`--header-h`: mobil 60, 860px+ 76); scroll'da yalnızca zemin opaklığı ve
+   alt çizgi değişir.
 6. Animasyonlar yalnızca `transform`, `opacity` ve `clip-path` üzerinde çalışır;
    başlangıç durumları `html.js` altında tanımlanır (JS yoksa içerik görünür).
    **Bilinçli istisna:** `TextLink` alt çizgisi `background-size` ile anime edilir

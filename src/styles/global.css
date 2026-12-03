@@ -84,18 +84,14 @@ input,textarea{font:inherit;color:inherit;}
 }
 
 /* ---------- reveal-on-scroll ---------- */
-/* Baslangic durumlari yalnizca html.js altinda (BaseLayout'taki inline script
-   ekler): JS kapaliysa ya da hata verirse icerik gizli kalmaz.
-   .reveal-item gecikmesi: BaseLayout her cocuga --i (sira) yazar. */
-.js .reveal{opacity:0;transform:translateY(14px);
-  transition:opacity var(--dur-4) var(--ease-emph),transform var(--dur-4) var(--ease-emph);}
-.reveal.is-visible{opacity:1;transform:translateY(0);}
-.js .reveal-item{opacity:0;transform:translateY(16px);
+/* Tek reveal turu: opacity + 12px yukselis. Baslangic durumu yalnizca html.js
+   altinda (BaseLayout'taki inline script ekler): JS kapaliysa ya da hata
+   verirse icerik gizli kalmaz. Grid cocuklarina BaseLayout .reveal ve --i
+   (sira) yazar; gecikme --i * --stagger. Tekil ogede --i yok -> gecikme 0. */
+.js .reveal{opacity:0;transform:translateY(12px);
   transition:opacity var(--dur-4) var(--ease-emph),transform var(--dur-4) var(--ease-emph);
   transition-delay:calc(var(--i, 0) * var(--stagger));}
-.reveal-item.is-visible{opacity:1;transform:translateY(0);}
-.js .reveal-wipe{clip-path:inset(0 100% 0 0);transition:clip-path var(--dur-4) var(--ease-emph);}
-.reveal-wipe.is-visible{clip-path:inset(0 0 0 0);}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
 
 /* ---------- scroll progress ---------- */
 /* Tam genislik, scaleX ile olceklenir (width animasyonu her karede layout
@@ -162,8 +158,8 @@ html.theme-transitions-enabled .site-header{
   transition:background-color var(--dur-3) ease,color var(--dur-3) ease,
              border-color var(--dur-2) var(--ease-out);
 }
-/* Bu iki kart grid cocugu oldugu icin ayni zamanda .reveal-item: bu kural
-   (0,2,1) .js .reveal-item'in (0,2,0) shorthand'ini ezdigi icin reveal
+/* Bu iki kart grid cocugu oldugu icin ayni zamanda .reveal: bu kural
+   (0,2,1) .js .reveal'in (0,2,0) shorthand'ini ezdigi icin reveal
    gecisleri (opacity + transform) ve stagger gecikmesi burada tekrar edilir.
    Gecikme yalnizca opacity/transform'da; renk gecisleri aninda baslar.
    Yan etki: article-card hover yukselmesi de --dur-4 ve sirasina gore
