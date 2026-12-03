@@ -1,6 +1,6 @@
 // Faz 0 kabul kriterlerinin otomatik kontrolu: JS'siz gorunurluk, 3. taraf
 // istek yoklugu, SEO etiketleri. Redesign boyunca regresyon agi olarak kalir.
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 const PAGES = [
   { path: '/', lang: 'tr', ogLocale: 'tr_TR' },
@@ -399,30 +399,51 @@ for (const { path, label } of [
   });
 }
 
-test('entegrasyon diyagrami: animasyon yalnizca gorunurken', async ({ page }) => {
+// calisan (bitmemis) akan vurgu animasyonlari; biten CSS animasyonu listeden duser
+const runningBeams = (page: Page) =>
+  page.evaluate(() => document.getAnimations().filter(
+    (a) => (a as CSSAnimation).animationName === 'flow-beam' && a.playState !== 'finished').length);
+
+test('entegrasyon diyagrami: gorunurken 2 tur oynar, durur, yeniden girince tekrar', async ({ page }) => {
   await page.goto('/');
   // yatay (>=860px) ya da dikey cizgi; sifir kalinlikli bbox yuzunden :visible kullanilmaz
   const dir = (page.viewportSize()?.width ?? 0) >= 860 ? 'h' : 'v';
   const pulse = page.locator(`.flow .beam-pulse.beam-${dir}`).first();
   // ilk ekranda degil: animasyon yok
   await expect(pulse).toHaveCSS('animation-name', 'none');
+  expect(await runningBeams(page)).toBe(0);
+
   await page.locator('.flow').scrollIntoViewIfNeeded();
   await expect(pulse).toHaveCSS('animation-name', 'flow-beam');
+  await expect(pulse).toHaveCSS('animation-iteration-count', '2');
+  await expect.poll(() => runningBeams(page)).toBe(3);
+  // 2 tur (2 x 2.7s) + en fazla 2 x 360ms gecikme sonra hepsi biter
+  await expect.poll(() => runningBeams(page), { timeout: 10_000 }).toBe(0);
+
+  // ekrandan cikip yeniden girince bir kez daha oynar
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await expect(pulse).toHaveCSS('animation-name', 'none');
+  await page.locator('.flow').scrollIntoViewIfNeeded();
+  await expect.poll(() => runningBeams(page)).toBe(3);
 });
 
-test('entegrasyon diyagrami: reduced-motion altinda tamamen statik', async ({ browser }) => {
-  const context = await browser.newContext({ reducedMotion: 'reduce' });
+test('entegrasyon diyagrami: ok uclari her zaman, reduced-motion altinda animasyon yok', async ({ browser }, testInfo) => {
+  const context = await browser.newContext({ viewport: testInfo.project.use.viewport, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('/');
   await page.locator('.flow').scrollIntoViewIfNeeded();
   for (const el of await page.locator('.flow .beam-pulse').all()) {
     await expect(el).toHaveCSS('display', 'none');
   }
-  const dir = (page.viewportSize()?.width ?? 0) >= 860 ? 'h' : 'v';
-  for (const el of await page.locator(`.flow .beam-base.beam-${dir}`).all()) {
+  expect(await runningBeams(page)).toBe(0);
+  // ok ucu: gorunen her baglanti cizgisinde, animasyondan bagimsiz
+  const dir = (testInfo.project.use.viewport?.width ?? 0) >= 860 ? 'h' : 'v';
+  const bases = page.locator(`.flow .beam-base.beam-${dir}`);
+  await expect(bases).toHaveCount(3);
+  for (const el of await bases.all()) {
     await expect(el).not.toHaveCSS('display', 'none');
+    await expect(el).toHaveAttribute('marker-end', 'url(#flow-arrow)');
   }
+  await expect(page.locator('#flow-arrow path')).toHaveCount(1);
   await context.close();
 });
