@@ -17,8 +17,8 @@ Kaynaklar:
    işaretlenir.
 2. Gölge yok: derinlik yüzey adımlarıyla verilir (`--paper` → `--paper-raised`).
    Tek istisna `--overlay-shadow` (mobil menü, imleci takip eden önizleme).
-3. Hap şekli (`--radius-pill`) yalnızca dil değiştiricide (ve onun bulunduğu masaüstü nav
-   kapsülünde) kullanılır. Butonlar, kartlar ve etiketler yumuşak köşelidir, hap değildir.
+3. Köşe kuralı: header kontrolleri (nav kapsülü, dil değiştirici, tema butonu) hap/daire
+   (`--radius-pill`), eylem butonları 8px (`--radius-control`), kartlar 12px (`--radius-card`).
 4. Dekoratif gradient, glow, glassmorphism (header blur hariç), bento ve marquee yok.
 5. Aynı ekranda en fazla bir hareketli öğe dikkat çeker.
 6. Animasyonlar yalnızca `transform`, `opacity` ve `clip-path` üzerinde çalışır;
@@ -117,10 +117,10 @@ latin-ext'te), `unicode-range` ile yalnızca gereken dosya iner. Yalnızca Sans
 
 | Token | Değer | Kullanım |
 | --- | --- | --- |
-| `--radius-control` | 8px | Buton, input/textarea, ikon butonu (tema), skip link |
+| `--radius-control` | 8px | Eylem butonu (header'daki "İletişim" CTA'sı dahil), input/textarea, skip link |
 | `--radius-card` | 12px | Kart (proje, yazı, iletişim), görsel çerçevesi (portre, foto), diyagram düğümü, boş durum |
 | `--radius-tag` | 6px | Etiket (`TagList`, diyagram notu); kendi köşesi olmayan öğede odak halkası |
-| `--radius-pill` | 999px | Yalnızca dil değiştirici (ve masaüstü nav kapsülü) |
+| `--radius-pill` | 999px | Yalnızca header kontrolleri: nav kapsülü, dil değiştirici, tema butonu (38px daire) |
 
 - Odak halkası öğenin kendi köşesini izler: global kural `:where(:focus-visible)` ile
   özgüllüğü 0 tutar, böylece buton ya da kart odakta köşesini kaybetmez.

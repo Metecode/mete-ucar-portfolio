@@ -129,10 +129,10 @@
   --focus-w:2px;
   --focus-offset:3px;
   /* adlar role gore: deger degisirse kullanan yerler degismez */
-  --radius-control:8px;  /* buton, input, ikon butonu, skip link */
+  --radius-control:8px;  /* eylem butonu, input, skip link */
   --radius-card:12px;    /* kart, gorsel cercevesi, diyagram dugumu */
   --radius-tag:6px;      /* etiket, odak halkasi (kendi kosesi olmayan ogede) */
-  --radius-pill:999px;   /* dil degistirici (ve masaustu nav kapsulu) */
+  --radius-pill:999px;   /* header kontrolleri: nav kapsulu, dil degistirici, tema butonu (daire) */
 
   /* --- hareket --- */
   --dur-1:120ms;         /* press, toggle */
