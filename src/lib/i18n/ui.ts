@@ -59,7 +59,7 @@ const tr = {
   'about.p1':
     "3 yıldır kurumsal ölçekte yazılım geliştiriyorum. Eylül 2023'ten beri 32Bit'te, Allianz Türkiye'nin bankasürans komisyon yönetimi ve acente kampanya platformları üzerinde çalışıyorum. Çalışma biçimim forward-deployed: müşterinin alanını ve iş kurallarını öğreniyor, ihtiyacı arayüzden servise kadar uçtan uca hayata geçiriyorum. Temiz, sürdürülebilir ve ekibin rahatça devralabileceği kod yazmaya odaklanıyorum.",
   'about.p2':
-    "Bir ürünü uçtan uca düşünmeyi seviyorum: arayüzü React ve TypeScript ile kurarken, raporlama ve kampanya modüllerinin arkasındaki REST servislerini de Java ve Spring Boot ile yazıyorum. Ekipte kurduğum React Hook Form + Zod form katmanı ortak standart haline geldi; yapay zekâ destekli geliştirme akışımızı — bilgi tabanı ve konvansiyon dosyasıyla — da ben kurup iç oturumlarla ekibe tanıttım. Beni motive eden şey, hatanın maliyetinin yüksek olduğu sistemlerde sade ve öngörülebilir çözümler kurabilmek.",
+    'Ekipte kurduğum React Hook Form + Zod form katmanı ortak standart hâline geldi; raporlama ve kampanya modüllerinin arkasındaki REST servislerini de Java ve Spring Boot ile yazıyorum. Beni motive eden şey, hatanın maliyetinin yüksek olduğu sistemlerde sade ve öngörülebilir çözümler kurabilmek.',
   'about.facts.company.label': 'şirket',
   'about.facts.company.value': '32Bit · Eyl 2023 – günümüz',
   'about.facts.field.label': 'alan',
@@ -123,7 +123,7 @@ const tr = {
   // ---------- iletisim ----------
   'contact.title': 'Birlikte çalışalım',
   'contact.intro':
-    'Kurumsal ölçekli bir ürün için frontend desteğine mi ihtiyacınız var, yoksa sadece merhaba mı demek istiyorsunuz — yazın.',
+    'Kurumsal ölçekli bir ürünü arayüzden servise uçtan uca hayata geçirecek birini mi arıyorsunuz, yoksa sadece merhaba mı demek istiyorsunuz? Yazın.',
   'contact.info.title': 'İletişim Bilgileri',
   'contact.info.email': 'e-posta',
   'contact.info.linkedin': 'profesyonel profil',
@@ -217,7 +217,7 @@ const en: Record<UIKey, string> = {
   'about.p1':
     "I've been building enterprise-grade software for 3 years. Since September 2023 I've been at 32Bit, working on Allianz Turkey's bancassurance commission management and agent campaign platforms. I work in a forward-deployed way: I learn the client's domain and business rules, then deliver end to end, from the interface to the services behind it. I focus on clean, maintainable code a team can comfortably take over.",
   'about.p2':
-    "I like thinking a product through end to end: building the interface with React and TypeScript while also writing the REST services behind the reporting and campaign modules in Java and Spring Boot. The React Hook Form + Zod form layer I built became the team standard, and I set up our AI-assisted development workflow — a structured knowledge base and conventions file — and introduced it through internal sessions. What drives me is building simple, predictable solutions in systems where the cost of a mistake is high.",
+    'The React Hook Form + Zod form layer I built became the team standard, and I write the REST services behind the reporting and campaign modules in Java and Spring Boot. What drives me is building simple, predictable solutions in systems where the cost of a mistake is high.',
   'about.facts.company.label': 'company',
   'about.facts.company.value': '32Bit · Sep 2023 – present',
   'about.facts.field.label': 'field',
@@ -281,7 +281,7 @@ const en: Record<UIKey, string> = {
   // ---------- iletisim ----------
   'contact.title': "Let's work together",
   'contact.intro':
-    'Whether you need frontend support for an enterprise-scale product or just want to say hello — drop me a line.',
+    'Whether you need someone to take an enterprise-scale product from interface to services, or just want to say hello, drop me a line.',
   'contact.info.title': 'Contact Info',
   'contact.info.email': 'email',
   'contact.info.linkedin': 'professional profile',
