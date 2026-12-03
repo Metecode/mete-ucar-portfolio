@@ -15,7 +15,10 @@ export default defineConfig({
   // font render'i isletim sistemine gore degistigi icin platform yolda tutulur.
   snapshotPathTemplate: 'tests/__screenshots__/{platform}/{projectName}/{arg}{ext}',
   expect: {
-    toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled' },
+    // Mutlak piksel siniri: oran (%1) tam sayfa goruntude ~10k+ pikseli yutuyor ve
+    // gercek degisiklikleri (bolum kalkmasi, baslik 2px) kaciriyordu. 200, olculen
+    // render gurultusunun (mobil 404'te ~47px) ustunde, gercek degisikliklerin altinda.
+    toHaveScreenshot: { maxDiffPixels: 200, animations: 'disabled' },
   },
   use: {
     baseURL: `http://localhost:${PORT}`,

@@ -6,12 +6,11 @@ import { test, expect, type Page } from '@playwright/test';
 // VISUAL=1 ile yerelde de kosturulabilir (tests/__screenshots__/win32 vb. git'e girmez).
 test.skip(process.platform !== 'linux' && !process.env.VISUAL, 'Gorsel baseline yalnizca Linux (CI) icin');
 
-// Animasyonlari bitmis duruma getir: reveal'lar, hero ve nav girisleri.
+// Animasyonlari bitmis duruma getir: reveal'lar ve hero girisi.
 async function settle(page: Page) {
   await page.evaluate(async () => {
-    document.querySelectorAll('.reveal, .reveal-item, .reveal-wipe').forEach((el) => el.classList.add('is-visible'));
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
     document.getElementById('hero')?.classList.add('is-ready');
-    document.body.classList.add('is-ready');
     await document.fonts.ready;
   });
   // lazy gorseller: sayfayi bastan sona gez ki hepsi yuklensin

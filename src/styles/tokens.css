@@ -119,8 +119,10 @@
   --container:1120px;
   --measure:65ch;                       /* okuma sutunu */
   --gutter:clamp(20px, 4vw, 48px);      /* yatay kenar boslugu: mobil 20 -> masaustu 48 */
-  --header-h:76px;
+  /* header yuksekligi sabit (scroll'da degismez): mobil 60, md (860px) ustu 76 */
   --header-h-sm:60px;
+  --header-h-lg:76px;
+  --header-h:var(--header-h-sm);
 
   /* --- kirilim noktalari (yalnizca belge) ---
      CSS degiskenleri @media icinde kullanilamadigi icin degerler burada
@@ -154,4 +156,9 @@
   --z-header:100;
   --z-skip:200;
   --z-progress:1000;
+}
+
+/* md (860px) ve ustu: masaustu header yuksekligi */
+@media (min-width:860px){
+  :root{--header-h:var(--header-h-lg);}
 }
