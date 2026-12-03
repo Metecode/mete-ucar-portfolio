@@ -48,8 +48,10 @@ const details = [...nodes.map((n) => t(n.detail, lang)), t('flow.detail.4', lang
           <span class="trace-glow" aria-hidden="true" />
           <Icon name={node.icon} size={20} class="trace-icon" />
           <span class="trace-kicker">{kickerOf(i)}</span>
-          <span class="trace-title">{t(node.title, lang)}</span>
-          {node.note && <span class="trace-note">{t(node.note, lang)}</span>}
+          <span class="trace-name">
+            <span class="trace-title">{t(node.title, lang)}</span>
+            {node.note && <span class="trace-note">{t(node.note, lang)}</span>}
+          </span>
         </button>
       </>
     ))}
@@ -182,31 +184,42 @@ const details = [...nodes.map((n) => t(n.detail, lang)), t('flow.detail.4', lang
   }
 
   /* ---------- dugum ---------- */
-  .trace-node{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;
-    width:100%;padding:20px;text-align:left;color:var(--ink);
+  /* mobil: yatay satir -- ikon solda, kicker + ad alt alta; "CAS SSO" adin yaninda.
+     Masaustu (860px+): ikon ustte, dikey kart. */
+  .trace-node{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr);
+    column-gap:var(--space-3);row-gap:0;align-items:center;
+    width:100%;padding:14px 16px;text-align:left;color:var(--ink);
     border:var(--border-w) solid var(--rule-strong);border-radius:var(--radius-card);
     transition:opacity var(--dur-2) var(--ease-out);}
-  .trace-icon{color:var(--accent);margin-bottom:6px;}
+  .trace-icon{grid-row:1 / span 2;color:var(--accent);}
+  .trace-name{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-2);}
   .trace-kicker{font-family:var(--font-mono);font-size:var(--step--2);line-height:var(--leading--2);
     letter-spacing:var(--tracking-mono);text-transform:uppercase;color:var(--ink-3);}
-  .trace-title{font-size:var(--step-1);line-height:var(--leading-2);font-weight:500;}
-  .trace-note{margin-top:2px;padding:1px 6px;font-family:var(--font-mono);
+  .trace-title{font-size:var(--step-1);line-height:var(--leading-3);font-weight:500;}
+  .trace-note{padding:1px 6px;font-family:var(--font-mono);
     font-size:var(--step--2);line-height:var(--leading--2);color:var(--ink-2);
     border:var(--border-w) solid var(--rule);border-radius:var(--radius-tag);}
+  @media (min-width:860px){
+    .trace-node{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px;}
+    .trace-icon{margin-bottom:6px;}
+    .trace-name{flex-direction:column;align-items:flex-start;gap:6px;}
+    .trace-note{margin-top:2px;}
+    .trace-title{line-height:var(--leading-2);}
+  }
 
   /* yanma: kenarlik degil, ustune binen overlay; yalnizca opacity anime edilir */
   .trace-glow{position:absolute;inset:-1px;border:var(--border-w) solid var(--accent);border-radius:inherit;
     background:color-mix(in srgb, var(--accent) 6%, transparent);opacity:0;pointer-events:none;}
 
   /* dagitim seridi: 48px, kesikli, soluk */
-  .trace-deploy{flex-direction:row;align-items:center;gap:var(--space-3);height:48px;margin-top:var(--space-3);
+  .trace-deploy{display:flex;flex-direction:row;align-items:center;gap:var(--space-3);height:48px;margin-top:var(--space-2);
     padding-block:0;border:var(--border-w) dashed var(--rule);}
   .trace-deploy .trace-icon{color:var(--ink-3);margin:0;}
   .trace-deploy-title{font-family:var(--font-mono);font-size:var(--step--1);color:var(--ink-3);}
 
   /* ---------- baglanti: ray + ok ucu + dolgu + paket ---------- */
-  /* mobil (dikey): 44px yuksek, ray ortada, ok asagi */
-  .trace-link{position:relative;display:block;height:44px;}
+  /* mobil (dikey): 24px yuksek, ray ortada, ok asagi */
+  .trace-link{position:relative;display:block;height:24px;}
   .trace-rail,.trace-fill,.trace-track{position:absolute;top:0;bottom:6px;left:50%;}
   .trace-rail{width:1px;margin-left:-.5px;background:var(--rule-strong);}
   .trace-fill{width:2px;margin-left:-1px;background:var(--accent);
@@ -235,15 +248,15 @@ const details = [...nodes.map((n) => t(n.detail, lang)), t('flow.detail.4', lang
   }
 
   /* ---------- iz seridi + detay paneli ---------- */
-  .trace-foot{margin-top:var(--space-5);padding-top:var(--space-4);border-top:var(--border-w) solid var(--rule);}
-  .trace-steps-row{display:flex;flex-direction:column;gap:var(--space-3);}
-  .trace-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2) var(--space-4);
-    font-family:var(--font-mono);font-size:var(--step--1);line-height:var(--leading--1);color:var(--ink-2);}
+  .trace-foot{margin-top:var(--space-4);padding-top:var(--space-3);border-top:var(--border-w) solid var(--rule);}
+  .trace-steps-row{display:flex;flex-direction:column;gap:var(--space-2);}
+  .trace-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px var(--space-4);
+    font-family:var(--font-mono);font-size:var(--step--2);line-height:var(--leading--1);color:var(--ink-2);}
   .trace-step{display:flex;align-items:center;gap:var(--space-2);}
   .trace-dot{position:relative;flex:none;width:8px;height:8px;border-radius:50%;
     border:var(--border-w) solid var(--rule-strong);}
   .trace-dot::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:var(--accent);opacity:0;}
-  .trace-hint{font-size:var(--step--1);line-height:var(--leading--1);color:var(--ink-3);}
+  .trace-hint{font-size:var(--step--1);line-height:var(--leading--2);color:var(--ink-3);}
 
   .trace-detail{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;}
   .trace-detail-kicker{grid-column:1 / -1;font-family:var(--font-mono);font-size:var(--step--2);
@@ -262,9 +275,11 @@ const details = [...nodes.map((n) => t(n.detail, lang)), t('flow.detail.4', lang
   .trace.has-selection .trace-detail{gap:var(--space-3);}
 
   @media (min-width:860px){
+    .trace-foot{margin-top:var(--space-5);padding-top:var(--space-4);}
     .trace-steps-row{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--space-5);}
-    .trace-steps{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);}
-    .trace-hint{text-align:right;max-width:32ch;}
+    .trace-steps{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);font-size:var(--step--1);}
+    .trace-hint{text-align:right;max-width:32ch;line-height:var(--leading--1);}
+    .trace-deploy{margin-top:var(--space-3);}
     /* masaustu: serit ve panel ayni hucrede ust uste; yukseklik hep ayni kalir,
        hover'la acilan panel sayfayi kaydirmaz */
     .trace-foot{display:grid;}
