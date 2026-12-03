@@ -2,7 +2,7 @@
 // Buton varyantlari (docs/design-system.md):
 //   primary   — dolu --ink zemin, --paper metin. Hero CTA, form gonder.
 //   secondary — 1px --rule-strong cerceve, seffaf zemin. Nav CTA, ikincil eylem.
-// Kose --radius-control (8px), metin her zaman 14px / 500.
+// Kose --radius-control (8px), metin her zaman --step--1 (13px) / 500.
 // `href` verilirse <a>, verilmezse <button> render edilir; diger tum
 // attribute'lar (download, target, data-*, aria-*) oldugu gibi aktarilir.
 import type { HTMLAttributes } from 'astro/types';
@@ -40,7 +40,7 @@ const buttonAttrs = rest as HTMLAttributes<'button'>;
 <style>
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
     padding-inline:var(--space-5);border-radius:var(--radius-control);
-    font-size:14px;font-weight:500;line-height:1;white-space:nowrap;
+    font-size:var(--step--1);font-weight:500;line-height:1;white-space:nowrap;
     border:var(--border-w) solid transparent;
     transition:background-color var(--dur-2) var(--ease-out),color var(--dur-2) var(--ease-out),
       border-color var(--dur-2) var(--ease-out),transform var(--dur-1) var(--ease-emph);}

@@ -13,5 +13,6 @@ linkLabel:
   en: "Open app"
 image: "../../assets/projects/compass.png"
 imagePosition: "left center"
+dimInDark: true
 order: 2
 ---

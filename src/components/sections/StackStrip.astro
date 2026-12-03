@@ -31,9 +31,10 @@ const groups = [
   .stack-strip{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding-block:36px;}
   .stack-groups{display:grid;grid-template-columns:1fr;gap:24px;}
   .stack-group{display:flex;flex-direction:column;gap:12px;}
-  .stack-group-label{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:10.5px;
-    color:var(--ink-2);text-transform:uppercase;letter-spacing:.09em;}
-  .stack-group-label::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+  /* mono grup etiketi, cumle duzeninde; nokta notr (accent yalnizca aktif durum, numara ve linkte) */
+  .stack-group-label{display:flex;align-items:center;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--step--2);
+    line-height:var(--leading--2);color:var(--ink-2);}
+  .stack-group-label::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--ink-3);flex-shrink:0;}
   @media (min-width:640px) and (max-width:1099.98px){
     .stack-groups{grid-template-columns:repeat(2,1fr);gap:24px 0;}
     .stack-group{padding-inline:28px;}

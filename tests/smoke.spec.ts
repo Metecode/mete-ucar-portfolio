@@ -266,7 +266,7 @@ test('iletisim formu: satir ici hata (aria-invalid + aria-describedby)', async (
 
   // gecersiz e-posta kendi mesajini alir
   await form.locator('#email').fill('ada@');
-  await expect(page.locator('#email-error')).toHaveText('Geçerli bir e-posta adresi gir, ör. ad@ornek.com.');
+  await expect(page.locator('#email-error')).toHaveText('Geçerli bir e-posta adresi girin, ör. ad@ornek.com.');
 });
 
 test('iletisim formu: gonderilirken buton genisligi sabit', async ({ page }) => {
@@ -394,14 +394,14 @@ const DETAIL = {
     /^CAS single sign-on entegrasyonu;/,
     /^Raporlama ve kampanya verileri için kurumsal/,
     /^Server-side sayfalama, filtreleme ve sıralama/,
-    /^Docker \/ nginx dağıtımına destek\.$/,
+    /^Docker \/ nginx dağıtımına destek$/,
   ],
   en: [
     /^I built the React \/ TypeScript \/ MUI architecture/,
     /^CAS single sign-on integration;/,
     /^Spring Boot REST services for reporting/,
     /^Server-side pagination, filtering and sorting/,
-    /^Support for Docker \/ nginx deployment\.$/,
+    /^Support for Docker \/ nginx deployment$/,
   ],
 };
 

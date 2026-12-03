@@ -114,17 +114,17 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
     transition:height var(--dur-3) var(--ease-emph);}
   .site-header.scrolled .nav-inner{height:var(--header-h-sm);}
   /* min-height: header icinde dikey olarak 44px'lik dokunma hedefi birakir */
-  .logo{display:flex;align-items:center;min-height:44px;gap:9px;font-family:var(--font-sans);font-weight:500;font-size:16px;letter-spacing:.01em;}
+  .logo{display:flex;align-items:center;min-height:44px;gap:var(--space-2);font-family:var(--font-sans);font-weight:500;font-size:var(--step-0);letter-spacing:.01em;}
   .logo-mark{height:22px;width:auto;display:block;filter:invert(1);transition:height var(--dur-3) var(--ease-emph);}
   /* logo mark koyu zemin icin beyaza cevrilir; acik temada ham hali gorunur kalir */
   [data-theme="light"] .logo-mark{filter:none;}
   .site-header.scrolled .logo-mark{height:19px;}
 
   /* pill capsule */
-  .nav-links{display:none;align-items:center;gap:4px;font-size:13.5px;color:var(--ink-2);
+  .nav-links{display:none;align-items:center;gap:var(--space-1);font-size:var(--step--1);color:var(--ink-2);
     border:1px solid var(--rule);background:var(--paper-raised);
-    border-radius:var(--radius-pill);padding:6px;}
-  .nav-links a{position:relative;padding:8px 15px;border-radius:var(--radius-pill);
+    border-radius:var(--radius-pill);padding:var(--space-1);}
+  .nav-links a{position:relative;padding:var(--space-2) var(--space-4);border-radius:var(--radius-pill);
     transition:color var(--dur-2) var(--ease-out),background var(--dur-2) var(--ease-out),
     opacity var(--dur-4) var(--ease-emph),transform var(--dur-4) var(--ease-emph);}
   .js .nav-links a{opacity:0;transform:translateY(-10px);}
@@ -133,21 +133,23 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
   .js .nav-links a{transition-delay:0s,0s,calc(var(--i, 0) * var(--stagger)),calc(var(--i, 0) * var(--stagger));}
   .nav-links a:hover{color:var(--ink);}
   .nav-links a.active{color:var(--ink);}
-  .nav-links a::before{content:"";position:absolute;bottom:4px;left:15px;right:15px;height:1.5px;
+  .nav-links a::before{content:"";position:absolute;bottom:4px;left:var(--space-4);right:var(--space-4);height:1.5px;
     border-radius:1px;background:var(--accent);transform:scaleX(0);transform-origin:center;
     transition:transform var(--dur-3) var(--ease-emph);}
   .nav-links a.active::before{transform:scaleX(1);}
 
   /* nav sag grup: tema butonu + CTA + hamburger.
      Tek flex ogesi olarak durur, boylece .nav-links ortada kalir. */
-  .nav-actions{display:flex;align-items:center;gap:10px;}
+  .nav-actions{display:flex;align-items:center;gap:var(--space-2);}
 
   /* dil degistirici: header kontrolleri (nav kapsulu, dil, tema) hap/daire ailesinde; iki kisa link.
      Gorsel yukseklik 38px kalir; ::after ile 44px'lik dokunma alani eklenir
-     (WCAG 2.5.8) — kapsulun disina tasar ama tiklamayi engellemez. */
+     (WCAG 2.5.8) — kapsulun disina tasar ama tiklamayi engellemez.
+     3px ic bosluk ve 38px yukseklik 4px izgarasinin bilincli istisnasi: hap
+     icindeki kayar hapin es merkezli geometrisi (thumb inset'i) buna bagli. */
   .lang-switch{position:relative;display:flex;align-items:center;gap:2px;height:38px;padding:3px;
     border:1px solid var(--rule);background:var(--paper-raised);
-    border-radius:var(--radius-pill);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;}
+    border-radius:var(--radius-pill);font-family:var(--font-mono);font-size:var(--step--2);letter-spacing:var(--tracking-mono);}
   /* aktif dili gosteren kayar "hap": TR/EN arasinda ayri bir arkaplan yerine tek
      bir elemani kaydirarak geciyor. Ayni sayfada JS yok; gecis dil linkine tiklayip
      tam sayfa navigasyonuyla oluyor, bu yuzden asil "kayma" native View Transitions
@@ -159,7 +161,7 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
     view-transition-name:lang-pill;}
   .lang-switch-thumb.is-en{transform:translateX(calc(100% + 2px));}
   .lang-switch-link{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;
-    min-width:32px;height:100%;padding-inline:9px;border-radius:var(--radius-pill);color:var(--ink-3);
+    min-width:32px;height:100%;padding-inline:var(--space-2);border-radius:var(--radius-pill);color:var(--ink-3);
     transition:color var(--dur-2) var(--ease-out),scale var(--dur-1) var(--ease-out);}
   .lang-switch-link::after{content:"";position:absolute;top:50%;left:50%;
     transform:translate(-50%,-50%);width:100%;height:44px;}
@@ -203,13 +205,13 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
   .js .site-header .nav-actions .nav-cta-btn{opacity:0;translate:0 -10px;}
   .js body.is-ready .site-header .nav-actions .nav-cta-btn{opacity:1;translate:0 0;}
 
-  .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;
+  .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:var(--space-1);width:44px;height:44px;
     align-items:center;transition:scale var(--dur-1) var(--ease-out);}
   .nav-toggle:active{scale:.9;}
   .nav-toggle-bar{width:20px;height:1.5px;background:var(--ink);transition:transform var(--dur-2) var(--ease-out),opacity var(--dur-2) var(--ease-out);}
-  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1){transform:translateY(5.5px) rotate(45deg);}
   .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2){opacity:0;}
-  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3){transform:translateY(-5.5px) rotate(-45deg);}
 
   @media (min-width:860px){
     .nav-links{display:flex;}
@@ -222,8 +224,8 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
     opacity:0;translate:0 -8px;transition:opacity var(--dur-2) var(--ease-emph),translate var(--dur-2) var(--ease-emph);}
   .mobile-nav[hidden]{display:none;}
   .mobile-nav.is-open{opacity:1;translate:0 0;}
-  .mobile-nav ul{display:flex;flex-direction:column;padding:12px 24px 24px;}
-  .mobile-nav a{display:block;padding:14px 0;font-size:16px;color:var(--ink-2);border-bottom:1px solid var(--rule);}
+  .mobile-nav ul{display:flex;flex-direction:column;padding:var(--space-3) var(--space-5) var(--space-5);}
+  .mobile-nav a{display:block;padding:var(--space-3) 0;font-size:var(--step-0);color:var(--ink-2);border-bottom:1px solid var(--rule);}
   .mobile-nav a:last-child{border-bottom:none;color:var(--accent);}
 </style>
 

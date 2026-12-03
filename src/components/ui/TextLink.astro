@@ -32,8 +32,8 @@ const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' 
 </a>
 
 <style>
-  .text-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;
-    font-size:14px;font-weight:500;transition:color var(--dur-2) var(--ease-out);}
+  .text-link{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;
+    font-size:var(--step--1);font-weight:500;transition:color var(--dur-2) var(--ease-out);}
   .text-link-default{color:var(--ink);}
   .text-link-muted{color:var(--ink-2);}
   .text-link-accent{color:var(--accent);}
@@ -41,7 +41,7 @@ const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' 
 
   /* iki katmanli alt cizgi: altta sabit --rule-strong, ustte hover'da 0 -> %100
      genisleyen --accent. text-decoration ile bu "cizilme" yapilamiyor. */
-  .text-link-label{padding-bottom:3px;
+  .text-link-label{padding-bottom:var(--space-1);
     background-image:linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--rule-strong),var(--rule-strong));
     background-size:0% var(--border-w),100% var(--border-w);
     background-position:0 100%,0 100%;

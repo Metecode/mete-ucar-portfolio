@@ -27,7 +27,8 @@ const projects = defineCollection({
     badge: localized(z.string()).nullish(),
     image: image().optional(),
     imageFit: z.enum(['cover', 'contain']).default('cover'),
-    imageBg: z.string().optional(),
+    // acik zeminli ekran goruntusu koyu temada parlamasin: filter brightness(.9)
+    dimInDark: z.boolean().default(false),
     imagePosition: z.string().optional(),
     order: z.number(),
   }),

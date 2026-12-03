@@ -76,7 +76,11 @@ const details = [...nodes.map((n) => t(n.detail, lang)), t('flow.detail.4', lang
           </li>
         ))}
       </ol>
-      <p class="trace-hint">{t('flow.hint', lang)}</p>
+      <!-- hover yalnizca ince isaretcide var; dokunmatikte ipucu yalnizca dokunmayi soyler -->
+      <p class="trace-hint">
+        <span class="trace-hint-fine">{t('flow.hint', lang)}</span>
+        <span class="trace-hint-touch">{t('flow.hint.touch', lang)}</span>
+      </p>
     </div>
 
     <!-- Canli bolge her zaman agacta; kapaliyken metni bos. Masaustunde aria-hidden
@@ -188,21 +192,20 @@ const details = [...nodes.map((n) => t(n.detail, lang)), t('flow.detail.4', lang
      Masaustu (860px+): ikon ustte, dikey kart. */
   .trace-node{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr);
     column-gap:var(--space-3);row-gap:0;align-items:center;
-    width:100%;padding:14px 16px;text-align:left;color:var(--ink);
+    width:100%;padding:var(--space-3) var(--space-4);text-align:left;color:var(--ink);
     border:var(--border-w) solid var(--rule-strong);border-radius:var(--radius-card);
     transition:opacity var(--dur-2) var(--ease-out);}
   .trace-icon{grid-row:1 / span 2;color:var(--accent);}
   .trace-name{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-2);}
-  .trace-kicker{font-family:var(--font-mono);font-size:var(--step--2);line-height:var(--leading--2);
-    letter-spacing:var(--tracking-mono);text-transform:uppercase;color:var(--ink-3);}
+  .trace-kicker{font-family:var(--font-mono);font-size:var(--step--2);line-height:var(--leading--2);color:var(--ink-3);}
   .trace-title{font-size:var(--step-1);line-height:var(--leading-3);font-weight:500;}
-  .trace-note{padding:1px 6px;font-family:var(--font-mono);
+  .trace-note{padding:1px var(--space-2);font-family:var(--font-mono);
     font-size:var(--step--2);line-height:var(--leading--2);color:var(--ink-2);
     border:var(--border-w) solid var(--rule);border-radius:var(--radius-tag);}
   @media (min-width:860px){
-    .trace-node{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px;}
-    .trace-icon{margin-bottom:6px;}
-    .trace-name{flex-direction:column;align-items:flex-start;gap:6px;}
+    .trace-node{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);padding:20px;}
+    .trace-icon{margin-bottom:var(--space-1);}
+    .trace-name{flex-direction:column;align-items:flex-start;gap:var(--space-1);}
     .trace-note{margin-top:2px;}
     .trace-title{line-height:var(--leading-2);}
   }
@@ -250,19 +253,24 @@ const details = [...nodes.map((n) => t(n.detail, lang)), t('flow.detail.4', lang
   /* ---------- iz seridi + detay paneli ---------- */
   .trace-foot{margin-top:var(--space-4);padding-top:var(--space-3);border-top:var(--border-w) solid var(--rule);}
   .trace-steps-row{display:flex;flex-direction:column;gap:var(--space-2);}
-  .trace-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px var(--space-4);
+  .trace-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2) var(--space-4);
     font-family:var(--font-mono);font-size:var(--step--2);line-height:var(--leading--1);color:var(--ink-2);}
   .trace-step{display:flex;align-items:center;gap:var(--space-2);}
   .trace-dot{position:relative;flex:none;width:8px;height:8px;border-radius:50%;
     border:var(--border-w) solid var(--rule-strong);}
   .trace-dot::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:var(--accent);opacity:0;}
   .trace-hint{font-size:var(--step--1);line-height:var(--leading--2);color:var(--ink-3);}
+  .trace-hint-fine{display:none;}
+  @media (hover:hover) and (pointer:fine){
+    .trace-hint-fine{display:inline;}
+    .trace-hint-touch{display:none;}
+  }
 
   .trace-detail{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;}
   .trace-detail-kicker{grid-column:1 / -1;font-family:var(--font-mono);font-size:var(--step--2);
-    line-height:var(--leading--2);letter-spacing:var(--tracking-mono);text-transform:uppercase;color:var(--accent);}
+    line-height:var(--leading--2);color:var(--accent);}
   .trace-detail-body{display:grid;grid-column:1 / -1;}
-  .trace-detail-body > p{grid-area:1 / 1;font-size:18px;line-height:var(--leading-1);color:var(--ink);}
+  .trace-detail-body > p{grid-area:1 / 1;font-size:var(--step-1);line-height:var(--leading-1);color:var(--ink);}
   .trace-detail-ghost{display:none;visibility:hidden;}
   .trace-detail-close{justify-self:start;font-family:var(--font-mono);font-size:var(--step--1);
     color:var(--ink-2);padding-block:var(--space-1);transition:color var(--dur-2) var(--ease-out);}
