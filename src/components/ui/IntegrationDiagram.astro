@@ -189,10 +189,8 @@ const details = [...nodes.map((n) => t(n.detail, lang)), t('flow.detail.4', lang
   .trace-node{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr);
     column-gap:var(--space-3);row-gap:0;align-items:center;
     width:100%;padding:14px 16px;text-align:left;color:var(--ink);
-    border:var(--border-w) solid var(--rule-strong);border-radius:var(--radius-3);
+    border:var(--border-w) solid var(--rule-strong);border-radius:var(--radius-card);
     transition:opacity var(--dur-2) var(--ease-out);}
-  /* global :focus-visible kucuk radius verir; dugum kendi kosesini korur */
-  .trace-node:focus-visible{border-radius:var(--radius-3);}
   .trace-icon{grid-row:1 / span 2;color:var(--accent);}
   .trace-name{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-2);}
   .trace-kicker{font-family:var(--font-mono);font-size:var(--step--2);line-height:var(--leading--2);
@@ -200,7 +198,7 @@ const details = [...nodes.map((n) => t(n.detail, lang)), t('flow.detail.4', lang
   .trace-title{font-size:var(--step-1);line-height:var(--leading-3);font-weight:500;}
   .trace-note{padding:1px 6px;font-family:var(--font-mono);
     font-size:var(--step--2);line-height:var(--leading--2);color:var(--ink-2);
-    border:var(--border-w) solid var(--rule);border-radius:var(--radius-1);}
+    border:var(--border-w) solid var(--rule);border-radius:var(--radius-tag);}
   @media (min-width:860px){
     .trace-node{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px;}
     .trace-icon{margin-bottom:6px;}

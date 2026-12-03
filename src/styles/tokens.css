@@ -128,11 +128,11 @@
   --border-w:1px;
   --focus-w:2px;
   --focus-offset:3px;
-  --radius-0:0;          /* buton, input, fotograf */
-  --radius-1:2px;        /* etiket */
-  --radius-2:6px;        /* gorsel cercevesi */
-  --radius-3:12px;       /* entegrasyon diyagrami dugumleri */
-  --radius-pill:999px;   /* yalnizca dil degistirici */
+  /* adlar role gore: deger degisirse kullanan yerler degismez */
+  --radius-control:8px;  /* eylem butonu, input, skip link */
+  --radius-card:12px;    /* kart, gorsel cercevesi, diyagram dugumu */
+  --radius-tag:6px;      /* etiket, odak halkasi (kendi kosesi olmayan ogede) */
+  --radius-pill:999px;   /* header kontrolleri: nav kapsulu, dil degistirici, tema butonu (daire) */
 
   /* --- hareket --- */
   --dur-1:120ms;         /* press, toggle */

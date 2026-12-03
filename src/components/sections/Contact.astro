@@ -95,7 +95,7 @@ const formStrings = {
      fazla yuksekligi kartin ustunde bosluk olarak biriktiriyordu */
   .contact-left{display:flex;flex-direction:column;}
   .contact-info-card{margin-top:32px;background:var(--paper-raised);border:1px solid var(--rule);
-    border-radius:var(--radius-2);padding:24px;}
+    border-radius:var(--radius-card);padding:24px;}
   /* form diliyle sessiz bir "bolum etiketi": kucuk, mono, alti ayrac cizgili */
   .contact-info-title{font-family:var(--font-mono);font-size:11px;font-weight:500;
     text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);
@@ -112,7 +112,7 @@ const formStrings = {
   /* form kontrolu siniri --rule-control: kontrolun kendisini tanimlayan UI
      siniri oldugu icin zemine karsi >=3:1 (WCAG 1.4.11); dekoratif --rule degil */
   .form-field input,.form-field textarea{background:var(--paper-raised);border:var(--border-w) solid var(--rule-control);
-    border-radius:var(--radius-0);padding:12px 14px;font-size:16px;color:var(--ink);
+    border-radius:var(--radius-control);padding:12px 14px;font-size:16px;color:var(--ink);
     min-height:48px;transition:border-color var(--dur-2) var(--ease-out);}
   .form-field textarea{min-height:120px;resize:vertical;}
   .form-field input:focus,.form-field textarea:focus{border-color:var(--accent);}

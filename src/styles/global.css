@@ -21,8 +21,11 @@ img{max-width:100%;display:block;}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
 input,textarea{font:inherit;color:inherit;}
 
-/* odak halkasi hicbir yerde kaldirilmaz */
-:focus-visible{outline:var(--focus-w) solid var(--accent);outline-offset:var(--focus-offset);border-radius:var(--radius-1);}
+/* odak halkasi hicbir yerde kaldirilmaz. Halka ogenin kendi kosesini izler;
+   kosesi olmayan ogeye (metin linki) --radius-tag verilir. :where -> ozgulluk 0:
+   kendi radius'u olan bilesen (buton, kart) odakta kosesini kaybetmez. */
+:focus-visible{outline:var(--focus-w) solid var(--accent);outline-offset:var(--focus-offset);}
+:where(:focus-visible){border-radius:var(--radius-tag);}
 
 /* rakamlar hizali (tablo, sayac, numara) */
 .tabular{font-variant-numeric:tabular-nums;}
@@ -62,7 +65,7 @@ input,textarea{font:inherit;color:inherit;}
 
 /* liste bos donduğunde grid'in yerine gecen aciklama -- bos ekran hic metinsiz kalmasin */
 .empty-state{margin-top:36px;padding:28px var(--space-5);border:var(--border-w) dashed var(--rule-strong);
-  border-radius:var(--radius-2);color:var(--ink-2);font-size:15px;line-height:var(--leading-0);}
+  border-radius:var(--radius-card);color:var(--ink-2);font-size:15px;line-height:var(--leading-0);}
 .empty-state a{color:var(--accent);border-bottom:var(--border-w) solid currentColor;}
 
 /* ---------- dokunmatik hedef boyutu ---------- */
@@ -110,7 +113,7 @@ input,textarea{font:inherit;color:inherit;}
 /* ---------- skip link ---------- */
 .skip-link{position:absolute;left:var(--space-4);top:-60px;background:var(--accent);color:var(--accent-on);
   display:inline-flex;align-items:center;min-height:44px;
-  padding:10px var(--space-4);border-radius:var(--radius-0);font-size:14px;font-weight:500;z-index:var(--z-skip);
+  padding:10px var(--space-4);border-radius:var(--radius-control);font-size:14px;font-weight:500;z-index:var(--z-skip);
   transition:top var(--dur-2) var(--ease-out);}
 .skip-link:focus{top:var(--space-4);}
 
@@ -125,7 +128,7 @@ input,textarea{font:inherit;color:inherit;}
    Kartin kendisi tiklanmaz (linkler icinde); hover'da yukselmez, yalnizca
    cercevesi koyulasir. */
 .work-card{display:flex;flex-direction:column;
-  background:var(--paper);border:var(--border-w) solid var(--rule);border-radius:var(--radius-2);overflow:hidden;
+  background:var(--paper);border:var(--border-w) solid var(--rule);border-radius:var(--radius-card);overflow:hidden;
   transition:border-color var(--dur-2) var(--ease-out);}
 .work-card:hover{border-color:var(--rule-strong);}
 
