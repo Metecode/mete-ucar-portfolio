@@ -383,3 +383,46 @@ test('CLS < 0.05', async ({ page }) => {
   await page.waitForTimeout(500);
   expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBeLessThan(0.05);
 });
+
+// Entegrasyon diyagrami: tek role="img" + anlamli aria-label (iki dil), akan
+// vurgu yalnizca gorunurken, reduced-motion'da hic yok. AI dugumu yok.
+for (const { path, label } of [
+  { path: '/', label: /Spring Boot REST/ },
+  { path: '/en/', label: /Product flow: .*Spring Boot REST/ },
+]) {
+  test(`entegrasyon diyagrami: erisilebilir ad ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const flow = page.getByRole('img', { name: label });
+    await expect(flow).toHaveCount(1);
+    await expect(flow.locator('.flow-node')).toHaveCount(4);
+    await expect(flow).not.toContainText(/LLM|\bAI\b/);
+  });
+}
+
+test('entegrasyon diyagrami: animasyon yalnizca gorunurken', async ({ page }) => {
+  await page.goto('/');
+  // yatay (>=860px) ya da dikey cizgi; sifir kalinlikli bbox yuzunden :visible kullanilmaz
+  const dir = (page.viewportSize()?.width ?? 0) >= 860 ? 'h' : 'v';
+  const pulse = page.locator(`.flow .beam-pulse.beam-${dir}`).first();
+  // ilk ekranda degil: animasyon yok
+  await expect(pulse).toHaveCSS('animation-name', 'none');
+  await page.locator('.flow').scrollIntoViewIfNeeded();
+  await expect(pulse).toHaveCSS('animation-name', 'flow-beam');
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(pulse).toHaveCSS('animation-name', 'none');
+});
+
+test('entegrasyon diyagrami: reduced-motion altinda tamamen statik', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await page.locator('.flow').scrollIntoViewIfNeeded();
+  for (const el of await page.locator('.flow .beam-pulse').all()) {
+    await expect(el).toHaveCSS('display', 'none');
+  }
+  const dir = (page.viewportSize()?.width ?? 0) >= 860 ? 'h' : 'v';
+  for (const el of await page.locator(`.flow .beam-base.beam-${dir}`).all()) {
+    await expect(el).not.toHaveCSS('display', 'none');
+  }
+  await context.close();
+});
