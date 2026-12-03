@@ -384,66 +384,160 @@ test('CLS < 0.05', async ({ page }) => {
   expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBeLessThan(0.05);
 });
 
-// Entegrasyon diyagrami: tek role="img" + anlamli aria-label (iki dil), akan
-// vurgu yalnizca gorunurken, reduced-motion'da hic yok. AI dugumu yok.
-for (const { path, label } of [
-  { path: '/', label: /Spring Boot REST/ },
-  { path: '/en/', label: /Product flow: .*Spring Boot REST/ },
+// Entegrasyon diyagrami ("istek izi"): role="group" + anlamli aria-label (iki
+// dil), 4 katman + dagitim seridi gercek <button>. Animasyon yalnizca
+// gorunurken ve 2 tur; secim aria-pressed + aria-live paneli; reduced-motion'da
+// animasyon yok ama etkilesim calisir. AI dugumu yok.
+const DETAIL = {
+  tr: [
+    /^Komisyon ve kampanya ekranlarının React \/ TypeScript \/ MUI mimarisini kurdum\./,
+    /^CAS single sign-on entegrasyonu;/,
+    /^Raporlama ve kampanya verileri için kurumsal/,
+    /^Server-side sayfalama, filtreleme ve sıralama/,
+    /^Docker \/ nginx dağıtımına destek\.$/,
+  ],
+  en: [
+    /^I built the React \/ TypeScript \/ MUI architecture/,
+    /^CAS single sign-on integration;/,
+    /^Spring Boot REST services for reporting/,
+    /^Server-side pagination, filtering and sorting/,
+    /^Support for Docker \/ nginx deployment\.$/,
+  ],
+};
+
+for (const { path, label, lang } of [
+  { path: '/', label: /^Ürün akışı: .*Spring Boot REST/, lang: 'tr' as const },
+  { path: '/en/', label: /^Product flow: .*Spring Boot REST/, lang: 'en' as const },
 ]) {
-  test(`entegrasyon diyagrami: erisilebilir ad ${path}`, async ({ page }) => {
+  test(`entegrasyon diyagrami: erisilebilir ad ve 4 dugum ${path}`, async ({ page }) => {
     await page.goto(path);
-    const flow = page.getByRole('img', { name: label });
+    const flow = page.getByRole('group', { name: label });
     await expect(flow).toHaveCount(1);
-    await expect(flow.locator('.flow-node')).toHaveCount(4);
+    await expect(flow.locator('.trace-node:not(.trace-deploy)')).toHaveCount(4);
+    // 4 katman + dagitim: hepsi gercek buton, basta hicbiri secili degil
+    const buttons = flow.getByRole('button', { pressed: false });
+    await expect(buttons).toHaveCount(5);
+    await expect(flow.getByRole('button', { name: /01 · .*React \+ MUI/i })).toHaveCount(1);
+    await expect(flow.getByRole('button', { name: /CAS SSO/ })).toHaveCount(1);
     await expect(flow).not.toContainText(/LLM|\bAI\b/);
+    await expect(flow.locator('.trace-step')).toHaveCount(4);
+  });
+
+  test(`entegrasyon diyagrami: secim, panel metni, Esc ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const flow = page.getByRole('group', { name: label });
+    await flow.scrollIntoViewIfNeeded();
+    const nodes = flow.locator('.trace-node');
+    const panel = flow.locator('.trace-detail');
+    const text = flow.locator('.trace-detail-text');
+    await expect(panel).toHaveAttribute('aria-live', 'polite');
+    await expect(text).toHaveText('');
+
+    await nodes.nth(1).click();
+    await expect(nodes.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    for (const k of [0, 2, 3, 4]) await expect(nodes.nth(k)).toHaveAttribute('aria-pressed', 'false');
+    await expect(text).toHaveText(DETAIL[lang][1]);
+    await expect(nodes.nth(0)).toHaveCSS('opacity', '0.45');
+    await expect(flow.locator('.trace-node[aria-pressed="true"] .trace-glow')).toHaveCSS('opacity', '1');
+    // secim animasyonu durdurur
+    await expect(flow).not.toHaveClass(/is-flowing/);
+
+    // baska katman: secim gecer; dagitim seridi de secilebilir
+    await nodes.nth(4).click();
+    await expect(nodes.nth(4)).toHaveAttribute('aria-pressed', 'true');
+    await expect(nodes.nth(1)).toHaveAttribute('aria-pressed', 'false');
+    await expect(text).toHaveText(DETAIL[lang][4]);
+
+    await page.keyboard.press('Escape');
+    await expect(flow.getByRole('button', { pressed: true })).toHaveCount(0);
+    await expect(text).toHaveText('');
+
+    // Kapat butonu da kapatir, odak secili katmana doner
+    await nodes.nth(3).click();
+    await expect(text).toHaveText(DETAIL[lang][3]);
+    await flow.locator('.trace-detail-close').click();
+    await expect(nodes.nth(3)).toHaveAttribute('aria-pressed', 'false');
+    await expect(text).toHaveText('');
+    await expect(nodes.nth(3)).toBeFocused();
+
+    // tiklama ac/kapa (dokunmatikte tek yol bu)
+    await nodes.nth(2).click();
+    await expect(nodes.nth(2)).toHaveAttribute('aria-pressed', 'true');
+    await nodes.nth(2).click();
+    await expect(nodes.nth(2)).toHaveAttribute('aria-pressed', 'false');
   });
 }
 
-// calisan (bitmemis) akan vurgu animasyonlari; biten CSS animasyonu listeden duser
-const runningBeams = (page: Page) =>
+test('entegrasyon diyagrami: klavye odagi ve hover secer', async ({ page }, testInfo) => {
+  await page.goto('/');
+  const flow = page.locator('.trace');
+  const nodes = flow.locator('.trace-node');
+  await nodes.nth(0).focus();
+  await expect(nodes.nth(0)).toHaveAttribute('aria-pressed', 'true');
+  await expect(flow.locator('.trace-detail-text')).toHaveText(DETAIL.tr[0]);
+  await page.keyboard.press('Tab');
+  await expect(nodes.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('Escape');
+  await expect(nodes.nth(1)).toHaveAttribute('aria-pressed', 'false');
+
+  // hover yalnizca ince isaretcide (masaustu); dokunmatik projede atlanir
+  if (testInfo.project.name !== 'desktop') return;
+  await page.locator('body').click({ position: { x: 1, y: 1 } });
+  await nodes.nth(2).hover();
+  await expect(nodes.nth(2)).toHaveAttribute('aria-pressed', 'true');
+  await page.mouse.move(1, 1);
+  await expect(nodes.nth(2)).toHaveAttribute('aria-pressed', 'false');
+});
+
+// calisan (bitmemis) istek izi animasyonlari; biten CSS animasyonu listeden duser
+const runningTrace = (page: Page) =>
   page.evaluate(() => document.getAnimations().filter(
-    (a) => (a as CSSAnimation).animationName === 'flow-beam' && a.playState !== 'finished').length);
+    (a) => (a as CSSAnimation).animationName?.startsWith('trace-') && a.playState !== 'finished').length);
+// 4 dugum + dagitim overlay'i, 4 iz noktasi, 3 dolgu, 3 paket
+const TRACE_ANIMS = 15;
 
 test('entegrasyon diyagrami: gorunurken 2 tur oynar, durur, yeniden girince tekrar', async ({ page }) => {
   await page.goto('/');
-  // yatay (>=860px) ya da dikey cizgi; sifir kalinlikli bbox yuzunden :visible kullanilmaz
-  const dir = (page.viewportSize()?.width ?? 0) >= 860 ? 'h' : 'v';
-  const pulse = page.locator(`.flow .beam-pulse.beam-${dir}`).first();
+  const flow = page.locator('.trace');
+  const packet = flow.locator('[data-link="0"] .trace-packet');
   // ilk ekranda degil: animasyon yok
-  await expect(pulse).toHaveCSS('animation-name', 'none');
-  expect(await runningBeams(page)).toBe(0);
+  await expect(packet).toHaveCSS('animation-name', 'none');
+  expect(await runningTrace(page)).toBe(0);
 
-  await page.locator('.flow').scrollIntoViewIfNeeded();
-  await expect(pulse).toHaveCSS('animation-name', 'flow-beam');
-  await expect(pulse).toHaveCSS('animation-iteration-count', '2');
-  await expect.poll(() => runningBeams(page)).toBe(3);
-  // 2 tur (2 x 2.7s) + en fazla 2 x 360ms gecikme sonra hepsi biter
-  await expect.poll(() => runningBeams(page), { timeout: 10_000 }).toBe(0);
+  await flow.scrollIntoViewIfNeeded();
+  await expect(packet).toHaveCSS('animation-name', 'trace-packet-0');
+  await expect(packet).toHaveCSS('animation-iteration-count', '2');
+  await expect(packet).toHaveCSS('animation-duration', '5s');
+  await expect.poll(() => runningTrace(page)).toBe(TRACE_ANIMS);
+  // 2 tur (2 x 5s) sonra hepsi biter
+  await expect.poll(() => runningTrace(page), { timeout: 15_000 }).toBe(0);
 
   // ekrandan cikip yeniden girince bir kez daha oynar
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-  await expect(pulse).toHaveCSS('animation-name', 'none');
-  await page.locator('.flow').scrollIntoViewIfNeeded();
-  await expect.poll(() => runningBeams(page)).toBe(3);
+  await expect(packet).toHaveCSS('animation-name', 'none');
+  await flow.scrollIntoViewIfNeeded();
+  await expect.poll(() => runningTrace(page)).toBe(TRACE_ANIMS);
 });
 
-test('entegrasyon diyagrami: ok uclari her zaman, reduced-motion altinda animasyon yok', async ({ browser }, testInfo) => {
-  const context = await browser.newContext({ viewport: testInfo.project.use.viewport, reducedMotion: 'reduce' });
+test('entegrasyon diyagrami: reduced-motion altinda animasyon yok, etkilesim calisir', async ({ browser }, testInfo) => {
+  const context = await browser.newContext({ ...testInfo.project.use, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('/');
-  await page.locator('.flow').scrollIntoViewIfNeeded();
-  for (const el of await page.locator('.flow .beam-pulse').all()) {
-    await expect(el).toHaveCSS('display', 'none');
-  }
-  expect(await runningBeams(page)).toBe(0);
-  // ok ucu: gorunen her baglanti cizgisinde, animasyondan bagimsiz
-  const dir = (testInfo.project.use.viewport?.width ?? 0) >= 860 ? 'h' : 'v';
-  const bases = page.locator(`.flow .beam-base.beam-${dir}`);
-  await expect(bases).toHaveCount(3);
-  for (const el of await bases.all()) {
-    await expect(el).not.toHaveCSS('display', 'none');
-    await expect(el).toHaveAttribute('marker-end', 'url(#flow-arrow)');
-  }
-  await expect(page.locator('#flow-arrow path')).toHaveCount(1);
+  const flow = page.locator('.trace');
+  await flow.scrollIntoViewIfNeeded();
+  await expect(flow).toHaveClass(/is-flowing/);
+  await expect(flow.locator('.trace-packet').first()).toHaveCSS('animation-name', 'none');
+  expect(await runningTrace(page)).toBe(0);
+  // ray ve ok uclari statik gorunur
+  await expect(flow.locator('.trace-rail')).toHaveCount(3);
+  for (const el of await flow.locator('.trace-rail, .trace-arrow').all()) await expect(el).toBeVisible();
+
+  const nodes = flow.locator('.trace-node');
+  await nodes.nth(2).click();
+  await expect(nodes.nth(2)).toHaveAttribute('aria-pressed', 'true');
+  await expect(flow.locator('.trace-detail-text')).toHaveText(DETAIL.tr[2]);
+  await page.keyboard.press('Escape');
+  await expect(nodes.nth(2)).toHaveAttribute('aria-pressed', 'false');
+  expect(await runningTrace(page)).toBe(0);
   await context.close();
 });

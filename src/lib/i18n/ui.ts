@@ -86,6 +86,22 @@ const tr = {
   'flow.data.title': 'Raporlama / kampanya verisi',
   'flow.deploy.kicker': 'dağıtım',
   'flow.deploy.title': 'Docker / nginx',
+  // istek izi: adimlar, ipucu, detay paneli (indeks = dugum sirasi, 4 = dagitim)
+  'flow.step.0': 'Ekran',
+  'flow.step.1': 'Kimlik doğrulama',
+  'flow.step.2': 'REST çağrısı',
+  'flow.step.3': 'Sorgu',
+  'flow.hint': 'Bir katmanın üzerine gelin ya da tıklayın: orada ne yaptığımı görün.',
+  'flow.close': 'Kapat',
+  'flow.detail.0':
+    'Komisyon ve kampanya ekranlarının React / TypeScript / MUI mimarisini kurdum. React Hook Form + Zod form katmanı ekibin standardı oldu.',
+  'flow.detail.1':
+    "CAS single sign-on entegrasyonu; Axios interceptor'larıyla merkezi kimlik doğrulama, hata yönetimi ve istek yaşam döngüsü.",
+  'flow.detail.2':
+    'Raporlama ve kampanya verileri için kurumsal güvenlik standartlarına uygun Spring Boot REST servisleri.',
+  'flow.detail.3':
+    'Server-side sayfalama, filtreleme ve sıralama: büyük komisyon verileri arayüzü yavaşlatmadan geziliyor.',
+  'flow.detail.4': 'Docker / nginx dağıtımına destek.',
   'work.card1.file': 'Bankasürans platformu',
   'work.card1.title': 'İş kuralı yoğun komisyon arayüzleri',
   'work.card1.desc':
@@ -259,6 +275,21 @@ const en: Record<UIKey, string> = {
   'flow.data.title': 'Reporting / campaign data',
   'flow.deploy.kicker': 'deployment',
   'flow.deploy.title': 'Docker / nginx',
+  'flow.step.0': 'Render',
+  'flow.step.1': 'Authentication',
+  'flow.step.2': 'REST call',
+  'flow.step.3': 'Query',
+  'flow.hint': 'Hover or tap a layer to see what I did there.',
+  'flow.close': 'Close',
+  'flow.detail.0':
+    'I built the React / TypeScript / MUI architecture for the commission and campaign screens. The React Hook Form + Zod form layer became the team standard.',
+  'flow.detail.1':
+    'CAS single sign-on integration; centralized authentication, error handling and request lifecycle with Axios interceptors.',
+  'flow.detail.2':
+    'Spring Boot REST services for reporting and campaign data, built to enterprise security standards.',
+  'flow.detail.3':
+    'Server-side pagination, filtering and sorting, so large commission datasets stay fast to browse.',
+  'flow.detail.4': 'Support for Docker / nginx deployment.',
   'work.card1.file': 'bancassurance platform',
   'work.card1.title': 'Business-rule-heavy commission interfaces',
   'work.card1.desc':
