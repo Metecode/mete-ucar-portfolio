@@ -107,14 +107,18 @@ test('iletisim karti gecerli <dl>: her <dd> bir <dt> ile (K7)', async ({ page })
   await expect(list.locator('dd')).toHaveCount(3);
 });
 
-test('stack strip: etiketler grup basliginin hemen altinda (T4)', async ({ page }) => {
+// T6: teknoloji listesi ayri bir bolum degil; Hakkimda altinda tek arac kutusu satiri.
+test('arac kutusu: Hakkimda icinde, 4 grup, ayri stack bolumu yok (T6)', async ({ page }) => {
   await page.goto('/');
-  for (const group of await page.locator('.stack-group').all()) {
-    const label = await group.locator('.stack-group-label').boundingBox();
-    const tags = await group.locator('.tag-list').boundingBox();
-    // baslik ile etiketler arasindaki bosluk flex gap'i (12px) kadar olmali
-    expect(tags!.y - (label!.y + label!.height)).toBeLessThanOrEqual(14);
-  }
+  await expect(page.locator('.stack-strip')).toHaveCount(0);
+  const box = page.locator('#hakkimda .toolbox');
+  await expect(box).toHaveCount(1);
+  await expect(box.locator('dt')).toHaveCount(4);
+  await expect(box.locator('dd')).toHaveCount(4);
+  await expect(box.locator('dt').first()).toHaveText('Temel');
+  await expect(box.locator('dd').nth(1)).toHaveText('React Hook Form, Zod');
+  // proje etiketleri yerinde kalir
+  await expect(page.locator('.project-card .tag-list').first()).toBeVisible();
 });
 
 test('nav CTA: mobilde gizli, masaustunde gorunur (Button specificity)', async ({ page }, testInfo) => {

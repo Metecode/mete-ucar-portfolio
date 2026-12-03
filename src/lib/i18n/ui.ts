@@ -48,7 +48,8 @@ const tr = {
   'hero.cv.label': 'CV indir (PDF)',
   'hero.photo.alt': 'Mete Uçar',
 
-  // ---------- stack strip ----------
+  // ---------- arac kutusu (Hakkimda altinda) ----------
+  'about.toolbox.label': 'Araç kutusu',
   'stack.core.label': 'Temel',
   'stack.forms.label': 'Form & validasyon',
   'stack.ui.label': 'Arayüz',
@@ -239,7 +240,8 @@ const en: Record<UIKey, string> = {
   'hero.cv.label': 'Download CV (PDF)',
   'hero.photo.alt': 'Mete Uçar',
 
-  // ---------- stack strip ----------
+  // ---------- arac kutusu (Hakkimda altinda) ----------
+  'about.toolbox.label': 'Toolbox',
   'stack.core.label': 'Core',
   'stack.forms.label': 'Form & validation',
   'stack.ui.label': 'UI',

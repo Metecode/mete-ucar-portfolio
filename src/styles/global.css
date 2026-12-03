@@ -148,8 +148,7 @@ input,textarea{font:inherit;color:inherit;}
    renkler solarak gelmez, sonraki toggle'lar yumusak gecer. */
 html.theme-transitions-enabled,
 html.theme-transitions-enabled body,
-html.theme-transitions-enabled .nav-links,
-html.theme-transitions-enabled .stack-strip{
+html.theme-transitions-enabled .nav-links{
   transition:background-color var(--dur-3) ease,border-color var(--dur-3) ease,color var(--dur-3) ease;
 }
 /* Asagidakilerin kendi transition'lari var; shorthand uzerine yazilacagi icin
