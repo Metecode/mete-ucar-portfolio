@@ -489,6 +489,29 @@ test('entegrasyon diyagrami: klavye odagi ve hover secer', async ({ page }, test
   await expect(nodes.nth(2)).toHaveAttribute('aria-pressed', 'false');
 });
 
+// Mobil sikistirma: 390px'te diyagram (dugumler + dagitim) ve iz seridi
+// birlikte en fazla 520px. Dugumler yatay satir, baglantilar 24px.
+test('entegrasyon diyagrami: 390px genislikte diyagram + iz seridi <= 520px', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ['/', '/en/']) {
+    await page.goto(path);
+    const flow = page.locator('.trace');
+    await flow.scrollIntoViewIfNeeded();
+    const box = await flow.boundingBox();
+    expect(box!.height, `${path} .trace yuksekligi`).toBeLessThanOrEqual(520);
+    await expect(flow.locator('.trace-link').first()).toHaveCSS('height', '24px');
+    // ikon solda, metin sagda: ikonun sag kenari kicker'in solunda
+    const icon = await flow.locator('.trace-node .trace-icon').first().boundingBox();
+    const kicker = await flow.locator('.trace-node .trace-kicker').first().boundingBox();
+    expect(icon!.x + icon!.width).toBeLessThanOrEqual(kicker!.x);
+    // "CAS SSO" adin yaninda (ayni satirda)
+    const title = await flow.locator('.trace-node').nth(1).locator('.trace-title').boundingBox();
+    const note = await flow.locator('.trace-note').boundingBox();
+    expect(note!.x).toBeGreaterThan(title!.x + title!.width - 1);
+    expect(Math.abs((note!.y + note!.height / 2) - (title!.y + title!.height / 2))).toBeLessThan(6);
+  }
+});
+
 // calisan (bitmemis) istek izi animasyonlari; biten CSS animasyonu listeden duser
 const runningTrace = (page: Page) =>
   page.evaluate(() => document.getAnimations().filter(
