@@ -1,6 +1,6 @@
 # meteucar.com
 
-Kişisel portfolyo sitem — kurumsal frontend geliştirici olarak
+Kişisel portfolyo sitem — kurumsal projelerde full-stack engineer olarak
 çalışmalarımı, yazılarımı ve projelerimi bir araya getiriyor.
 
 **Canlı:** https://meteucar.com

@@ -13,9 +13,9 @@ export const defaultLang: Lang = 'tr';
 
 const tr = {
   // ---------- meta ----------
-  'meta.title': 'Mete Uçar — Frontend Developer',
+  'meta.title': 'Mete Uçar — Full-stack Engineer',
   'meta.description':
-    'Mete Uçar — kurumsal web uygulamaları geliştiren, 3 yıllık deneyimli Frontend Developer. React, TypeScript, MUI, React Hook Form, Zod, Spring Boot.',
+    'Mete Uçar — kurumsal sigorta platformlarını arayüzden servise uçtan uca geliştiren, 3 yıllık deneyimli Full-stack Engineer. React, TypeScript, Java, Spring Boot ve AI destekli geliştirme.',
   'meta.404.title': 'Sayfa bulunamadı — Mete Uçar',
   'meta.404.description':
     'Aradığınız sayfa bulunamadı. Ana sayfaya dönebilir veya doğrudan iletişime geçebilirsiniz.',
@@ -42,9 +42,9 @@ const tr = {
   'hero.line2': 'güvenilir sistemlere',
   'hero.line3': 'dönüştürüyorum.',
   'hero.sub':
-    "32Bit'te Allianz Türkiye'nin bankasürans ve acente kampanya platformlarını geliştiren bir frontend developer'ım; React ve TypeScript ile ölçeklenebilir arayüzler kuruyor, gerektiğinde Java ve Spring Boot ile arkasındaki servisleri de yazıyorum.",
+    "32Bit'te Allianz Türkiye'nin bankasürans ve acente kampanya platformlarında, iş kurallarını müşterinin alanında öğrenip uçtan uca teslim ediyorum: arayüzü React ve TypeScript ile, arkasındaki servisleri Java ve Spring Boot ile kuruyorum.",
   'hero.cta.primary': 'İletişime geç',
-  'hero.byline.role': 'Frontend developer',
+  'hero.byline.role': 'Full-stack engineer',
   'hero.cv.label': 'CV indir (PDF)',
   'hero.photo.alt': 'Mete Uçar',
 
@@ -57,9 +57,9 @@ const tr = {
   // ---------- hakkimda ----------
   'about.title': 'Hakkımda',
   'about.p1':
-    "3 yıldır kurumsal ölçekte web uygulamaları geliştiren bir frontend developer'ım. Eylül 2023'ten beri 32Bit'te, Allianz Türkiye'nin bankasürans komisyon yönetimi ve acente kampanya platformları üzerinde çalışıyorum. React, TypeScript ve ölçeklenebilir frontend mimarisi üzerine uzmanlaşıyor; temiz, sürdürülebilir ve ekibin rahatça devralabileceği kod yazmaya odaklanıyorum.",
+    "3 yıldır kurumsal ölçekte yazılım geliştiriyorum. Eylül 2023'ten beri 32Bit'te, Allianz Türkiye'nin bankasürans komisyon yönetimi ve acente kampanya platformları üzerinde çalışıyorum. Çalışma biçimim forward-deployed: müşterinin alanını ve iş kurallarını öğreniyor, ihtiyacı arayüzden servise kadar uçtan uca hayata geçiriyorum. Temiz, sürdürülebilir ve ekibin rahatça devralabileceği kod yazmaya odaklanıyorum.",
   'about.p2':
-    "Bir ürünü uçtan uca düşünmeyi seviyorum: arayüzü React ve TypeScript ile kurarken, raporlama ve kampanya modüllerinin arkasındaki REST servislerini de Java ve Spring Boot ile yazıyorum. Ekipte kurduğum React Hook Form + Zod form katmanı ortak standart haline geldi; yapay zekâ destekli geliştirme akışımızı — bilgi tabanı ve konvansiyon dosyasıyla — da ben kurup iç oturumlarla ekibe tanıttım. Beni motive eden şey, hatanın maliyetinin yüksek olduğu sistemlerde sade ve öngörülebilir çözümler kurabilmek.",
+    'Ekipte kurduğum React Hook Form + Zod form katmanı ortak standart hâline geldi; raporlama ve kampanya modüllerinin arkasındaki REST servislerini de Java ve Spring Boot ile yazıyorum. Beni motive eden şey, hatanın maliyetinin yüksek olduğu sistemlerde sade ve öngörülebilir çözümler kurabilmek.',
   'about.facts.company.label': 'şirket',
   'about.facts.company.value': '32Bit · Eyl 2023 – günümüz',
   'about.facts.field.label': 'alan',
@@ -87,6 +87,10 @@ const tr = {
   'work.card4.title': 'Kimlik doğrulama, API ve backend',
   'work.card4.desc':
     "CAS single sign-on entegrasyonunu yaptım; Axios interceptor'larıyla merkezi kimlik doğrulama, hata yönetimi ve istek yaşam döngüsü kuran bir servis katmanı tasarladım. Raporlama ve kampanya verileri için kurumsal güvenlik standartlarına uygun Spring Boot REST servisleri yazıyor, Docker/nginx dağıtımına destek veriyorum.",
+  'work.card5.file': 'AI destekli geliştirme',
+  'work.card5.title': 'Ekibin AI geliştirme akışı',
+  'work.card5.desc':
+    'Ekibin AI destekli geliştirme akışını kurdum: yapılandırılmış bir bilgi tabanı ve konvansiyon dosyası. Claude Code ve MCP üzerine şirket içi sunumlarla ekibe tanıttım.',
 
   // ---------- projeler ----------
   'projects.title': 'Projeler',
@@ -119,7 +123,7 @@ const tr = {
   // ---------- iletisim ----------
   'contact.title': 'Birlikte çalışalım',
   'contact.intro':
-    'Kurumsal ölçekli bir ürün için frontend desteğine mi ihtiyacınız var, yoksa sadece merhaba mı demek istiyorsunuz — yazın.',
+    'Kurumsal ölçekli bir ürünü arayüzden servise uçtan uca hayata geçirecek birini mi arıyorsunuz, yoksa sadece merhaba mı demek istiyorsunuz? Yazın.',
   'contact.info.title': 'İletişim Bilgileri',
   'contact.info.email': 'e-posta',
   'contact.info.linkedin': 'profesyonel profil',
@@ -167,9 +171,9 @@ export type UIKey = keyof typeof tr;
 
 const en: Record<UIKey, string> = {
   // ---------- meta ----------
-  'meta.title': 'Mete Uçar — Frontend Developer',
+  'meta.title': 'Mete Uçar — Full-stack Engineer',
   'meta.description':
-    'Mete Uçar — Frontend Developer with 3 years of experience building enterprise web applications. React, TypeScript, MUI, React Hook Form, Zod, Spring Boot.',
+    'Mete Uçar — Full-stack Engineer with 3 years of experience delivering enterprise insurance platforms end to end, from interface to services. React, TypeScript, Java, Spring Boot and AI-assisted development.',
   'meta.404.title': 'Page not found — Mete Uçar',
   'meta.404.description':
     "The page you're looking for doesn't exist. Head back home or get in touch directly.",
@@ -196,9 +200,9 @@ const en: Record<UIKey, string> = {
   'hero.line2': 'business rules into',
   'hero.line3': 'systems you can trust.',
   'hero.sub':
-    "A frontend developer at 32Bit building Allianz Turkey's bancassurance and agent campaign platforms — scalable interfaces with React and TypeScript, and the Java/Spring Boot services behind them when needed.",
+    "At 32Bit I deliver Allianz Turkey's bancassurance and agent campaign platforms end to end, learning the business rules inside the client's domain: interfaces in React and TypeScript, the services behind them in Java and Spring Boot.",
   'hero.cta.primary': 'Get in touch',
-  'hero.byline.role': 'Frontend developer',
+  'hero.byline.role': 'Full-stack engineer',
   'hero.cv.label': 'Download CV (PDF)',
   'hero.photo.alt': 'Mete Uçar',
 
@@ -211,9 +215,9 @@ const en: Record<UIKey, string> = {
   // ---------- hakkimda ----------
   'about.title': 'About',
   'about.p1':
-    "I'm a frontend developer with 3 years of professional experience building enterprise-grade web applications. Since September 2023 I've been at 32Bit, working on Allianz Turkey's bancassurance commission management and agent campaign platforms. I specialize in React, TypeScript and scalable frontend architecture, with a strong focus on clean, maintainable, team-friendly code.",
+    "I've been building enterprise-grade software for 3 years. Since September 2023 I've been at 32Bit, working on Allianz Turkey's bancassurance commission management and agent campaign platforms. I work in a forward-deployed way: I learn the client's domain and business rules, then deliver end to end, from the interface to the services behind it. I focus on clean, maintainable code a team can comfortably take over.",
   'about.p2':
-    "I like thinking a product through end to end: building the interface with React and TypeScript while also writing the REST services behind the reporting and campaign modules in Java and Spring Boot. The React Hook Form + Zod form layer I built became the team standard, and I set up our AI-assisted development workflow — a structured knowledge base and conventions file — and introduced it through internal sessions. What drives me is building simple, predictable solutions in systems where the cost of a mistake is high.",
+    'The React Hook Form + Zod form layer I built became the team standard, and I write the REST services behind the reporting and campaign modules in Java and Spring Boot. What drives me is building simple, predictable solutions in systems where the cost of a mistake is high.',
   'about.facts.company.label': 'company',
   'about.facts.company.value': '32Bit · Sep 2023 – present',
   'about.facts.field.label': 'field',
@@ -241,6 +245,10 @@ const en: Record<UIKey, string> = {
   'work.card4.title': 'Authentication, APIs and backend',
   'work.card4.desc':
     'I integrated CAS single sign-on and designed a service layer with Axios interceptors for centralized authentication, error handling and request lifecycle. I write Spring Boot REST services for reporting and campaign data in line with enterprise security standards, and support Docker/nginx deployment.',
+  'work.card5.file': 'AI-assisted development',
+  'work.card5.title': "The team's AI development workflow",
+  'work.card5.desc':
+    "I set up the team's AI-assisted development workflow: a structured knowledge base and a conventions file. I introduced it through internal sessions on Claude Code and MCP.",
 
   // ---------- projeler ----------
   'projects.title': 'Projects',
@@ -273,7 +281,7 @@ const en: Record<UIKey, string> = {
   // ---------- iletisim ----------
   'contact.title': "Let's work together",
   'contact.intro':
-    'Whether you need frontend support for an enterprise-scale product or just want to say hello — drop me a line.',
+    'Whether you need someone to take an enterprise-scale product from interface to services, or just want to say hello, drop me a line.',
   'contact.info.title': 'Contact Info',
   'contact.info.email': 'email',
   'contact.info.linkedin': 'professional profile',
