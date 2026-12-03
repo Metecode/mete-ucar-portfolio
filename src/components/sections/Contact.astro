@@ -88,8 +88,7 @@ const formStrings = {
   /* ---------- contact ---------- */
   .contact-grid{display:grid;gap:48px;align-items:start;}
   @media (min-width:860px){ .contact-grid{grid-template-columns:1fr 1.2fr;} }
-  .contact-grid h2{font-size:clamp(26px,3.4vw,36px);margin-top:2px;}
-  .contact-grid > div > p{color:var(--ink-2);max-width:44ch;margin-top:16px;font-size:16px;line-height:1.65;}
+    .contact-grid > div > p{color:var(--ink-2);max-width:44ch;margin-top:var(--space-4);font-size:var(--step-0);line-height:1.65;}
 
   /* kart metnin hemen altinda durur: sol kolonu forma esitleyip karti dibe yaslamak
      fazla yuksekligi kartin ustunde bosluk olarak biriktiriyordu */
@@ -97,28 +96,27 @@ const formStrings = {
   .contact-info-card{margin-top:32px;background:var(--paper-raised);border:1px solid var(--rule);
     border-radius:var(--radius-card);padding:24px;}
   /* form diliyle sessiz bir "bolum etiketi": kucuk, mono, alti ayrac cizgili */
-  .contact-info-title{font-family:var(--font-mono);font-size:11px;font-weight:500;
-    text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);
-    margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--rule);}
-  .contact-info-list{margin-top:0;display:flex;flex-direction:column;gap:14px;}
+  .contact-info-title{font-family:var(--font-mono);font-size:var(--step--2);font-weight:500;color:var(--ink-2);
+    margin-bottom:var(--space-4);padding-bottom:var(--space-2);border-bottom:1px solid var(--rule);}
+  .contact-info-list{margin-top:0;display:flex;flex-direction:column;gap:var(--space-4);}
   .contact-info-list dd{margin:0;}
-  .contact-info-list dd a{font-size:15px;color:var(--ink);border-bottom:1px solid var(--rule-strong);
+  .contact-info-list dd a{font-size:var(--step-0);color:var(--ink);border-bottom:1px solid var(--rule-strong);
     display:inline-block;width:fit-content;padding-bottom:2px;transition:color var(--dur-2) var(--ease-out),border-color var(--dur-2) var(--ease-out);}
   .contact-info-list dd a:hover{color:var(--accent);border-color:var(--accent);}
 
   .contact-form{display:flex;flex-direction:column;gap:20px;}
   .form-field{display:flex;flex-direction:column;gap:8px;}
-  .form-field label{font-size:13.5px;color:var(--ink-2);}
+  .form-field label{font-size:var(--step--1);color:var(--ink-2);}
   /* form kontrolu siniri --rule-control: kontrolun kendisini tanimlayan UI
      siniri oldugu icin zemine karsi >=3:1 (WCAG 1.4.11); dekoratif --rule degil */
   .form-field input,.form-field textarea{background:var(--paper-raised);border:var(--border-w) solid var(--rule-control);
-    border-radius:var(--radius-control);padding:12px 14px;font-size:16px;color:var(--ink);
+    border-radius:var(--radius-control);padding:var(--space-3) var(--space-4);font-size:var(--step-0);color:var(--ink);
     min-height:48px;transition:border-color var(--dur-2) var(--ease-out);}
   .form-field textarea{min-height:120px;resize:vertical;}
   .form-field input:focus,.form-field textarea:focus{border-color:var(--accent);}
   /* satir ici hata: alanin altinda, durum satiriyla ayni hata dili */
   .form-field [aria-invalid="true"]{border-color:var(--error);}
-  .field-error{font-size:13px;line-height:1.5;color:var(--error);}
+  .field-error{font-size:var(--step--1);line-height:1.5;color:var(--error);}
   .field-error:empty{display:none;}
   .contact-form .btn{align-self:flex-start;}
   .contact-form .btn:disabled{cursor:progress;}
@@ -126,12 +124,12 @@ const formStrings = {
      "Gonderiliyor..." durum satirinda okunur */
   /* gonderim basarili olunca alanlar gizlenir, sadece durum mesaji kalir */
   .contact-form.is-sent > *:not(.form-status){display:none;}
-  .form-status{font-size:13.5px;color:var(--ink-2);min-height:20px;line-height:1.55;}
+  .form-status{font-size:var(--step--1);color:var(--ink-2);min-height:20px;line-height:1.55;}
   /* bos durumda yer tutmasin; formun altinda oluk gibi bir bosluk birakiyordu */
   .form-status:empty{min-height:0;}
   .form-status.is-success{color:var(--ok);}
   /* hata mesaji notr metinden ayirt edilebilsin diye kendi rengi ve sol seridi var */
-  .form-status.is-error{color:var(--error);border-left:2px solid var(--error);padding-left:10px;}
+  .form-status.is-error{color:var(--error);border-left:2px solid var(--error);padding-left:var(--space-3);}
 </style>
 
 <script>

@@ -41,8 +41,8 @@ const home = getRelativeLocaleUrl(lang, '');
   .notfound{display:flex;align-items:center;min-height:calc(100dvh - var(--header-h) - 130px);
     padding-block:clamp(64px,12vw,120px);}
   .notfound-inner{max-width:52ch;}
-  .notfound-code{font-family:var(--font-mono);font-size:13px;color:var(--accent);letter-spacing:.08em;}
-  .notfound h1{font-size:clamp(32px,5.4vw,56px);letter-spacing:-.02em;margin-top:14px;}
-  .notfound-text{color:var(--ink-2);margin-top:18px;font-size:16px;line-height:1.65;}
+  .notfound-code{font-family:var(--font-mono);font-size:var(--step--1);color:var(--accent);letter-spacing:.08em;}
+  .notfound h1{font-size:var(--step-hero);line-height:var(--leading-hero);letter-spacing:var(--tracking-tight);margin-top:var(--space-4);}
+  .notfound-text{color:var(--ink-2);margin-top:var(--space-4);font-size:var(--step-0);line-height:1.65;}
   .notfound-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px;}
 </style>

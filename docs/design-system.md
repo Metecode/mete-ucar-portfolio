@@ -11,8 +11,9 @@ Kaynaklar:
 
 ## Kurallar
 
-1. Bileşenlerde ham renk (hex/rgb/hsl), ham süre (ms/s) ya da ham easing
-   (`cubic-bezier`) yazılmaz; her şey bir token'dan gelir. `npm run tokens` bunu
+1. Bileşenlerde ham renk (hex/rgb/hsl), ham süre (ms/s), ham easing
+   (`cubic-bezier`) ya da ham yazı boyutu yazılmaz; her şey bir token'dan gelir.
+   `font-size` yalnızca `var(--step-*)` olabilir. `npm run tokens` bunu
    denetler. Bilinçli bir istisna aynı satıra `/* tokens-allow */` yorumuyla
    işaretlenir.
 2. Gölge yok: derinlik yüzey adımlarıyla verilir (`--paper` → `--paper-raised`).
@@ -27,6 +28,15 @@ Kaynaklar:
    (accent katmanı 0 → %100). Çizgi metnin satır kırılımlarını izlemeli; bunu
    `transform` ya da `clip-path` ile çok satırlı bir linkte yapmak mümkün değil.
    Süre kısa (`--dur-2`) ve yalnızca hover'da çalıştığı için maliyeti ihmal edilebilir.
+7. Etiketler cümle düzenindedir: büyük harf + geniş harf aralığı (`text-transform:
+   uppercase`) yok. Mono ve numaralı yapı (`01 · Arayüz`) imza öğesidir. Hiçbir metin
+   `--step--2` (11.5px) altına inmez.
+8. Accent süs değildir: yalnızca aktif durum, numara ve link. Grup noktaları,
+   kart şeritleri gibi dekoratif öğeler nötr (`--ink-3`, `--rule`).
+9. Boşluklar 4px ızgarasındadır (`--space-*` ya da 4'ün katı). İstisna: kontrol
+   içindeki 1–2px nudge'lar, tam ortalayan negatif marjlar ve dil hapının 3px iç
+   geometrisi.
+10. Türkçe hitap "siz"dir (form mesajları, boş durumlar, ipuçları dahil).
 
 ## Renk
 
@@ -91,15 +101,19 @@ latin-ext'te), `unicode-range` ile yalnızca gereken dosya iner. Yalnızca Sans
 
 | Token | Boyut (mobil → masaüstü) | Satır yüksekliği | Kullanım |
 | --- | --- | --- | --- |
-| `--step-6` | `clamp(48px, 9vw, 128px)` | `--leading-6` .95 | Hero başlığı |
-| `--step-5` | `clamp(40px, 6vw, 80px)` | `--leading-5` 1 | Kapanış cümlesi |
-| `--step-4` | `clamp(32px, 4.2vw, 56px)` | `--leading-4` 1.05 | Bölüm başlığı |
-| `--step-3` | `clamp(24px, 2.6vw, 32px)` | `--leading-3` 1.2 | Proje başlığı, lead madde |
-| `--step-2` | `20px` | `--leading-2` 1.35 | Alt başlık |
+| `--step-6` | `clamp(48px, 9vw, 128px)` | `--leading-6` .95 | Rezerv (dev display). Hero bunu kullanmaz |
+| `--step-5` | `clamp(40px, 6vw, 80px)` | `--leading-5` 1 | Rezerv (kapanış cümlesi) |
+| `--step-hero` | `clamp(34px, 5.4vw, 58px)` | `--leading-hero` 1.12 | Hero başlığı, 404 başlığı |
+| `--step-section` | `clamp(30px, 3.4vw, 40px)` | `--leading-section` 1.15 | Bölüm başlığı (tüm `h2`) |
+| `--step-3` | `clamp(24px, 2.6vw, 32px)` | `--leading-3` 1.2 | Lead madde başlığı |
+| `--step-2` | `20px` | `--leading-2` 1.35 | Alt başlık (madde, proje, öne çıkan yazı) |
 | `--step-1` | `17px` | `--leading-1` 1.6 | Lead paragraf |
 | `--step-0` | `16px` | `--leading-0` 1.65 | Gövde |
 | `--step--1` | `13px` | `--leading--1` 1.5 | Meta, form etiketi |
-| `--step--2` | `11.5px` | `--leading--2` 1.4 | Künye, numara (mono) |
+| `--step--2` | `11.5px` | `--leading--2` 1.4 | Künye, numara (mono). En küçük boyut |
+
+Hiyerarşi kuralı: bölüm başlığı (`--step-section`) her genişlikte bölüm içindeki
+alt başlıklardan (`--step-3` ve altı) büyüktür. Buton ve metin linki `--step--1`.
 
 ## Boşluk, layout, kırılımlar
 

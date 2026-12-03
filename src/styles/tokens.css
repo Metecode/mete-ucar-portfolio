@@ -71,11 +71,14 @@
   --font-serif:var(--font-instrument-serif);
   --font-mono:var(--font-jetbrains-mono);
 
-  /* --- tipografi olcegi (mobil -> masaustu) --- */
-  --step-6:clamp(48px, 9vw, 128px);     /* hero basligi */
-  --step-5:clamp(40px, 6vw, 80px);      /* kapanis cumlesi */
-  --step-4:clamp(32px, 4.2vw, 56px);    /* bolum basligi */
-  --step-3:clamp(24px, 2.6vw, 32px);    /* proje basligi, lead madde */
+  /* --- tipografi olcegi (mobil -> masaustu) ---
+     Bilesenlerde font-size yalnizca bu token'lardan gelir (npm run tokens denetler).
+     Hiyerarsi: hero > bolum basligi (h2) > alt baslik (h3, --step-3 ve alti). */
+  --step-6:clamp(48px, 9vw, 128px);     /* (rezerv) dev display; hero bunu KULLANMAZ */
+  --step-5:clamp(40px, 6vw, 80px);      /* (rezerv) kapanis cumlesi */
+  --step-hero:clamp(34px, 5.4vw, 58px); /* hero basligi, 404 basligi */
+  --step-section:clamp(30px, 3.4vw, 40px); /* bolum basligi (h2) */
+  --step-3:clamp(24px, 2.6vw, 32px);    /* lead madde basligi; --step-section'dan hep kucuk */
   --step-2:20px;                        /* alt baslik */
   --step-1:17px;                        /* lead paragraf */
   --step-0:16px;                        /* govde */
@@ -84,7 +87,8 @@
 
   --leading-6:.95;
   --leading-5:1;
-  --leading-4:1.05;
+  --leading-hero:1.12;
+  --leading-section:1.15;
   --leading-3:1.2;
   --leading-2:1.35;
   --leading-1:1.6;

@@ -2,9 +2,10 @@
 //   1. Kontrast: tokens.css'teki her metin/zemin ve UI/zemin cifti, iki temada
 //      WCAG AA esigini geciyor mu (metin >= 4.5:1, UI siniri/odak >= 3:1).
 //   2. theme.ts'teki theme-color degerleri --paper ile ayni mi.
-//   3. Bilesenlerde ham renk (hex/rgb/hsl), ham sure (ms/s) ya da ham easing
-//      (cubic-bezier) var mi. Hepsi tokens.css'ten gelmeli. Bilincli bir istisna
-//      ayni satira "tokens-allow" yorumuyla isaretlenir.
+//   3. Bilesenlerde ham renk (hex/rgb/hsl), ham sure (ms/s), ham easing
+//      (cubic-bezier) ya da ham yazi boyutu (font-size: px/rem/clamp...) var mi.
+//      Hepsi tokens.css'ten gelmeli; yazi boyutu yalnizca var(--step-*) olabilir.
+//      Bilincli bir istisna ayni satira "tokens-allow" yorumuyla isaretlenir.
 //
 //   npm run tokens            denetle (hata varsa exit 1)
 //   npm run tokens -- --write kontrast tablosunu docs/design-system.md'ye yaz
@@ -99,6 +100,10 @@ const RAW = [
   { re: /cubic-bezier\(/g, what: 'ham easing' },
   // 0s / 0ms serbest (gecikme yok demek); diger tum sureler token'dan
   { re: /(?<![\w.#-])(?!0+(?:\.0+)?m?s\b)\d*\.?\d+m?s\b/g, what: 'ham sure' },
+  // yazi boyutu yalnizca olcekten: font-size:var(--step-*) ya da inherit
+  { re: /font-size\s*:\s*(?!var\(--step-|inherit\b)[^;}"]+/g, what: 'ham yazi boyutu' },
+  // font kisayolu boyutu da tasir; yalnizca "font:inherit" serbest
+  { re: /(?<![\w-])font\s*:\s*(?!inherit\b)[^;}"]+/g, what: 'ham yazi boyutu (font kisayolu)' },
 ];
 // .astro'da yalnizca stil baglamlari taranir (<style>, style="..."), cunku
 // href="#abc" gibi capa linkleri hex'e benzeyebilir. CSS dosyalari tamamen taranir.
@@ -154,4 +159,4 @@ if (errors.length) {
   console.error(`\n${errors.length} sorun:\n` + errors.map((e) => '  ✗ ' + e).join('\n'));
   process.exit(1);
 }
-console.log(`\n✓ ${rows.length} kontrast cifti iki temada AA; theme-color eslesiyor; bilesenlerde ham renk/sure/easing yok.`);
+console.log(`\n✓ ${rows.length} kontrast cifti iki temada AA; theme-color eslesiyor; bilesenlerde ham renk/sure/easing/yazi boyutu yok.`);

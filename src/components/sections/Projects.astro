@@ -29,11 +29,8 @@ const projects = (await getCollection('projects')).sort(
       {projects.map((project, i) => (
         <article class="work-card project-card">
           <div
-            class:list={['project-preview', `is-${project.data.imageFit}`]}
-            style={[
-              project.data.imageBg && `background:${project.data.imageBg}`,
-              project.data.imagePosition && `--img-pos:${project.data.imagePosition}`,
-            ].filter(Boolean).join(';') || undefined}
+            class:list={['project-preview', `is-${project.data.imageFit}`, { 'is-dim-dark': project.data.dimInDark }]}
+            style={project.data.imagePosition ? `--img-pos:${project.data.imagePosition}` : undefined}
           >
             {project.data.image ? (
               <Image src={project.data.image} alt={pick(project.data.title, lang)} loading="lazy" />
@@ -86,16 +83,24 @@ const projects = (await getCollection('projects')).sort(
     .project-card:nth-child(even) .project-preview{order:2;border-right:none;
       border-left:1px solid var(--rule);}
     .project-card .work-card-body{padding:36px 36px 32px;justify-content:center;}
-    .project-card h3{font-size:22px;}
-    .project-card p{font-size:15px;}
+    .project-card h3{font-size:var(--step-2);}
   }
   .project-preview{aspect-ratio:16/10;background:var(--paper-raised);border-bottom:1px solid var(--rule);
     display:flex;align-items:center;justify-content:center;overflow:hidden;}
   .project-preview img{width:100%;height:100%;object-fit:cover;object-position:var(--img-pos,top center);display:block;}
-  .project-preview.is-contain img{object-fit:contain;object-position:center;padding:26px;}
-  .project-preview-label{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);}
+  /* contain (cihaz gorseli, saydam PNG): temaya gore --paper-raised zemin ustunde,
+     icten cerceveli bir pano; koyu temada beyaz leke olmaz */
+  .project-preview.is-contain img{object-fit:contain;object-position:center;padding:var(--space-5);
+    width:calc(100% - 2 * var(--space-5));height:calc(100% - 2 * var(--space-5));
+    background:var(--paper);border:var(--border-w) solid var(--rule);border-radius:var(--radius-tag);}
+  @media (min-width:860px){
+    .project-card .project-preview.is-contain img{inset:var(--space-5);}
+  }
+  /* acik zeminli ekran goruntusu (dimInDark): koyu temada hafif kisilir */
+  :root:not([data-theme="light"]) .project-preview.is-dim-dark img{filter:brightness(.9);}
+  .project-preview-label{font-family:var(--font-mono);font-size:var(--step--2);color:var(--ink-3);}
   /* rozet degil, form satirinda bir not: kapsul yok, ayraclı duz metin */
-  .project-badge::before{content:"·";margin-right:10px;color:var(--rule-strong);}
+  .project-badge::before{content:"·";margin-right:var(--space-2);color:var(--rule-strong);}
   /* margin-top, link'lere verilen min-height'in getirdigi ust bosluk kadar kisildi */
-  .project-links{margin-top:5px;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--space-5);}
+  .project-links{margin-top:var(--space-1);display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--space-5);}
 </style>

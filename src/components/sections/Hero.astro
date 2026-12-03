@@ -41,10 +41,10 @@ const lang = getLangFromUrl(Astro.url);
 <style is:global>
   /* ---------- hero ---------- */
   .hero{padding-block:clamp(28px,4vw,56px) clamp(64px,10vw,120px);}
-  .hero-byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:22px;}
-  .hero-byline-name{font-family:var(--font-sans);font-size:18px;font-weight:500;color:var(--ink);}
-  .hero-byline-role{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-3);}
-  .hero h1{font-size:clamp(34px,5.4vw,58px);max-width:14ch;letter-spacing:-.02em;line-height:1.12;}
+  .hero-byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) var(--space-3);margin-bottom:var(--space-5);}
+  .hero-byline-name{font-family:var(--font-sans);font-size:var(--step-1);font-weight:500;color:var(--ink);}
+  .hero-byline-role{font-family:var(--font-mono);font-size:var(--step--1);color:var(--ink-3);}
+  .hero h1{font-size:var(--step-hero);max-width:14ch;letter-spacing:var(--tracking-tight);line-height:var(--leading-hero);}
   .hero h1 .line{display:block;overflow:hidden;}
   /* gizli baslangic durumlari yalnizca html.js altinda: JS yoksa baslik hemen gorunur */
   .hero h1 .line span{display:block;}
@@ -52,7 +52,7 @@ const lang = getLangFromUrl(Astro.url);
   .hero.is-ready h1 .line span{transform:translateY(0);}
   .hero h1 .line:nth-child(2) span{transition-delay:calc(2 * var(--stagger));}
   .hero h1 .line:nth-child(3) span{transition-delay:calc(4 * var(--stagger));}
-  .hero-sub{margin-top:18px;color:var(--ink-2);max-width:56ch;font-size:var(--step-1);line-height:var(--leading-0);}
+  .hero-sub{margin-top:var(--space-4);color:var(--ink-2);max-width:56ch;font-size:var(--step-1);line-height:var(--leading-0);}
   .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) 28px;margin-top:28px;}
 
   .hero-grid{display:grid;gap:40px;align-items:start;}

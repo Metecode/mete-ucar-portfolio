@@ -17,7 +17,7 @@ const { items, class: className, label } = Astro.props;
 
 <style>
   .tag-list{display:flex;flex-wrap:wrap;gap:var(--space-2);}
-  .tag{font-family:var(--font-mono);font-size:12px;line-height:var(--leading--2);color:var(--ink-2);
+  .tag{font-family:var(--font-mono);font-size:var(--step--2);line-height:var(--leading--2);color:var(--ink-2);
     background:var(--paper-raised);border:var(--border-w) solid var(--rule);border-radius:var(--radius-tag);
-    padding:5px 10px;}
+    padding:var(--space-1) var(--space-2);}
 </style>

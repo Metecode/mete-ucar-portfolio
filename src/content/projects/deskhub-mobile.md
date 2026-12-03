@@ -16,6 +16,5 @@ badge:
   en: "open source"
 image: "../../assets/projects/deskhub.png"
 imageFit: "contain"
-imageBg: "#FFFFFF"
 order: 3
 ---

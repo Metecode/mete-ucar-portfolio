@@ -42,17 +42,17 @@ const tr = {
   'hero.line2': 'güvenilir sistemlere',
   'hero.line3': 'dönüştürüyorum.',
   'hero.sub':
-    "32Bit'te Allianz Türkiye'nin bankasürans ve acente kampanya platformlarında, iş kurallarını müşterinin alanında öğrenip uçtan uca teslim ediyorum: arayüzü React ve TypeScript ile, arkasındaki servisleri Java ve Spring Boot ile kuruyorum.",
+    "32Bit'te Allianz Türkiye'nin bankasürans ve acente kampanya platformlarını uçtan uca geliştiriyorum: arayüzü React ve TypeScript ile, servisleri Java ve Spring Boot ile.",
   'hero.cta.primary': 'İletişime geç',
   'hero.byline.role': 'Full-stack engineer',
   'hero.cv.label': 'CV indir (PDF)',
   'hero.photo.alt': 'Mete Uçar',
 
   // ---------- stack strip ----------
-  'stack.core.label': 'core',
-  'stack.forms.label': 'form & validasyon',
-  'stack.ui.label': 'arayüz',
-  'stack.backend.label': 'backend',
+  'stack.core.label': 'Temel',
+  'stack.forms.label': 'Form & validasyon',
+  'stack.ui.label': 'Arayüz',
+  'stack.backend.label': 'Backend',
 
   // ---------- hakkimda ----------
   'about.title': 'Hakkımda',
@@ -75,16 +75,16 @@ const tr = {
   // bilesende metin hardcode edilmesin
   'flow.aria':
     'Ürün akışı: React ve MUI arayüz, CAS SSO ile kimlik doğrulayan Axios servis katmanı üzerinden Spring Boot REST servislerine, oradan raporlama ve kampanya verisine bağlanır. Hepsi Docker ve nginx ile dağıtılır.',
-  'flow.ui.kicker': 'arayüz',
+  'flow.ui.kicker': 'Arayüz',
   'flow.ui.title': 'React + MUI',
-  'flow.service.kicker': 'servis katmanı',
+  'flow.service.kicker': 'Servis katmanı',
   'flow.service.title': 'Axios',
   'flow.service.note': 'CAS SSO',
-  'flow.api.kicker': 'backend',
+  'flow.api.kicker': 'Backend',
   'flow.api.title': 'Spring Boot REST',
-  'flow.data.kicker': 'veri',
+  'flow.data.kicker': 'Veri',
   'flow.data.title': 'Raporlama / kampanya verisi',
-  'flow.deploy.kicker': 'dağıtım',
+  'flow.deploy.kicker': 'Dağıtım',
   'flow.deploy.title': 'Docker / nginx',
   // istek izi: adimlar, ipucu, detay paneli (indeks = dugum sirasi, 4 = dagitim)
   'flow.step.0': 'Ekran',
@@ -92,16 +92,18 @@ const tr = {
   'flow.step.2': 'REST çağrısı',
   'flow.step.3': 'Sorgu',
   'flow.hint': 'Bir katmanın üzerine gelin ya da tıklayın: orada ne yaptığımı görün.',
+  // dokunmatik (hover yok): ayni ipucu, yalnizca dokunma
+  'flow.hint.touch': 'Bir katmana dokunun: orada ne yaptığımı görün.',
   'flow.close': 'Kapat',
   'flow.detail.0':
     'Komisyon ve kampanya ekranlarının React / TypeScript / MUI mimarisini kurdum. React Hook Form + Zod form katmanı ekibin standardı oldu.',
   'flow.detail.1':
-    "CAS single sign-on entegrasyonu; Axios interceptor'larıyla merkezi kimlik doğrulama, hata yönetimi ve istek yaşam döngüsü.",
+    "CAS single sign-on entegrasyonu; Axios interceptor'larıyla merkezi kimlik doğrulama, hata yönetimi ve istek yaşam döngüsü",
   'flow.detail.2':
-    'Raporlama ve kampanya verileri için kurumsal güvenlik standartlarına uygun Spring Boot REST servisleri.',
+    'Raporlama ve kampanya verileri için kurumsal güvenlik standartlarına uygun Spring Boot REST servisleri',
   'flow.detail.3':
     'Server-side sayfalama, filtreleme ve sıralama: büyük komisyon verileri arayüzü yavaşlatmadan geziliyor.',
-  'flow.detail.4': 'Docker / nginx dağıtımına destek.',
+  'flow.detail.4': 'Docker / nginx dağıtımına destek',
   'work.card1.file': 'Bankasürans platformu',
   'work.card1.title': 'İş kuralı yoğun komisyon arayüzleri',
   'work.card1.desc':
@@ -128,14 +130,14 @@ const tr = {
   'projects.intro':
     'Kurumsal işin dışında uçtan uca kendi sorumluluğumda kurduğum projeler — gerçek link, gerçek kod.',
   'projects.empty.text': 'Şu an vitrinde proje yok. Yenileri hazırlanıyor — bu arada',
-  'projects.empty.link': 'doğrudan yazabilirsin',
+  'projects.empty.link': 'doğrudan yazabilirsiniz',
   'projects.preview.placeholder': '[ ekran görüntüsü ]',
   'projects.link.demo': 'Demo',
   'projects.link.repo': 'Repo',
 
   // ---------- yazilar ----------
   'writing.title': 'Yazılar',
-  'writing.all': "Medium'da tümünü gör →",
+  'writing.all': "Medium'da tümünü gör",
   'writing.topics': 'Konular',
   'writing.empty.text': 'Henüz burada yazı yok. Yeniler',
   'writing.empty.link': 'Medium hesabımda',
@@ -143,19 +145,19 @@ const tr = {
 
   // ---------- mesai disinda ----------
   'off.title': 'Mesai dışında',
-  'off.intro': 'Ekrandan uzaklaştığımda vaktimi nasıl geçirdiğim.',
+  'off.intro': 'Ekrandan uzaklaştığımda vaktimi nasıl geçirdiğim',
   'off.photo.fishing.alt': 'Gece balık tutarken',
   'off.photo.hiking.alt': 'Dağ yürüyüşünde',
   'off.photo.paddleboard.alt': 'Deniz üzerinde SUP yaparken',
   'off.photo.fishing.caption': 'Balıkçılık',
-  'off.photo.hiking.caption': 'Dağ Yürüyüşleri & Zirve',
-  'off.photo.paddleboard.caption': 'Deniz & Su Sporları',
+  'off.photo.hiking.caption': 'Dağ yürüyüşleri & zirve',
+  'off.photo.paddleboard.caption': 'Deniz & su sporları',
 
   // ---------- iletisim ----------
   'contact.title': 'Birlikte çalışalım',
   'contact.intro':
     'Kurumsal ölçekli bir ürünü arayüzden servise uçtan uca hayata geçirecek birini mi arıyorsunuz, yoksa sadece merhaba mı demek istiyorsunuz? Yazın.',
-  'contact.info.title': 'İletişim Bilgileri',
+  'contact.info.title': 'İletişim bilgileri',
   'contact.info.email': 'e-posta',
   'contact.info.linkedin': 'profesyonel profil',
   'contact.info.github': 'kod depolarım',
@@ -166,24 +168,24 @@ const tr = {
   'contact.form.sending': 'Gönderiliyor...',
   'contact.field.name.required': 'İsim boş bırakılamaz.',
   'contact.field.email.required': 'E-posta boş bırakılamaz.',
-  'contact.field.email.invalid': 'Geçerli bir e-posta adresi gir, ör. ad@ornek.com.',
+  'contact.field.email.invalid': 'Geçerli bir e-posta adresi girin, ör. ad@ornek.com.',
   'contact.field.message.required': 'Mesaj boş bırakılamaz.',
-  'contact.form.success': 'Mesajın iletildi, teşekkürler.',
+  'contact.form.success': 'Mesajınız iletildi, teşekkürler.',
   // {email} ve {status} calisma aninda doldurulan yer tutuculardir
   'contact.error.timeout':
-    'Gönderim 15 saniyede tamamlanmadı. Bağlantın yavaş olabilir — tekrar dene veya {email} adresine yaz.',
+    'Gönderim 15 saniyede tamamlanmadı. Bağlantınız yavaş olabilir — tekrar deneyin veya {email} adresine yazın.',
   'contact.error.offline':
-    'İnternet bağlantısı yok gibi görünüyor. Bağlanınca “Gönder”e tekrar bas.',
+    'İnternet bağlantısı yok gibi görünüyor. Bağlandığınızda “Gönder”e tekrar basın.',
   'contact.error.invalid':
-    'Form alanlarından biri kabul edilmedi. E-posta adresini kontrol edip tekrar dene.',
+    'Form alanlarından biri kabul edilmedi. E-posta adresinizi kontrol edip tekrar deneyin.',
   'contact.error.rateLimit':
-    'Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar dene veya {email} adresine yaz.',
+    'Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin veya {email} adresine yazın.',
   'contact.error.server':
-    'Form servisi şu an yanıt vermiyor (hata {status}). Biraz sonra tekrar dene veya {email} adresine yaz.',
+    'Form servisi şu an yanıt vermiyor (hata {status}). Biraz sonra tekrar deneyin veya {email} adresine yazın.',
   'contact.error.http':
-    'Mesaj gönderilemedi (hata {status}). {email} adresinden bana ulaşabilirsin.',
+    'Mesaj gönderilemedi (hata {status}). {email} adresinden bana ulaşabilirsiniz.',
   'contact.error.network':
-    'Sunucuya ulaşılamadı. Bağlantını kontrol edip tekrar dene veya {email} adresine yaz.',
+    'Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin veya {email} adresine yazın.',
 
   // ---------- footer ----------
   'footer.copyright': '© {year} Mete Uçar',
@@ -193,7 +195,7 @@ const tr = {
   'notfound.code': '404',
   'notfound.title': 'Bu sayfa yok.',
   'notfound.text':
-    'Adres yanlış yazılmış ya da sayfa taşınmış olabilir. Aşağıdan ana sayfaya dönebilir veya doğrudan yazabilirsin.',
+    'Adres yanlış yazılmış ya da sayfa taşınmış olabilir. Aşağıdan ana sayfaya dönebilir veya doğrudan yazabilirsiniz.',
   'notfound.home': 'Ana sayfaya dön',
   'notfound.contact': 'İletişime geç',
 } as const;
@@ -231,17 +233,17 @@ const en: Record<UIKey, string> = {
   'hero.line2': 'business rules into',
   'hero.line3': 'systems you can trust.',
   'hero.sub':
-    "At 32Bit I deliver Allianz Turkey's bancassurance and agent campaign platforms end to end, learning the business rules inside the client's domain: interfaces in React and TypeScript, the services behind them in Java and Spring Boot.",
+    "At 32Bit I build Allianz Turkey's bancassurance and agent campaign platforms end to end: interfaces in React and TypeScript, services in Java and Spring Boot.",
   'hero.cta.primary': 'Get in touch',
   'hero.byline.role': 'Full-stack engineer',
   'hero.cv.label': 'Download CV (PDF)',
   'hero.photo.alt': 'Mete Uçar',
 
   // ---------- stack strip ----------
-  'stack.core.label': 'core',
-  'stack.forms.label': 'form & validation',
-  'stack.ui.label': 'ui',
-  'stack.backend.label': 'backend',
+  'stack.core.label': 'Core',
+  'stack.forms.label': 'Form & validation',
+  'stack.ui.label': 'UI',
+  'stack.backend.label': 'Backend',
 
   // ---------- hakkimda ----------
   'about.title': 'About',
@@ -264,32 +266,33 @@ const en: Record<UIKey, string> = {
   // bilesende metin hardcode edilmesin
   'flow.aria':
     'Product flow: a React and MUI interface connects through an Axios service layer, authenticated with CAS SSO, to Spring Boot REST services and on to reporting and campaign data. Everything is deployed with Docker and nginx.',
-  'flow.ui.kicker': 'interface',
+  'flow.ui.kicker': 'Interface',
   'flow.ui.title': 'React + MUI',
-  'flow.service.kicker': 'service layer',
+  'flow.service.kicker': 'Service layer',
   'flow.service.title': 'Axios',
   'flow.service.note': 'CAS SSO',
-  'flow.api.kicker': 'backend',
+  'flow.api.kicker': 'Backend',
   'flow.api.title': 'Spring Boot REST',
-  'flow.data.kicker': 'data',
+  'flow.data.kicker': 'Data',
   'flow.data.title': 'Reporting / campaign data',
-  'flow.deploy.kicker': 'deployment',
+  'flow.deploy.kicker': 'Deployment',
   'flow.deploy.title': 'Docker / nginx',
   'flow.step.0': 'Render',
   'flow.step.1': 'Authentication',
   'flow.step.2': 'REST call',
   'flow.step.3': 'Query',
   'flow.hint': 'Hover or tap a layer to see what I did there.',
+  'flow.hint.touch': 'Tap a layer to see what I did there.',
   'flow.close': 'Close',
   'flow.detail.0':
     'I built the React / TypeScript / MUI architecture for the commission and campaign screens. The React Hook Form + Zod form layer became the team standard.',
   'flow.detail.1':
-    'CAS single sign-on integration; centralized authentication, error handling and request lifecycle with Axios interceptors.',
+    'CAS single sign-on integration; centralized authentication, error handling and request lifecycle with Axios interceptors',
   'flow.detail.2':
-    'Spring Boot REST services for reporting and campaign data, built to enterprise security standards.',
+    'Spring Boot REST services for reporting and campaign data, built to enterprise security standards',
   'flow.detail.3':
     'Server-side pagination, filtering and sorting, so large commission datasets stay fast to browse.',
-  'flow.detail.4': 'Support for Docker / nginx deployment.',
+  'flow.detail.4': 'Support for Docker / nginx deployment',
   'work.card1.file': 'bancassurance platform',
   'work.card1.title': 'Business-rule-heavy commission interfaces',
   'work.card1.desc':
@@ -323,7 +326,7 @@ const en: Record<UIKey, string> = {
 
   // ---------- yazilar ----------
   'writing.title': 'Writing',
-  'writing.all': 'See all on Medium →',
+  'writing.all': 'See all on Medium',
   'writing.topics': 'Topics',
   'writing.empty.text': 'No posts here yet. New ones go up',
   'writing.empty.link': 'on my Medium',
@@ -331,19 +334,19 @@ const en: Record<UIKey, string> = {
 
   // ---------- mesai disinda ----------
   'off.title': 'Off the clock',
-  'off.intro': 'How I spend my time when I step away from the screen.',
+  'off.intro': 'How I spend my time when I step away from the screen',
   'off.photo.fishing.alt': 'Night fishing',
   'off.photo.hiking.alt': 'On a mountain hike',
   'off.photo.paddleboard.alt': 'Paddleboarding at sea',
-  'off.photo.fishing.caption': 'Fishing & Coastline',
-  'off.photo.hiking.caption': 'Mountain Hikes & Summits',
-  'off.photo.paddleboard.caption': 'Sea & Water Sports',
+  'off.photo.fishing.caption': 'Fishing & coastline',
+  'off.photo.hiking.caption': 'Mountain hikes & summits',
+  'off.photo.paddleboard.caption': 'Sea & water sports',
 
   // ---------- iletisim ----------
   'contact.title': "Let's work together",
   'contact.intro':
     'Whether you need someone to take an enterprise-scale product from interface to services, or just want to say hello, drop me a line.',
-  'contact.info.title': 'Contact Info',
+  'contact.info.title': 'Contact info',
   'contact.info.email': 'email',
   'contact.info.linkedin': 'professional profile',
   'contact.info.github': 'code repos',
