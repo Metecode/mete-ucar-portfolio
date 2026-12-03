@@ -17,7 +17,8 @@ Kaynaklar:
    işaretlenir.
 2. Gölge yok: derinlik yüzey adımlarıyla verilir (`--paper` → `--paper-raised`).
    Tek istisna `--overlay-shadow` (mobil menü, imleci takip eden önizleme).
-3. Hap şekli (`--radius-pill`) yalnızca dil değiştiricide kullanılır.
+3. Hap şekli (`--radius-pill`) yalnızca dil değiştiricide (ve onun bulunduğu masaüstü nav
+   kapsülünde) kullanılır. Butonlar, kartlar ve etiketler yumuşak köşelidir, hap değildir.
 4. Dekoratif gradient, glow, glassmorphism (header blur hariç), bento ve marquee yok.
 5. Aynı ekranda en fazla bir hareketli öğe dikkat çeker.
 6. Animasyonlar yalnızca `transform`, `opacity` ve `clip-path` üzerinde çalışır;
@@ -112,8 +113,17 @@ latin-ext'te), `unicode-range` ile yalnızca gereken dosya iner. Yalnızca Sans
 ## Border ve radius
 
 - Her yerde `--border-w` (1px). Odak: `--focus-w` 2px `--accent`, `--focus-offset` 3px; asla kaldırılmaz.
-- `--radius-0` 0 (buton, input, fotoğraf) · `--radius-1` 2px (etiket) ·
-  `--radius-2` 6px (görsel çerçevesi) · `--radius-pill` (yalnızca dil değiştirici)
+- Köşeler yumuşak ama hap değil. Token adları role göre; değer değişirse kullanan yer değişmez:
+
+| Token | Değer | Kullanım |
+| --- | --- | --- |
+| `--radius-control` | 8px | Buton, input/textarea, ikon butonu (tema), skip link |
+| `--radius-card` | 12px | Kart (proje, yazı, iletişim), görsel çerçevesi (portre, foto), diyagram düğümü, boş durum |
+| `--radius-tag` | 6px | Etiket (`TagList`, diyagram notu); kendi köşesi olmayan öğede odak halkası |
+| `--radius-pill` | 999px | Yalnızca dil değiştirici (ve masaüstü nav kapsülü) |
+
+- Odak halkası öğenin kendi köşesini izler: global kural `:where(:focus-visible)` ile
+  özgüllüğü 0 tutar, böylece buton ya da kart odakta köşesini kaybetmez.
 
 ## Hareket
 
@@ -139,7 +149,7 @@ latin-ext'te), `unicode-range` ile yalnızca gereken dosya iner. Yalnızca Sans
 | `Button` | `variant` `primary` \| `secondary`, `size` `sm` (40px) \| `md` (48px), `icon`, `href?` | `href` varsa `<a>`, yoksa `<button type="button">`. Press `scale(.97)`. Loading durumunda genişlik sabit kalır (F5: Contact gönder butonu metin yerine gösterge aldığında yer değiştirmez; normal durumdaki genişlik `min-width` olarak korunur) |
 | `TextLink` | `href`, `external?`, `icon?`, `tone` `default` \| `muted` \| `accent` | Alt çizgi hover'da accent ile soldan sağa çizilir; 44px dokunma hedefi |
 | `FieldLabel` | `no?`, `as?` | `01 Bankasürans platformu`: imza öğesi |
-| `TagList` | `items`, `label?` | Mono, 2px köşe; hap değil |
+| `TagList` | `items`, `label?` | Mono, `--radius-tag` (6px) köşe; hap değil |
 | `Icon` | `name`, `size?` | `arrow-right`, `arrow-up-right`, `download`, `sun`, `moon`; diyagram katmanları için `window`, `shield-check`, `server`, `database`, `box` (24'lük grid, 20px). Hepsi `aria-hidden` |
 
 ### Etkileşim durumları

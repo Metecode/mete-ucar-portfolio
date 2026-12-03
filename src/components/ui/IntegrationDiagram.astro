@@ -184,17 +184,15 @@ const details = [...nodes.map((n) => t(n.detail, lang)), t('flow.detail.4', lang
   /* ---------- dugum ---------- */
   .trace-node{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;
     width:100%;padding:20px;text-align:left;color:var(--ink);
-    border:var(--border-w) solid var(--rule-strong);border-radius:var(--radius-3);
+    border:var(--border-w) solid var(--rule-strong);border-radius:var(--radius-card);
     transition:opacity var(--dur-2) var(--ease-out);}
-  /* global :focus-visible kucuk radius verir; dugum kendi kosesini korur */
-  .trace-node:focus-visible{border-radius:var(--radius-3);}
   .trace-icon{color:var(--accent);margin-bottom:6px;}
   .trace-kicker{font-family:var(--font-mono);font-size:var(--step--2);line-height:var(--leading--2);
     letter-spacing:var(--tracking-mono);text-transform:uppercase;color:var(--ink-3);}
   .trace-title{font-size:var(--step-1);line-height:var(--leading-2);font-weight:500;}
   .trace-note{margin-top:2px;padding:1px 6px;font-family:var(--font-mono);
     font-size:var(--step--2);line-height:var(--leading--2);color:var(--ink-2);
-    border:var(--border-w) solid var(--rule);border-radius:var(--radius-1);}
+    border:var(--border-w) solid var(--rule);border-radius:var(--radius-tag);}
 
   /* yanma: kenarlik degil, ustune binen overlay; yalnizca opacity anime edilir */
   .trace-glow{position:absolute;inset:-1px;border:var(--border-w) solid var(--accent);border-radius:inherit;
