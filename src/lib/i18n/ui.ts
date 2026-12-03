@@ -121,10 +121,6 @@ const tr = {
   'work.card4.title': 'Kimlik doğrulama, API ve backend',
   'work.card4.desc':
     "CAS single sign-on entegrasyonunu yaptım; Axios interceptor'larıyla merkezi kimlik doğrulama, hata yönetimi ve istek yaşam döngüsü kuran bir servis katmanı tasarladım. Raporlama ve kampanya verileri için kurumsal güvenlik standartlarına uygun Spring Boot REST servisleri yazıyor, Docker/nginx dağıtımına destek veriyorum.",
-  'work.card5.file': 'AI destekli geliştirme',
-  'work.card5.title': 'Ekibin AI geliştirme akışı',
-  'work.card5.desc':
-    'Ekibin AI destekli geliştirme akışını kurdum: yapılandırılmış bir bilgi tabanı ve konvansiyon dosyası. Claude Code ve MCP üzerine şirket içi sunumlarla ekibe tanıttım.',
 
   // ---------- projeler ----------
   'projects.title': 'Projeler',
@@ -311,10 +307,6 @@ const en: Record<UIKey, string> = {
   'work.card4.title': 'Authentication, APIs and backend',
   'work.card4.desc':
     'I integrated CAS single sign-on and designed a service layer with Axios interceptors for centralized authentication, error handling and request lifecycle. I write Spring Boot REST services for reporting and campaign data in line with enterprise security standards, and support Docker/nginx deployment.',
-  'work.card5.file': 'AI-assisted development',
-  'work.card5.title': "The team's AI development workflow",
-  'work.card5.desc':
-    "I set up the team's AI-assisted development workflow: a structured knowledge base and a conventions file. I introduced it through internal sessions on Claude Code and MCP.",
 
   // ---------- projeler ----------
   'projects.title': 'Projects',
