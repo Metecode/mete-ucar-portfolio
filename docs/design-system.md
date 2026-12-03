@@ -124,6 +124,7 @@ latin-ext'te), `unicode-range` ile yalnızca gereken dosya iner. Yalnızca Sans
 | `--dur-3` | 360ms | Menü, dil hapı, açılır detay, tema geçişi |
 | `--dur-4` | 640ms | Scroll reveal |
 | `--dur-5` | 900ms | Hero satır açılışı |
+| `--dur-trace` | 5s | Entegrasyon diyagramı: tek istek turu (T), 2 tur oynar |
 | `--stagger` | 50ms | Ardışık öğeler: `calc(var(--i) * var(--stagger))` |
 | `--ease-out` | `cubic-bezier(.2,.7,.2,1)` | Genel |
 | `--ease-emph` | `cubic-bezier(.16,1,.3,1)` | Reveal, büyük girişler |
@@ -139,7 +140,7 @@ latin-ext'te), `unicode-range` ile yalnızca gereken dosya iner. Yalnızca Sans
 | `TextLink` | `href`, `external?`, `icon?`, `tone` `default` \| `muted` \| `accent` | Alt çizgi hover'da accent ile soldan sağa çizilir; 44px dokunma hedefi |
 | `FieldLabel` | `no?`, `as?` | `01 Bankasürans platformu`: imza öğesi |
 | `TagList` | `items`, `label?` | Mono, 2px köşe; hap değil |
-| `Icon` | `name`, `size?` | `arrow-right`, `arrow-up-right`, `download`, `sun`, `moon`. Hepsi `aria-hidden` |
+| `Icon` | `name`, `size?` | `arrow-right`, `arrow-up-right`, `download`, `sun`, `moon`; diyagram katmanları için `window`, `shield-check`, `server`, `database`, `box` (24'lük grid, 20px). Hepsi `aria-hidden` |
 
 ### Etkileşim durumları
 

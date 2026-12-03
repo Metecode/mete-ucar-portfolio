@@ -1,118 +1,337 @@
 ---
-// Isteki gercek urun akisi: arayuz -> servis katmani -> REST -> veri, altta
-// ayri bir dagitim seridi. Fikir "animated beam"; ama React/Motion yok: dugumler
-// statik HTML, baglantilar SVG cizgi, akan vurgu yalnizca CSS stroke-dashoffset.
-// - Butun diyagram tek bir role="img" + aria-label: ekran okuyucu akisi tek
-//   cumle olarak duyar, ic metinler sunumsal.
-// - Animasyon yalnizca diyagram gorunurken (.is-flowing, IntersectionObserver)
-//   calisir; prefers-reduced-motion'da vurgu cizgisi hic cizilmez (tamamen statik).
+// "Istek izi": isteki gercek urun akisi (arayuz -> servis katmani -> REST ->
+// veri, altta ayri dagitim seridi) bir istegin katmanlardan gecisi olarak
+// oynatilir. Bagimlilik yok: dugumler gercek <button>, baglantilar span, hareket
+// yalnizca CSS keyframe; JS yalnizca gorunurluk (.is-flowing) ve secim icin.
+// - Tek dongu T = --dur-trace (5s), 2 tur. Her oge kendi keyframe'iyle oynar;
+//   yuzdeler T'ye gore: dugum i (20i+4)%'te yanar, baglanti j (6+20j)% ->
+//   (18+20j)% arasi dolar, dagitim 68% -> 73%; hepsi 84% -> 94% soner.
+// - Yanma kenarligi anime etmez: dugum icindeki .trace-glow overlay'inin
+//   yalnizca opacity'si degisir (compositor'da kalir).
+// - Secim (hover [pointer:fine], odak, tiklama): overlay sabit yanar, digerleri
+//   soluklasir, animasyon durur; iz seridinin yerine detay paneli gelir.
+// - prefers-reduced-motion: hicbir animasyon yok; ray, ok uclari, dugumler ve
+//   etkilesim aynen calisir.
 // - Bilerek AI/LLM dugumu yok: urun akisinda yok (AI gelistirme akisinda, 5. madde).
 import { getLangFromUrl, t, type UIKey } from '../../lib/i18n/ui';
+import Icon, { type IconName } from './Icon.astro';
 
 const lang = getLangFromUrl(Astro.url);
 
-const nodes: { kicker: UIKey; title: UIKey; note?: UIKey }[] = [
-  { kicker: 'flow.ui.kicker', title: 'flow.ui.title' },
-  { kicker: 'flow.service.kicker', title: 'flow.service.title', note: 'flow.service.note' },
-  { kicker: 'flow.api.kicker', title: 'flow.api.title' },
-  { kicker: 'flow.data.kicker', title: 'flow.data.title' },
+const nodes: { icon: IconName; kicker: UIKey; title: UIKey; note?: UIKey; step: UIKey; detail: UIKey }[] = [
+  { icon: 'window', kicker: 'flow.ui.kicker', title: 'flow.ui.title', step: 'flow.step.0', detail: 'flow.detail.0' },
+  { icon: 'shield-check', kicker: 'flow.service.kicker', title: 'flow.service.title', note: 'flow.service.note',
+    step: 'flow.step.1', detail: 'flow.detail.1' },
+  { icon: 'server', kicker: 'flow.api.kicker', title: 'flow.api.title', step: 'flow.step.2', detail: 'flow.detail.2' },
+  { icon: 'database', kicker: 'flow.data.kicker', title: 'flow.data.title', step: 'flow.step.3', detail: 'flow.detail.3' },
 ];
+const no = (i: number) => String(i + 1).padStart(2, '0');
+const kickerOf = (i: number) => `${no(i)} · ${t(nodes[i].kicker, lang)}`;
+const deployKicker = t('flow.deploy.kicker', lang);
+const details = [...nodes.map((n) => t(n.detail, lang)), t('flow.detail.4', lang)];
 ---
 
-<div class="flow reveal" role="img" aria-label={t('flow.aria', lang)}>
-  <div class="flow-row">
+<div class="trace reveal" role="group" aria-label={t('flow.aria', lang)}>
+  <div class="trace-row">
     {nodes.map((node, i) => (
       <>
         {i > 0 && (
-          <svg class="flow-beam" style={`--i:${i - 1}`} aria-hidden="true" focusable="false">
-            {i === 1 && (
-              /* tek ok ucu tanimi, butun baglantilar paylasir; orient=auto: yatayda saga, dikeyde asagi */
-              <defs>
-                <marker id="flow-arrow" viewBox="0 0 6 6" refX="6" refY="3" markerWidth="6" markerHeight="6"
-                  markerUnits="userSpaceOnUse" orient="auto">
-                  <path class="beam-arrow" d="M0 0L6 3L0 6z" />
-                </marker>
-              </defs>
-            )}
-            <line class="beam-base beam-h" x1="0" y1="50%" x2="100%" y2="50%" marker-end="url(#flow-arrow)" />
-            <line class="beam-pulse beam-h" x1="0" y1="50%" x2="100%" y2="50%" pathLength="100" />
-            <line class="beam-base beam-v" x1="50%" y1="0" x2="50%" y2="100%" marker-end="url(#flow-arrow)" />
-            <line class="beam-pulse beam-v" x1="50%" y1="0" x2="50%" y2="100%" pathLength="100" />
-          </svg>
+          <span class="trace-link" data-link={i - 1} aria-hidden="true">
+            <span class="trace-rail" />
+            <span class="trace-fill" />
+            <span class="trace-track"><span class="trace-packet" /></span>
+            <span class="trace-arrow" />
+          </span>
         )}
-        <div class="flow-node">
-          <span class="flow-kicker">{t(node.kicker, lang)}</span>
-          <span class="flow-title">{t(node.title, lang)}</span>
-          {node.note && <span class="flow-note">{t(node.note, lang)}</span>}
-        </div>
+        <button type="button" class="trace-node" data-node={i} aria-pressed="false"
+          data-kicker={kickerOf(i)} data-detail={details[i]}>
+          <span class="trace-glow" aria-hidden="true" />
+          <Icon name={node.icon} size={20} class="trace-icon" />
+          <span class="trace-kicker">{kickerOf(i)}</span>
+          <span class="trace-name">
+            <span class="trace-title">{t(node.title, lang)}</span>
+            {node.note && <span class="trace-note">{t(node.note, lang)}</span>}
+          </span>
+        </button>
       </>
     ))}
   </div>
-  <div class="flow-deploy">
-    <span class="flow-kicker">{t('flow.deploy.kicker', lang)}</span>
-    <span class="flow-deploy-title">{t('flow.deploy.title', lang)}</span>
+
+  <!-- dagitim: akisin parcasi degil, hepsinin altindaki zemin -> ayri, soluk serit -->
+  <button type="button" class="trace-node trace-deploy" data-node="4" aria-pressed="false"
+    data-kicker={deployKicker} data-detail={details[4]}>
+    <span class="trace-glow" aria-hidden="true" />
+    <Icon name="box" size={20} class="trace-icon" />
+    <span class="trace-kicker">{deployKicker}</span>
+    <span class="trace-deploy-title">{t('flow.deploy.title', lang)}</span>
+  </button>
+
+  <div class="trace-foot">
+    <div class="trace-steps-row">
+      <ol class="trace-steps" aria-hidden="true">
+        {nodes.map((node, i) => (
+          <li class="trace-step" data-step={i}>
+            <span class="trace-dot" />
+            <span>{no(i)} {t(node.step, lang)}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="trace-hint">{t('flow.hint', lang)}</p>
+    </div>
+
+    <!-- Canli bolge her zaman agacta; kapaliyken metni bos. Masaustunde aria-hidden
+         kopyalar en uzun metnin yuksekligini ayirir: hover'la acilan panel sayfayi
+         kaydirmaz (CLS). -->
+    <div class="trace-detail" aria-live="polite">
+      <span class="trace-detail-kicker"></span>
+      <div class="trace-detail-body">
+        <p class="trace-detail-text"></p>
+        {details.map((d) => <p class="trace-detail-ghost" aria-hidden="true">{d}</p>)}
+      </div>
+      <button type="button" class="trace-detail-close">{t('flow.close', lang)} <span aria-hidden="true">×</span></button>
+    </div>
   </div>
 </div>
 
 <script>
-  // Akan vurgu yalnizca diyagram ekrandayken: girince 2 tur oynar, cikinca
-  // animasyon kalkar; yeniden girince bir kez daha oynar.
-  const flow = document.querySelector<HTMLElement>('.flow');
-  if (flow && 'IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => {
-      for (const entry of entries) flow.classList.toggle('is-flowing', entry.isIntersecting);
-    }).observe(flow);
+  const root = document.querySelector<HTMLElement>('.trace');
+  if (root) {
+    const nodes = [...root.querySelectorAll<HTMLButtonElement>('.trace-node')];
+    const kicker = root.querySelector<HTMLElement>('.trace-detail-kicker')!;
+    const text = root.querySelector<HTMLElement>('.trace-detail-text')!;
+    const close = root.querySelector<HTMLButtonElement>('.trace-detail-close')!;
+    const finePointer = matchMedia('(pointer: fine)');
+    let current = -1;
+    let pinned = false; // tiklamayla sabitlendi: hover/odak kaybi kapatmaz
+    let silentFocus = false;
+
+    // Istek izi yalnizca ekrandayken: girince 2 tur oynar, cikinca kalkar,
+    // yeniden girince bir kez daha oynar. Secim yapilinca durur.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        for (const entry of entries) root.classList.toggle('is-flowing', entry.isIntersecting && current < 0);
+      }).observe(root);
+    }
+
+    const select = (i: number, pin: boolean) => {
+      current = i;
+      pinned = pin;
+      root.classList.remove('is-flowing');
+      root.classList.add('has-selection');
+      nodes.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+      kicker.textContent = nodes[i].dataset.kicker ?? '';
+      text.textContent = nodes[i].dataset.detail ?? '';
+    };
+    const clear = () => {
+      current = -1;
+      pinned = false;
+      root.classList.remove('has-selection');
+      nodes.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      kicker.textContent = '';
+      text.textContent = '';
+    };
+    // kapatirken odak kaybolmasin: secili dugume don (odak yeniden secmesin)
+    const closeAndReturn = () => {
+      const i = current;
+      const fromPanel = close.contains(document.activeElement);
+      clear();
+      if (fromPanel && i >= 0) {
+        silentFocus = true;
+        nodes[i].focus({ preventScroll: true });
+        silentFocus = false;
+      }
+    };
+
+    nodes.forEach((node, i) => {
+      node.addEventListener('mouseenter', () => {
+        if (finePointer.matches && !pinned) select(i, false);
+      });
+      node.addEventListener('focus', () => {
+        if (!silentFocus && current !== i) select(i, false);
+      });
+      // tiklama ac/kapa: hover ya da odakla acilmissa sabitler, sabitse kapatir
+      node.addEventListener('click', () => {
+        if (current === i && pinned) clear();
+        else select(i, true);
+      });
+    });
+    root.addEventListener('mouseleave', () => {
+      if (!pinned && !root.querySelector(':focus-visible')) clear();
+    });
+    root.addEventListener('focusout', (e) => {
+      if (!pinned && !root.contains(e.relatedTarget as Node | null)) clear();
+    });
+    close.addEventListener('click', closeAndReturn);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && current >= 0) closeAndReturn();
+    });
   }
 </script>
 
 <style>
-  .flow{margin-top:36px;}
-
-  /* mobil: dikey dizi; md (860px) ustu: yatay */
-  .flow-row{display:grid;grid-template-columns:minmax(0,1fr);}
+  .trace{margin-top:36px;
+    /* baglanti yonu: mobilde dikey (asagi), masaustunde yatay (saga) */
+    --fill-from:scaleY(0);
+    --packet-from:translateY(-100%);}
   @media (min-width:860px){
-    .flow-row{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);
-      align-items:stretch;}
+    .trace{--fill-from:scaleX(0);--packet-from:translateX(-100%);}
   }
 
-  .flow-node{display:flex;flex-direction:column;gap:6px;padding:var(--space-4) 18px;
-    border:var(--border-w) solid var(--rule-strong);}
-  .flow-kicker{font-family:var(--font-mono);font-size:var(--step--2);line-height:var(--leading--2);
+  /* mobil: dikey dizi; md (860px) ustu: yatay, baglantilar en az 56px */
+  .trace-row{display:grid;grid-template-columns:minmax(0,1fr);}
+  @media (min-width:860px){
+    .trace-row{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) 64px minmax(0,1fr) 64px minmax(0,1fr);}
+  }
+
+  /* ---------- dugum ---------- */
+  /* mobil: yatay satir -- ikon solda, kicker + ad alt alta; "CAS SSO" adin yaninda.
+     Masaustu (860px+): ikon ustte, dikey kart. */
+  .trace-node{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr);
+    column-gap:var(--space-3);row-gap:0;align-items:center;
+    width:100%;padding:14px 16px;text-align:left;color:var(--ink);
+    border:var(--border-w) solid var(--rule-strong);border-radius:var(--radius-3);
+    transition:opacity var(--dur-2) var(--ease-out);}
+  /* global :focus-visible kucuk radius verir; dugum kendi kosesini korur */
+  .trace-node:focus-visible{border-radius:var(--radius-3);}
+  .trace-icon{grid-row:1 / span 2;color:var(--accent);}
+  .trace-name{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-2);}
+  .trace-kicker{font-family:var(--font-mono);font-size:var(--step--2);line-height:var(--leading--2);
     letter-spacing:var(--tracking-mono);text-transform:uppercase;color:var(--ink-3);}
-  .flow-title{font-size:var(--step-0);line-height:var(--leading-2);font-weight:500;color:var(--ink);}
-  .flow-note{align-self:flex-start;margin-top:2px;padding:1px 6px;font-family:var(--font-mono);
+  .trace-title{font-size:var(--step-1);line-height:var(--leading-3);font-weight:500;}
+  .trace-note{padding:1px 6px;font-family:var(--font-mono);
     font-size:var(--step--2);line-height:var(--leading--2);color:var(--ink-2);
     border:var(--border-w) solid var(--rule);border-radius:var(--radius-1);}
-
-  /* baglanti: mobilde 28px yuksek dikey, masaustunde hucre genisliginde yatay */
-  .flow-beam{display:block;width:100%;height:28px;overflow:visible;}
-  .beam-h{display:none;}
   @media (min-width:860px){
-    /* SVG yuzde yukseklikte varsayilan 150px'e duser: 2px serit, dikeyde ortali */
-    .flow-beam{height:2px;align-self:center;}
-    .beam-h{display:inline;}
-    .beam-v{display:none;}
-  }
-  .beam-base{stroke:var(--rule-strong);stroke-width:1;}
-  /* ok ucu animasyondan bagimsiz: reduced-motion'da da yon gorunur */
-  .beam-arrow{fill:var(--rule-strong);}
-  /* pathLength=100: 40 birimlik vurgu, 100 birimlik bosluk. Ofset 40 -> -100
-     arasinda vurgu cizginin basindan girer, sonundan cikar (sarma yok). */
-  .beam-pulse{stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;
-    stroke-dasharray:40 100;stroke-dashoffset:40;}
-  .flow.is-flowing .beam-pulse{
-    animation:flow-beam calc(var(--dur-5) * 3) var(--ease-in-out) 2;
-    animation-delay:calc(var(--i) * var(--dur-3));}
-  @keyframes flow-beam{
-    from{stroke-dashoffset:40;}
-    to{stroke-dashoffset:-100;}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .beam-pulse{display:none;}
+    .trace-node{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px;}
+    .trace-icon{margin-bottom:6px;}
+    .trace-name{flex-direction:column;align-items:flex-start;gap:6px;}
+    .trace-note{margin-top:2px;}
+    .trace-title{line-height:var(--leading-2);}
   }
 
-  /* dagitim: akisin parcasi degil, hepsinin altindaki zemin -> ayri, soluk serit */
-  .flow-deploy{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) 10px;
-    margin-top:var(--space-3);padding:10px 18px;border:var(--border-w) dashed var(--rule);}
-  .flow-deploy-title{font-family:var(--font-mono);font-size:var(--step--1);color:var(--ink-3);}
+  /* yanma: kenarlik degil, ustune binen overlay; yalnizca opacity anime edilir */
+  .trace-glow{position:absolute;inset:-1px;border:var(--border-w) solid var(--accent);border-radius:inherit;
+    background:color-mix(in srgb, var(--accent) 6%, transparent);opacity:0;pointer-events:none;}
+
+  /* dagitim seridi: 48px, kesikli, soluk */
+  .trace-deploy{display:flex;flex-direction:row;align-items:center;gap:var(--space-3);height:48px;margin-top:var(--space-2);
+    padding-block:0;border:var(--border-w) dashed var(--rule);}
+  .trace-deploy .trace-icon{color:var(--ink-3);margin:0;}
+  .trace-deploy-title{font-family:var(--font-mono);font-size:var(--step--1);color:var(--ink-3);}
+
+  /* ---------- baglanti: ray + ok ucu + dolgu + paket ---------- */
+  /* mobil (dikey): 24px yuksek, ray ortada, ok asagi */
+  .trace-link{position:relative;display:block;height:24px;}
+  .trace-rail,.trace-fill,.trace-track{position:absolute;top:0;bottom:6px;left:50%;}
+  .trace-rail{width:1px;margin-left:-.5px;background:var(--rule-strong);}
+  .trace-fill{width:2px;margin-left:-1px;background:var(--accent);
+    transform:var(--fill-from);transform-origin:center top;}
+  .trace-arrow{position:absolute;bottom:0;left:50%;margin-left:-4px;width:0;height:0;
+    border-top:6px solid var(--rule-strong);border-inline:4px solid transparent;}
+  /* paket rayin tamami boyunda; translate ile bastan sona kayar, disari tasan
+     kismi track'in overflow'u kirpar. Bas (6px daire) sonda, iz (28px) arkasinda. */
+  .trace-track{width:6px;margin-left:-3px;overflow:hidden;}
+  .trace-packet{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:flex-end;opacity:0;transform:var(--packet-from);}
+  .trace-packet::before{content:"";flex:none;width:2px;height:28px;
+    background:linear-gradient(to top, var(--accent), transparent);}
+  .trace-packet::after{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--ink);}
+
+  @media (min-width:860px){
+    .trace-link{height:auto;}
+    .trace-rail,.trace-fill,.trace-track{top:50%;bottom:auto;left:0;right:6px;}
+    .trace-rail{width:auto;height:1px;margin:-.5px 0 0;}
+    .trace-fill{width:auto;height:2px;margin:-1px 0 0;transform-origin:left center;}
+    .trace-arrow{top:50%;bottom:auto;left:auto;right:0;margin:-4px 0 0;
+      border:0;border-left:6px solid var(--rule-strong);border-block:4px solid transparent;}
+    .trace-track{width:auto;height:6px;margin:-3px 0 0;}
+    .trace-packet{flex-direction:row;}
+    .trace-packet::before{width:28px;height:2px;background:linear-gradient(to left, var(--accent), transparent);}
+  }
+
+  /* ---------- iz seridi + detay paneli ---------- */
+  .trace-foot{margin-top:var(--space-4);padding-top:var(--space-3);border-top:var(--border-w) solid var(--rule);}
+  .trace-steps-row{display:flex;flex-direction:column;gap:var(--space-2);}
+  .trace-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px var(--space-4);
+    font-family:var(--font-mono);font-size:var(--step--2);line-height:var(--leading--1);color:var(--ink-2);}
+  .trace-step{display:flex;align-items:center;gap:var(--space-2);}
+  .trace-dot{position:relative;flex:none;width:8px;height:8px;border-radius:50%;
+    border:var(--border-w) solid var(--rule-strong);}
+  .trace-dot::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:var(--accent);opacity:0;}
+  .trace-hint{font-size:var(--step--1);line-height:var(--leading--2);color:var(--ink-3);}
+
+  .trace-detail{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;}
+  .trace-detail-kicker{grid-column:1 / -1;font-family:var(--font-mono);font-size:var(--step--2);
+    line-height:var(--leading--2);letter-spacing:var(--tracking-mono);text-transform:uppercase;color:var(--accent);}
+  .trace-detail-body{display:grid;grid-column:1 / -1;}
+  .trace-detail-body > p{grid-area:1 / 1;font-size:18px;line-height:var(--leading-1);color:var(--ink);}
+  .trace-detail-ghost{display:none;visibility:hidden;}
+  .trace-detail-close{justify-self:start;font-family:var(--font-mono);font-size:var(--step--1);
+    color:var(--ink-2);padding-block:var(--space-1);transition:color var(--dur-2) var(--ease-out);}
+  .trace-detail-close:hover{color:var(--ink);}
+
+  /* mobil: panel iz seridinin yerine akista acilir (dokunma kaymasi CLS sayilmaz) */
+  .trace:not(.has-selection) .trace-detail-kicker,
+  .trace:not(.has-selection) .trace-detail-close{display:none;}
+  .trace.has-selection .trace-steps-row{display:none;}
+  .trace.has-selection .trace-detail{gap:var(--space-3);}
+
+  @media (min-width:860px){
+    .trace-foot{margin-top:var(--space-5);padding-top:var(--space-4);}
+    .trace-steps-row{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--space-5);}
+    .trace-steps{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);font-size:var(--step--1);}
+    .trace-hint{text-align:right;max-width:32ch;line-height:var(--leading--1);}
+    .trace-deploy{margin-top:var(--space-3);}
+    /* masaustu: serit ve panel ayni hucrede ust uste; yukseklik hep ayni kalir,
+       hover'la acilan panel sayfayi kaydirmaz */
+    .trace-foot{display:grid;}
+    .trace-steps-row,.trace-detail{grid-area:1 / 1;align-self:start;}
+    .trace-detail,.trace.has-selection .trace-detail{grid-template-columns:20ch minmax(0,1fr) auto;
+      gap:var(--space-5);align-items:baseline;}
+    .trace-detail-kicker,.trace-detail-body{grid-column:auto;}
+    .trace-detail-ghost{display:block;}
+    .trace:not(.has-selection) .trace-detail-kicker,
+    .trace:not(.has-selection) .trace-detail-close{display:inline;visibility:hidden;}
+    .trace.has-selection .trace-steps-row{display:flex;visibility:hidden;}
+  }
+
+  /* ---------- secim ---------- */
+  .trace-node[aria-pressed="true"] .trace-glow{opacity:1;}
+  .trace.has-selection .trace-node:not([aria-pressed="true"]){opacity:.45;}
+
+  /* ---------- istek izi animasyonu ---------- */
+  @media (prefers-reduced-motion: no-preference){
+    .trace.is-flowing :is(.trace-glow,.trace-fill,.trace-packet),.trace.is-flowing .trace-dot::after{
+      animation-duration:var(--dur-trace);animation-iteration-count:2;animation-timing-function:ease;}
+    .trace.is-flowing :is(.trace-fill,.trace-packet){animation-timing-function:var(--ease-in-out);}
+
+    .trace.is-flowing [data-node="0"] .trace-glow,.trace.is-flowing [data-step="0"] .trace-dot::after{animation-name:trace-node-0;}
+    .trace.is-flowing [data-node="1"] .trace-glow,.trace.is-flowing [data-step="1"] .trace-dot::after{animation-name:trace-node-1;}
+    .trace.is-flowing [data-node="2"] .trace-glow,.trace.is-flowing [data-step="2"] .trace-dot::after{animation-name:trace-node-2;}
+    .trace.is-flowing [data-node="3"] .trace-glow,.trace.is-flowing [data-step="3"] .trace-dot::after{animation-name:trace-node-3;}
+    .trace.is-flowing [data-node="4"] .trace-glow{animation-name:trace-deploy;}
+    .trace.is-flowing [data-link="0"] .trace-fill{animation-name:trace-fill-0;}
+    .trace.is-flowing [data-link="1"] .trace-fill{animation-name:trace-fill-1;}
+    .trace.is-flowing [data-link="2"] .trace-fill{animation-name:trace-fill-2;}
+    .trace.is-flowing [data-link="0"] .trace-packet{animation-name:trace-packet-0;}
+    .trace.is-flowing [data-link="1"] .trace-packet{animation-name:trace-packet-1;}
+    .trace.is-flowing [data-link="2"] .trace-packet{animation-name:trace-packet-2;}
+  }
+
+  /* dugum i: (20i+4)%'te yanar, 84%'e kadar kalir, 94%'te soner */
+  @keyframes trace-node-0{0%{opacity:0;}4%,84%{opacity:1;}94%,100%{opacity:0;}}
+  @keyframes trace-node-1{0%,20%{opacity:0;}24%,84%{opacity:1;}94%,100%{opacity:0;}}
+  @keyframes trace-node-2{0%,40%{opacity:0;}44%,84%{opacity:1;}94%,100%{opacity:0;}}
+  @keyframes trace-node-3{0%,60%{opacity:0;}64%,84%{opacity:1;}94%,100%{opacity:0;}}
+  @keyframes trace-deploy{0%,68%{opacity:0;}73%,84%{opacity:1;}94%,100%{opacity:0;}}
+
+  /* baglanti j dolgusu: (6+20j)% -> (18+20j)% dolar, 84%'e kadar tam, 94%'te soner */
+  @keyframes trace-fill-0{0%,6%{transform:var(--fill-from);opacity:1;}18%,84%{transform:none;opacity:1;}94%,100%{transform:none;opacity:0;}}
+  @keyframes trace-fill-1{0%,26%{transform:var(--fill-from);opacity:1;}38%,84%{transform:none;opacity:1;}94%,100%{transform:none;opacity:0;}}
+  @keyframes trace-fill-2{0%,46%{transform:var(--fill-from);opacity:1;}58%,84%{transform:none;opacity:1;}94%,100%{transform:none;opacity:0;}}
+
+  /* baglanti j paketi: ayni aralikta bastan sona; basta ve sonda gorunmez */
+  @keyframes trace-packet-0{0%,6%{transform:var(--packet-from);opacity:0;}8%,16%{opacity:1;}18%,100%{transform:none;opacity:0;}}
+  @keyframes trace-packet-1{0%,26%{transform:var(--packet-from);opacity:0;}28%,36%{opacity:1;}38%,100%{transform:none;opacity:0;}}
+  @keyframes trace-packet-2{0%,46%{transform:var(--packet-from);opacity:0;}48%,56%{opacity:1;}58%,100%{transform:none;opacity:0;}}
 </style>
