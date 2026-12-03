@@ -71,6 +71,21 @@ const tr = {
 
   // ---------- ne yapiyorum ----------
   'work.title': 'Ne yapıyorum',
+  // entegrasyon diyagrami (WhatIDo ustu); teknoloji adlari da burada ki
+  // bilesende metin hardcode edilmesin
+  'flow.aria':
+    'Ürün akışı: React ve MUI arayüz, CAS SSO ile kimlik doğrulayan Axios servis katmanı üzerinden Spring Boot REST servislerine, oradan raporlama ve kampanya verisine bağlanır. Hepsi Docker ve nginx ile dağıtılır.',
+  'flow.ui.kicker': 'arayüz',
+  'flow.ui.title': 'React + MUI',
+  'flow.service.kicker': 'servis katmanı',
+  'flow.service.title': 'Axios',
+  'flow.service.note': 'CAS SSO',
+  'flow.api.kicker': 'backend',
+  'flow.api.title': 'Spring Boot REST',
+  'flow.data.kicker': 'veri',
+  'flow.data.title': 'Raporlama / kampanya verisi',
+  'flow.deploy.kicker': 'dağıtım',
+  'flow.deploy.title': 'Docker / nginx',
   'work.card1.file': 'Bankasürans platformu',
   'work.card1.title': 'İş kuralı yoğun komisyon arayüzleri',
   'work.card1.desc':
@@ -229,6 +244,21 @@ const en: Record<UIKey, string> = {
 
   // ---------- ne yapiyorum ----------
   'work.title': 'What I do',
+  // entegrasyon diyagrami (WhatIDo ustu); teknoloji adlari da burada ki
+  // bilesende metin hardcode edilmesin
+  'flow.aria':
+    'Product flow: a React and MUI interface connects through an Axios service layer, authenticated with CAS SSO, to Spring Boot REST services and on to reporting and campaign data. Everything is deployed with Docker and nginx.',
+  'flow.ui.kicker': 'interface',
+  'flow.ui.title': 'React + MUI',
+  'flow.service.kicker': 'service layer',
+  'flow.service.title': 'Axios',
+  'flow.service.note': 'CAS SSO',
+  'flow.api.kicker': 'backend',
+  'flow.api.title': 'Spring Boot REST',
+  'flow.data.kicker': 'data',
+  'flow.data.title': 'Reporting / campaign data',
+  'flow.deploy.kicker': 'deployment',
+  'flow.deploy.title': 'Docker / nginx',
   'work.card1.file': 'bancassurance platform',
   'work.card1.title': 'Business-rule-heavy commission interfaces',
   'work.card1.desc':

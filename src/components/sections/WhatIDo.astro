@@ -1,6 +1,7 @@
 ---
 import { getLangFromUrl, t } from '../../lib/i18n/ui';
 import FieldLabel from '../ui/FieldLabel.astro';
+import IntegrationDiagram from '../ui/IntegrationDiagram.astro';
 
 const lang = getLangFromUrl(Astro.url);
 
@@ -19,6 +20,8 @@ const items = [
 <section id="ne-yapiyorum" class="section section-alt">
   <div class="container">
     <h2 class="reveal-wipe">{t('work.title', lang)}</h2>
+
+    <IntegrationDiagram />
 
     <ol class="work-list">
       {items.map((item, i) => (
