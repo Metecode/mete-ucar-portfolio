@@ -125,33 +125,26 @@ const jsonLd = buildJsonLd(lang, site, pageUrl);
     // script'inde, ortak scroll dongusunde. Bu script import'suz kalir ki
     // HTML'e inline gomulsun (ayri bir JS istegi olmasin).
 
-    // entrance animations on load (nav links etc. keyed off body.is-ready)
-    // tema renk gecisleri de ilk frame'den sonra acilir: ilk boyama flash'siz,
+    // Yukleme girisi yalnizca hero satir acilisi (Hero.astro); burada giris yok.
+    // Tema renk gecisleri ilk frame'den sonra acilir: ilk boyama flash'siz,
     // sonraki toggle'lar --dur-3 ile yumusak gecer
     requestAnimationFrame(function(){
       document.documentElement.classList.add('theme-transitions-enabled');
-      requestAnimationFrame(function(){
-        document.body.classList.add('is-ready');
-      });
     });
 
-    // stagger grid children, then reveal (single + staggered) via one observer
+    // tek reveal turu: grid cocuklari da .reveal olur, sirasi --i ile stagger
     document.querySelectorAll('.work-list, .project-grid, .article-grid, .photo-grid').forEach(function(grid){
       Array.prototype.forEach.call(grid.children, function(child, i){
-        child.classList.add('reveal-item');
+        child.classList.add('reveal');
         // gecikme CSS'te: calc(var(--i) * var(--stagger)) -> sure token'dan gelir
         child.style.setProperty('--i', String(i));
       });
     });
-    var reveals = document.querySelectorAll('.reveal, .reveal-item, .reveal-wipe');
+    var reveals = document.querySelectorAll('.reveal');
     if('IntersectionObserver' in window){
-      // Chromium, hedefin kendi clip-path'ini kesişim alanına uyguladığı için tamamen
-      // kırpılmış .reveal-wipe elementlerinde intersectionRatio hep 0 kalır; onlar
-      // isIntersecting ile, diğerleri eskisi gibi 0.12 ratio eşiğiyle tetiklenir.
       var io = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
-          if(!entry.isIntersecting) return;
-          if(entry.intersectionRatio >= 0.12 || entry.target.classList.contains('reveal-wipe')){
+          if(entry.isIntersecting && entry.intersectionRatio >= 0.12){
             entry.target.classList.add('is-visible');
             io.unobserve(entry.target);
           }

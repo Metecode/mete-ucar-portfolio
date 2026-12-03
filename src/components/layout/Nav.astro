@@ -49,8 +49,8 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
     </a>
 
     <nav class="nav-links" aria-label={t('nav.aria.main', lang)} id="nav-links">
-      {navItems.map((item, i) => (
-        <a href={`${home}#${item.id}`} style={`--i:${i + 1}`}>{t(item.key, lang)}</a>
+      {navItems.map((item) => (
+        <a href={`${home}#${item.id}`}>{t(item.key, lang)}</a>
       ))}
     </nav>
 
@@ -99,38 +99,34 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
 
 <style is:global>
   /* ---------- header / nav ---------- */
-  /* fixed: yukseklik degisimi (76 -> 60) akisi etkilemesin. Sticky iken bu 16px'lik
-     kayma scroll anchoring ile geri sariliyor ve esik civarinda titremeye yol aciyordu.
+  /* fixed; yukseklik sabit: --header-h (mobil 60, 860px+ 76; tokens.css). Scroll'da
+     yalnizca zemin opakligi ve alt cizgi degisir: height animasyonu yok (layout).
      body'ye var(--header-h) kadar padding-top verilerek yer ayriliyor. */
-  .site-header{position:fixed;top:0;left:0;right:0;z-index:100;background:color-mix(in srgb, var(--paper) 88%, transparent);
+  .site-header{--header-bg-mix:0%;
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:color-mix(in srgb, var(--paper) var(--header-bg-mix), transparent);
     backdrop-filter:saturate(1.1) blur(8px);-webkit-backdrop-filter:saturate(1.1) blur(8px);
-    border-bottom:var(--border-w) solid transparent;transition:border-color var(--dur-2) var(--ease-out);
+    border-bottom:var(--border-w) solid transparent;
+    transition:background-color var(--dur-2) var(--ease-out),border-color var(--dur-2) var(--ease-out);
     /* sabit header'i kok View Transition grubundan ayirir; yoksa dil degisirken
        sayfa icerigiyle birlikte capraz-solurken sabit konumda "hayalet" gibi ikiye
        katlanmis gorunurdu. */
     view-transition-name:site-header;}
-  .site-header.scrolled{border-bottom-color:var(--rule);}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:var(--header-h);
-    transition:height var(--dur-3) var(--ease-emph);}
-  .site-header.scrolled .nav-inner{height:var(--header-h-sm);}
+  .site-header.scrolled{--header-bg-mix:88%;border-bottom-color:var(--rule);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:var(--header-h);}
   /* min-height: header icinde dikey olarak 44px'lik dokunma hedefi birakir */
   .logo{display:flex;align-items:center;min-height:44px;gap:var(--space-2);font-family:var(--font-sans);font-weight:500;font-size:var(--step-0);letter-spacing:.01em;}
-  .logo-mark{height:22px;width:auto;display:block;filter:invert(1);transition:height var(--dur-3) var(--ease-emph);}
+  .logo-mark{height:22px;width:auto;display:block;filter:invert(1);}
   /* logo mark koyu zemin icin beyaza cevrilir; acik temada ham hali gorunur kalir */
   [data-theme="light"] .logo-mark{filter:none;}
-  .site-header.scrolled .logo-mark{height:19px;}
 
   /* pill capsule */
   .nav-links{display:none;align-items:center;gap:var(--space-1);font-size:var(--step--1);color:var(--ink-2);
     border:1px solid var(--rule);background:var(--paper-raised);
     border-radius:var(--radius-pill);padding:var(--space-1);}
+  /* giris animasyonu yok: sayfadaki tek yukleme girisi hero satir acilisi */
   .nav-links a{position:relative;padding:var(--space-2) var(--space-4);border-radius:var(--radius-pill);
-    transition:color var(--dur-2) var(--ease-out),background var(--dur-2) var(--ease-out),
-    opacity var(--dur-4) var(--ease-emph),transform var(--dur-4) var(--ease-emph);}
-  .js .nav-links a{opacity:0;transform:translateY(-10px);}
-  .js body.is-ready .nav-links a{opacity:1;transform:translateY(0);}
-  /* giris sirasi: --i her linke markup'ta yazilir */
-  .js .nav-links a{transition-delay:0s,0s,calc(var(--i, 0) * var(--stagger)),calc(var(--i, 0) * var(--stagger));}
+    transition:color var(--dur-2) var(--ease-out),background var(--dur-2) var(--ease-out);}
   .nav-links a:hover{color:var(--ink);}
   .nav-links a.active{color:var(--ink);}
   .nav-links a::before{content:"";position:absolute;bottom:4px;left:var(--space-4);right:var(--space-4);height:1.5px;
@@ -196,14 +192,9 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
   [data-theme="light"] .theme-toggle .icon-moon{transform:rotate(90deg) scale(0);opacity:0;}
 
   /* nav CTA button */
-  /* gorunum Button (secondary/sm) bileseninden; burada yalnizca yerlesim ve giris */
+  /* gorunum Button (secondary/sm) bileseninden; burada yalnizca yerlesim */
   .site-header .nav-actions .nav-cta-btn{display:none;
-    transition:border-color var(--dur-2) var(--ease-out),
-      opacity var(--dur-4) var(--ease-emph) calc(6 * var(--stagger)),
-      translate var(--dur-4) var(--ease-emph) calc(6 * var(--stagger)),
-      transform var(--dur-1) var(--ease-emph);}
-  .js .site-header .nav-actions .nav-cta-btn{opacity:0;translate:0 -10px;}
-  .js body.is-ready .site-header .nav-actions .nav-cta-btn{opacity:1;translate:0 0;}
+    transition:border-color var(--dur-2) var(--ease-out),transform var(--dur-1) var(--ease-emph);}
 
   .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:var(--space-1);width:44px;height:44px;
     align-items:center;transition:scale var(--dur-1) var(--ease-out);}
@@ -220,7 +211,7 @@ const localeLinks = (Object.keys(languages) as Lang[]).map((locale) => ({
   }
 
   .mobile-nav{border-top:1px solid var(--rule);background:var(--paper);
-    max-height:calc(100dvh - var(--header-h-sm));overflow-y:auto;
+    max-height:calc(100dvh - var(--header-h));overflow-y:auto;
     opacity:0;translate:0 -8px;transition:opacity var(--dur-2) var(--ease-emph),translate var(--dur-2) var(--ease-emph);}
   .mobile-nav[hidden]{display:none;}
   .mobile-nav.is-open{opacity:1;translate:0 0;}

@@ -29,9 +29,9 @@ for (const { path, lang, ogLocale } of PAGES) {
         await expect(span).toHaveCSS('transform', 'none');
       }
       // reveal ogeleri (grid cocuklari dahil) gizli kalmamali
-      for (const el of await page.locator('.reveal, .reveal-wipe').all()) {
+      for (const el of await page.locator('.reveal').all()) {
         await expect(el).toHaveCSS('opacity', '1');
-        await expect(el).not.toHaveCSS('clip-path', /inset\(0px 100%/);
+        await expect(el).toHaveCSS('transform', 'none');
       }
       await context.close();
     });
@@ -178,13 +178,54 @@ test('reveal: reduced-motion altinda tum gecikmeler 0s', async ({ browser }) => 
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.locator('html')).toHaveClass(/theme-transitions-enabled/);
-  for (const sel of ['.project-grid > .work-card', '.article-grid > .article-card', '.reveal-item']) {
+  for (const sel of ['.project-grid > .work-card', '.article-grid > .article-card', '.reveal']) {
     for (const el of await page.locator(sel).all()) {
       const delays = await el.evaluate((e) => getComputedStyle(e).transitionDelay.split(',').map((s) => s.trim()));
       expect(delays.every((d) => d === '0s'), `${sel}: ${delays}`).toBe(true);
     }
   }
   await context.close();
+});
+
+// Tek reveal turu (opacity + 12px), grid cocuklari dahil; eski turler yok.
+test('reveal: tek tur, grid cocuklari da .reveal ve stagger sirali', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/theme-transitions-enabled/);
+  await expect(page.locator('.reveal-item, .reveal-wipe')).toHaveCount(0);
+  const kids = page.locator('.work-list > li');
+  await expect(kids.first()).toHaveClass(/\breveal\b/);
+  await expect(kids.nth(2)).toHaveAttribute('style', /--i:\s*2/);
+  // gorunmeden once: 12px asagida, saydam (JS acik)
+  const last = page.locator('.photo-grid > *').last();
+  await expect(last).toHaveCSS('opacity', '0');
+  await expect(last).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 12)');
+});
+
+// Yukleme girisi yalnizca hero: nav linkleri ve hero fotografi ilk boyamada gorunur.
+test('giris: nav linkleri ve hero fotografi ayri girmiyor', async ({ page }, testInfo) => {
+  await page.goto('/');
+  await expect(page.locator('.hero-photo-frame')).toHaveCSS('opacity', '1');
+  if (testInfo.project.name === 'desktop') {
+    for (const a of await page.locator('.nav-links a').all()) {
+      await expect(a).toHaveCSS('opacity', '1');
+      await expect(a).toHaveCSS('transform', 'none');
+    }
+  }
+});
+
+// Header yuksekligi sabit: scroll'da yalnizca zemin ve alt cizgi degisir.
+test('header: yukseklik scroll sirasinda degismez (masaustu 76, mobil 60)', async ({ page }, testInfo) => {
+  await page.goto('/');
+  const expected = testInfo.project.name === 'mobile' ? 60 : 76;
+  const inner = page.locator('.nav-inner');
+  const header = page.locator('.site-header');
+  expect((await inner.boundingBox())!.height).toBe(expected);
+  await expect(header).not.toHaveClass(/scrolled/);
+  await expect(inner).not.toHaveCSS('transition-property', /height/);
+  await page.evaluate(() => window.scrollTo(0, 900));
+  await expect(header).toHaveClass(/scrolled/);
+  expect((await inner.boundingBox())!.height).toBe(expected);
+  expect((await page.locator('.logo-mark').boundingBox())!.height).toBe(22);
 });
 
 // Tek font preload'u: Instrument Sans latin (ilk ekrandaki metnin tamami).
