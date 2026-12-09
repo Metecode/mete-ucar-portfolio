@@ -58,9 +58,13 @@ const tr = {
   // ---------- hakkimda ----------
   'about.title': 'Hakkımda',
   'about.p1':
-    "3 yıldır kurumsal ölçekte yazılım geliştiriyorum. Eylül 2023'ten beri 32Bit'te, Allianz Türkiye'nin bankasürans komisyon yönetimi ve acente kampanya platformları üzerinde çalışıyorum. Çalışma biçimim forward-deployed: müşterinin alanını ve iş kurallarını öğreniyor, ihtiyacı arayüzden servise kadar uçtan uca hayata geçiriyorum. Temiz, sürdürülebilir ve ekibin rahatça devralabileceği kod yazmaya odaklanıyorum.",
+    "3 yılı aşkın süredir kurumsal ölçekte yazılım geliştiriyorum. Eylül 2023'ten bu yana 32Bit bünyesinde, önce BAM projesinde, son bir yıldır ise Allianz Türkiye'nin bankasürans komisyon yönetimi ve acente kampanya platformlarında görev alıyorum.",
   'about.p2':
-    'Ekipte kurduğum React Hook Form + Zod form katmanı ortak standart hâline geldi; raporlama ve kampanya modüllerinin arkasındaki REST servislerini de Java ve Spring Boot ile yazıyorum. Beni motive eden şey, hatanın maliyetinin yüksek olduğu sistemlerde sade ve öngörülebilir çözümler kurabilmek.',
+    'Forward-deployed çalışma yaklaşımıyla müşterinin iş alanını ve iş kurallarını anlamaya, ihtiyaçları ekip arkadaşlarımla birlikte arayüzden servis katmanına kadar uçtan uca çözümlere dönüştürmeye odaklanıyorum.',
+  'about.p3':
+    'Frontend tarafında React Hook Form ve Zod ile ekip içi form standartlarının oluşturulmasına, backend tarafında ise Java ve Spring Boot ile raporlama ve kampanya modüllerine yönelik REST servislerinin geliştirilmesine katkı sağlıyorum.',
+  'about.p4':
+    'Temiz, sürdürülebilir ve ekip içinde kolayca devralınabilecek kod yazmayı önemsiyorum. Beni motive eden şey, hatanın maliyetinin yüksek olduğu sistemlerde ekip olarak sade, güvenilir ve öngörülebilir çözümler üretebilmek.',
   'about.facts.company.label': 'şirket',
   'about.facts.company.value': '32Bit · Eyl 2023 – günümüz',
   'about.facts.field.label': 'alan',
@@ -246,9 +250,13 @@ const en: Record<UIKey, string> = {
   // ---------- hakkimda ----------
   'about.title': 'About',
   'about.p1':
-    "I've been building enterprise-grade software for 3 years. Since September 2023 I've been at 32Bit, working on Allianz Turkey's bancassurance commission management and agent campaign platforms. I work in a forward-deployed way: I learn the client's domain and business rules, then deliver end to end, from the interface to the services behind it. I focus on clean, maintainable code a team can comfortably take over.",
+    "I've been building enterprise-grade software for over 3 years. Since September 2023 I've been at 32Bit, first on the BAM project and, for the past year, on Allianz Turkey's bancassurance commission management and agent campaign platforms.",
   'about.p2':
-    'The React Hook Form + Zod form layer I built became the team standard, and I write the REST services behind the reporting and campaign modules in Java and Spring Boot. What drives me is building simple, predictable solutions in systems where the cost of a mistake is high.',
+    "With a forward-deployed approach, I focus on understanding the client's domain and business rules, and on turning their needs, together with my teammates, into end-to-end solutions from the interface down to the service layer.",
+  'about.p3':
+    'On the frontend, I contribute to establishing the team\'s form standards with React Hook Form and Zod; on the backend, to building the REST services for the reporting and campaign modules with Java and Spring Boot.',
+  'about.p4':
+    'I care about writing clean, maintainable code that teammates can easily take over. What drives me is building simple, reliable and predictable solutions as a team in systems where the cost of a mistake is high.',
   'about.facts.company.label': 'company',
   'about.facts.company.value': '32Bit · Sep 2023 – present',
   'about.facts.field.label': 'field',
