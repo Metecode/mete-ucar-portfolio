@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sana bir mektup var</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070305">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sana bir mektup var">
+<meta property="og:description" content="Açmak için dokun">
+<meta property="og:url" content="https://meteucar.com/gul/">
+<meta property="og:image" content="https://meteucar.com/gul/onizleme.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+html,body{margin:0;height:100%;background:#070305;overflow:hidden;color:#eadfce;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0;background:radial-gradient(70% 45% at 50% 40%,#1d070d 0%,#0b0406 60%,#070305 100%);touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.line{position:absolute;left:24px;right:24px;text-align:center;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;transition:opacity 1s}
+#open{position:absolute;left:50%;top:calc((100% - var(--alt))*.47);width:min(84vw,360px);height:min(54vw,232px);transform:translate(-50%,-50%);background:none;border:0;cursor:pointer;border-radius:8px}
+#open:focus-visible,#ses:focus-visible,#sarki:focus-visible,#again:focus-visible{outline:2px solid #e2a6ae;outline-offset:6px}
+#hint{bottom:calc(var(--alt) + max(9vh,64px));font-size:18px;color:#c9b6a6}
+#stage{--alt:0px}#stage.sp{--alt:96px}#stage.sp canvas{height:calc(100% - 96px);-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
+#calar{position:absolute;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));width:min(calc(100vw - 24px),400px);height:80px;visibility:hidden}.sp #calar{visibility:visible}#calar iframe{display:block;border:0;border-radius:12px;color-scheme:normal}.sp #sarki{display:none}
+#ses{position:absolute;left:16px;top:max(16px,env(safe-area-inset-top));min-height:44px;padding:0 14px;background:none;border:0;color:#a8948a;font:16px Georgia,serif;cursor:pointer}
+#sarki{position:absolute;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));min-height:44px;display:flex;align-items:center;padding:0 16px;color:#f0909f;font:17px Georgia,serif;text-underline-offset:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 1.2s}
+#stage.sp #end{bottom:108px}#end{bottom:max(7.2vh,56px);font-size:20px;font-style:italic;opacity:0}
+#again{position:absolute;right:16px;top:max(16px,env(safe-area-inset-top));min-height:44px;padding:0 14px;background:none;border:0;color:#a8948a;font:16px Georgia,serif;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1s}
+</style></head><body>
+<div id="stage"><canvas id="gl"></canvas><canvas id="tx" aria-hidden="true"></canvas>
+<button id="open" aria-label="Mektubu aç"></button>
+<div class="line" id="hint">Mühre dokun</div><div class="line" id="end" aria-live="polite"></div>
+<button id="ses" aria-pressed="true">Ses açık</button><div id="calar"><div id="calar-ic"></div></div><a id="sarki" target="_blank" rel="noopener"></a><button id="again">Tekrar</button></div>
+<script>
+/* ---- Kişiselleştirme: sadece burayı değiştir ---- */
+const AYAR={
+  isim:"Biricik sevgilim Busem",            // zarfın üstünde yazar
+  mektup:["Biricik sevgilim Busem,","kalbimde açan","en güzel çiçek sensin."],
+  yaprakYazisi:"biricik sevgilim busem seni çok seviyorum ",
+  zarfYazisi:"sana yazdığım mektup ",
+  son:"Bu gül hiç solmayacak.",
+  muzik:"/gul/melodi.mp3",    // arka planda çalan müzik
+  spotify:"",   // parça kimliği yazılırsa mp3 yerine önce Spotify çalar
+  sarkiLinki:"https://open.spotify.com/track/3jB3vzH1WG6aiUiiLLGvly",
+  sarkiYazisi:"Bu şarkı da sana"
+};
+const $=i=>document.getElementById(i),cv=$('gl'),tx=$('tx'),c2=tx.getContext('2d');
+const gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+let seed=7;const R=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+/* harf atlası */
+const chars=[...new Set((AYAR.yaprakYazisi+AYAR.zarfYazisi+"♥").replace(/ /g,''))].slice(0,64);
+const at=document.createElement('canvas');at.width=at.height=512;{const a=at.getContext('2d');a.fillStyle='#fff';a.font='bold 58px Menlo,Consolas,"DejaVu Sans Mono",monospace';a.textAlign='center';a.textBaseline='middle';chars.forEach((c,i)=>a.fillText(c,(i%8)*64+32,(i>>3)*64+34));}
+const seq=s=>{const a=[...s.replace(/ /g,'')].map(c=>Math.max(0,chars.indexOf(c)));let i=0;return()=>a[i++%a.length]};
+/* şekiller */
+const EW=1.3,EH=.84,N=36,GA=2.39996;
+const src=[];{const g=seq(AYAR.zarfYazisi),d=.0128;
+ for(let y=EH/2;y>-EH/2;y-=d*1.15)for(let x=-EW/2;x<EW/2;x+=d)src.push([x,y,0,g()]);
+ for(let y=0;y<.5;y+=d*1.15)for(let x=-EW/2;x<EW/2;x+=d)if(Math.abs(x)<EW/2*(1-y/.5))src.push([x,y,1,g()]);
+ for(let y=0;y<.62;y+=d*1.15)for(let x=-.555;x<.555;x+=d)src.push([x,-y,2,g()]);}
+for(let i=src.length-1;i>0;i--){const j=R()*(i+1)|0;[src[i],src[j]]=[src[j],src[i]]}
+const tgt=[],mesh=[];{const g=seq(AYAR.yaprakYazisi);
+ for(let p=0;p<N;p++){const s=p/(N-1),nu=Math.round(24+30*s),nv=Math.round(15+17*s);
+  for(let j=0;j<nv;j++){const f=Math.sin(p*GA)>0?-1:1;for(let i=0;i<nu;i++)tgt.push([p,f*(-1+2*(i+.5)/nu),(j+.7)/nv,g()])}
+  const mu=14,mv=10;for(let j=0;j<mv;j++)for(let i=0;i<mu;i++){const q=(a,b)=>[p,-1+2*(i+a)/mu,(j+b)/mv];mesh.push(...q(0,0),...q(1,0),...q(1,1),...q(0,0),...q(1,1),...q(0,1))}}}
+const nH=Math.max(src.length,tgt.length),hero=new Float32Array(nH*9);
+for(let i=0;i<nH;i++){const a=src[i%src.length],b=tgt[i<tgt.length?i:(R()*tgt.length|0)];hero.set([...a,...b,i<src.length?R():-R()-.001],i*9)}
+const heart=[];for(let y=-.2;y<.2;y+=.0105)for(let x=-.2;x<.2;x+=.0095){const X=x/.125,Y=y/.125+.1,q=X*X+Y*Y-1;if(q*q*q-X*X*Y*Y*Y<0)heart.push(x,y,chars.length-1,R())}
+/* sap + yapraklar: x,y,z, ankraj x,y, büyüme anı, harf, parlaklık */
+const HY=.42,stemX=y=>.035*Math.sin((y+1.5)*1.6),stem=[];{const g=seq(AYAR.yaprakYazisi);
+ for(let y=-1.5;y<HY+.03;y+=.0135)for(let k=0;k<9;k++){const a=Math.PI*(k+.5)/9,r=.036+.008*ss(HY-.12,HY,y);stem.push(stemX(y)-r*Math.cos(a),y,r*Math.sin(a),stemX(y),y,(y+1.5)/2*.8,g(),.35+.6*Math.pow(Math.sin(a-.35)*.5+.5,2))}
+ const leaf=(ax,ay,dir,len,w,t,tilt)=>{const c=Math.cos(dir),n=Math.sin(dir);for(let v=0;v<1;v+=.0125/len)for(let u=-1;u<=1;u+=.0125/w){const W=w*Math.pow(Math.sin(Math.PI*Math.pow(v,.8)),.75)*(1+.05*Math.sin(v*60));if(Math.abs(u)*w>W)continue;const X=v*len,Y=u*w,vein=Math.abs(u)<.07||Math.abs(((v*7-Math.abs(u)*2.2)%1+1)%1-.5)<.09;
+  stem.push(ax+X*c-Y*n,ay+X*n+Y*c-.06*v*v,.06+tilt*Y+.05*Math.sin(v*3),ax,ay,t+v*.12,g(),(vein?.95:.5)+(u>0?.18:0)-.15*v)}};
+ const twig=(x0,y0,x1,y1,t)=>{for(let k=0;k<1;k+=.05)for(let q=-1;q<=1;q++)stem.push(x0+(x1-x0)*k,y0+(y1-y0)*k+q*.008,.04,x0,y0,t+k*.05,g(),.6)};
+ twig(stemX(-.2),-.2,-.24,-.27,.62);leaf(-.23,-.265,2.9,.36,.13,.68,.3);leaf(-.18,-.24,1.95,.26,.085,.7,.3);leaf(-.16,-.25,-1.95,.23,.08,.7,.3);
+ twig(stemX(-.52),-.52,.28,-.58,.66);leaf(.27,-.575,-.12,.36,.13,.72,-.3);leaf(.2,-.555,1.1,.26,.085,.74,-.3);leaf(.18,-.56,-1.2,.24,.08,.74,-.3);
+ for(let k=0;k<7;k++){const y=-1.2+k*.21,d=k%2?1:-1;for(let q=0;q<6;q++)stem.push(stemX(y)+d*(.036+q*.007),y+q*.004,.02,stemX(y),y,(y+1.5)/2*.8+.05,g(),.8)}}
+const fall=[];{const g=seq(AYAR.yaprakYazisi);for(let p=0;p<9;p++)for(let y=-1;y<=1;y+=.2)for(let x=-1;x<=1;x+=.17){const w=Math.sqrt(1-y*y)*(1+.22*y);if(Math.abs(x)<=w)fall.push(p,x,y,g())}}
+const amb=[];for(let i=0;i<150;i++)amb.push(R(),R(),R(),i<34?1:0);
+/* shader */
+const COM=`#version 300 es
+precision highp float;uniform float uT,uM,uB,uYaw,uPx,uFade;uniform vec2 uV;
+vec3 petal(float p,float u,float v,float B){float s=p/${(N-1).toFixed(1)},ph=p*${GA};
+ float b=smoothstep(0.,1.,clamp(B*1.7-(1.-s)*.7,0.,1.))*mix(.5,1.,s);
+ float vv=v*(1.-.24*abs(u*u*u))*(1.+.05*(1.-abs(u)));float len=mix(mix(.40,.52,s),mix(.36,.66,s),b)*(1.+.09*sin(p*5.3));
+ float r=mix(.012,.05,s),y=mix(.09,0.,s)*b,h=vv/8.;
+ for(int i=0;i<8;i++){float x=(float(i)+.5)*h;float tb=mix(.55,1.35,s)*(1.-1.75*x);
+  float to=mix(.12,1.22,s)+mix(-.45,1.05,s)*x*x+.12*sin(p*2.7)*s;float t=mix(tb,to,b);r+=sin(t)*len*h;y+=cos(t)*len*h;}
+ r=max(r,.004);float w=mix(.15,.42,s)*(.4+.6*smoothstep(0.,.7,vv));float A=min(w/(r+.05),1.45)*u;
+ y+=b*s*vv*vv*(.03*sin(u*6.+p*3.)-.07*u*u);r+=b*s*.03*vv*cos(u*5.+p*1.7);
+ return vec3(r*cos(ph+A),y,r*sin(ph+A));}
+mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1,0,0,0,c,s,0,-s,c);}mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0,-s,0,1,0,s,0,c);}
+vec3 head(vec3 q){q=rx(.52)*ry(uYaw)*q;return q+vec3(${stemX(HY).toFixed(4)},${HY},0.)+vec3(.012*sin(uT*.7),0,0)*0.;}
+vec4 proj(vec3 p,float bias){float w=1./(1.-p.z*.16);return vec4((p.xy*w+vec2(0.,.12))*uV,-p.z*.3-bias,1.);}
+`;
+const FRG=`#version 300 es
+precision mediump float;uniform sampler2D uA;in vec4 vC;flat in float vG;out vec4 o;
+void main(){if(vC.a<.01)discard;vec2 q=gl_PointCoord;float g=floor(vG+.5);float a=texture(uA,(vec2(mod(g,8.),floor(g/8.))+q)/8.).a;a=min(1.,a*1.35)*vC.a;if(a<.04)discard;o=vec4(vC.rgb*a,a);}`;
+const VH=COM+`layout(location=0)in vec4 a;layout(location=1)in vec4 b;layout(location=2)in float e;uniform float uFlap,uLet,uDrop;out vec4 vC;flat out float vG;
+void main(){float rnd=abs(e);vec2 p=a.xy;float z=0.,al=1.,sh=1.;vec3 col=vec3(.80,.74,.66);float topY=${(EH/2).toFixed(2)};float f=cos(uFlap*3.14159);float lb=uLet;
+ float grain=.72+.4*fract(sin(dot(a.xy,vec2(12.9,78.2)))*43758.5);
+ if(a.z<.5){float dx=abs(p.x)/${(EW/2).toFixed(3)};float cr=abs((topY-p.y)-(1.-dx)*.0-0.);float d1=abs((p.y+topY)-(1.-dx)*.46);sh=.62*grain;if(p.y<0.||true){sh*=mix(.35,1.,smoothstep(0.,.02,d1));sh*=(p.y+topY)<(1.-dx)*.46?1.08:.88;}
+  float flapY=.5*f;if(f>0.&&p.y>topY-(1.-dx)*flapY)al=0.;if(f>0.)sh*=mix(.45,1.,smoothstep(0.,.05,topY-(1.-dx)*flapY-p.y));p.y-=uDrop;}
+ else if(a.z<1.5){sh=(f>0.?.78:.42)*grain*(.75+.25*abs(f));float ly=topY-uDrop;vec2 q=vec2(p.x*(1.+.12*(1.-abs(f))),topY-p.y*f-uDrop);if(f<0.&&abs(q.x)<.56&&q.y<ly+lb)al=0.;p=q;}
+ else{float top=topY-uDrop+lb;p.y=top+p.y;col=vec3(.93,.87,.76);sh=.86+.1*grain;float ex=min(.555-abs(p.x),-a.y);if(abs(ex-.03)<.007)sh*=.72;if(p.y<topY-uDrop||lb<.01)al=0.;}
+ if(e<0.)al=0.;
+ vec3 P0=vec3(p,.02);
+ float s=b.x/${(N-1).toFixed(1)};vec3 q=petal(b.x,b.y,b.z,uB),qu=petal(b.x,b.y+.04,b.z,uB),qv=petal(b.x,b.y,b.z+.03,uB);
+ vec3 P1=head(q),n=normalize(cross(head(qu)-P1,head(qv)-P1)+1e-5);if(n.z<0.)n=-n;
+ float m=clamp(uM*1.45-rnd*.45,0.,1.);m=m*m*(3.-2.*m);float mid=sin(m*3.14159);
+ float an=rnd*40.+uT*1.3+m*5.;vec3 sw=vec3(cos(an)*(.12+.42*fract(rnd*17.)),.55*(fract(rnd*31.)-.45),sin(an)*.4);
+ vec3 P=mix(P0,P1,m)+sw*mid;
+ float li=max(dot(n,normalize(vec3(-.45,.75,.55))),0.),rim=pow(1.-abs(n.z),2.);
+ float ao=mix(.16,1.,smoothstep(.15,.95,b.z))*mix(.5,1.,s);float L=(.22+.95*li)*ao;
+ vec3 red=mix(vec3(.20,.0,.035),vec3(.90,.07,.20),clamp(L,0.,1.))+vec3(.55,.24,.28)*pow(li,5.)*ao*.6+vec3(.5,.06,.16)*rim*.35*ao+vec3(.35,.1,.13)*smoothstep(.93,1.,b.z)*ao;
+ vec3 env=col*sh;vec3 c=mix(env,red,smoothstep(.25,.95,m))+mid*vec3(.42,.12,.18);
+ float A=mix(al,1.,smoothstep(.02,.25,m));if(uM<=0.)A=al;A*=mix(1.,.75,mid);if(e<0.)A*=1.;
+ gl_Position=proj(P,.006);gl_PointSize=uPx*mix(.0205,mix(.0165,.0215,s),m)*(1.-.25*mid)/(1.-P.z*.16);vC=vec4(c,A);vG=m<.5?a.w:b.w;}`;
+const VM=COM+`layout(location=0)in vec3 a;out vec4 vC;void main(){float s=a.x/${(N-1).toFixed(1)};gl_Position=proj(head(petal(a.x,a.y,a.z,uB)),0.);vC=vec4(mix(vec3(.035,.004,.012),vec3(.17,.008,.035),smoothstep(.2,1.,a.z)*s),1.);}`;
+const FM=`#version 300 es
+precision mediump float;in vec4 vC;out vec4 o;void main(){o=vC;}`;
+const VS=COM+`layout(location=0)in vec3 a;layout(location=1)in vec2 b;layout(location=2)in vec3 c;uniform float uG;out vec4 vC;flat out float vG;
+void main(){float k=smoothstep(0.,.16,uG-c.x);vec3 P=mix(vec3(b,0.),a,k);float s2=sin(uYaw)*.35;P=vec3(P.x+P.z*s2,P.yz);P.z-=.03;gl_Position=proj(P,0.);gl_PointSize=uPx*.0195;vG=c.y;float l=c.z;vC=vec4(mix(vec3(.02,.09,.045),vec3(.22,.50,.27),l)+vec3(.10,.12,.05)*l*l,step(.01,k));}`;
+const VF=COM+`layout(location=0)in vec4 a;uniform float uAge;out vec4 vC;flat out float vG;float h(float n){return fract(sin(n*91.7)*4375.5);}
+void main(){float cyc=9.,q=uAge/cyc-a.x/9.;float n=floor(q),k=fract(q);float id=a.x+n*13.;float on=q<0.?0.:1.;
+ float an=id*2.4;float t=k*cyc,d=1.-exp(-t*.55);vec3 c=head(vec3(cos(an)*.5,.16,sin(an)*.5));
+ c.x+=cos(an)*.22*d+.13*sin(t*1.15+id)*d;c.y-=.022*t*t/(1.+.12*t)+.07*t*d;c.z+=.12;
+ float s=.06+.025*h(id+3.);vec3 l=vec3(a.y*s,a.z*s,.35*s*a.y*a.y);
+ l=ry(t*(.5+.6*h(id+1.))+id)*rx(.5+.9*sin(t*.8+id))*l;
+ gl_Position=proj(c+l,.02);gl_PointSize=uPx*.0195;vG=a.w;float li=.55+.45*sin(t*.9+id+a.y);
+ vC=vec4(mix(vec3(.55,.03,.12),vec3(1.,.17,.31),li*(.6+.4*a.z*a.z)),on*smoothstep(0.,.08,k)*(1.-smoothstep(.8,1.,k)));}`;
+const VQ=COM+`layout(location=0)in vec4 a;out vec4 vC;flat out float vG;uniform float uSp;uniform vec2 uE;out float vR;
+void main(){float t=uT*(.012+.03*a.z)*(a.w>.5?1.6:.5);vec2 p=vec2(a.x*2.-1.,1.15-2.3*fract(a.y+t));p.x+=.06*sin(uT*(.3+a.z)+a.x*30.);gl_Position=vec4(p,.9,1.);float tw=.55+.45*sin(uT*(.8+a.z*2.)+a.x*50.);
+ gl_PointSize=a.w>.5?uPx*(.05+.055*a.z):uPx*(.008+.01*a.z);vG=a.w;vR=uT*(.5+a.z)+a.x*9.;vC=a.w>.5?vec4(.62,.03,.11,(.25+.5*a.z)*uSp):vec4(.95,.82,.72,.55*tw);}`;
+const FQ=`#version 300 es
+precision mediump float;in vec4 vC;flat in float vG;in float vR;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float a;if(vG>.5){float c=cos(vR),s=sin(vR);q=mat2(c,s,-s,c)*q;q.y/=(.55+.3*sin(vR*.7));q.x*=1.+.45*q.y;a=smoothstep(.95,.35,length(q)*1.15);a*=.75+.35*q.x;}else a=smoothstep(1.,.1,length(q));a*=vC.a;o=vec4(vC.rgb*a,a);}`;
+const VE=COM+`layout(location=0)in vec4 a;uniform float uH;out vec4 vC;flat out float vG;void main(){float d=sign(a.x);float k=uH;vec2 p=a.xy;float an=-d*k*.55;p=mat2(cos(an),sin(an),-sin(an),cos(an))*p;p.x+=d*(.32*k);p.y+=.02-.9*k*k;float jag=k>0.?1.:1.;float h=1.-clamp(length((a.xy-vec2(-.045,.05))/.17),0.,1.);
+ gl_Position=proj(vec3(p,.06),.02);gl_PointSize=uPx*.0185;vG=a.z;vC=vec4(mix(vec3(.30,.01,.05),vec3(.86,.08,.19),h)*(.8+.4*a.w)+vec3(.5,.3,.3)*pow(h,4.),1.-smoothstep(.45,1.,k));}`;
+const prog=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a]=gl.getUniformLocation(p,a)}return{p,u}};
+const vao=(d,sz)=>{const v=gl.createVertexArray();gl.bindVertexArray(v);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);const st=sz.reduce((a,b)=>a+b);let o=0;sz.forEach((s,i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,s,gl.FLOAT,false,st*4,o*4);o+=s});return{v,n:d.length/st}};
+const O={hero:[prog(VH,FRG),vao(hero,[4,4,1])],mesh:[prog(VM,FM),vao(mesh,[3])],stem:[prog(VS,FRG),vao(stem,[3,2,3])],fall:[prog(VF,FRG),vao(fall,[4])],amb:[prog(VQ,FQ),vao(amb,[4])],heart:[prog(VE,FRG),vao(heart,[4])]};
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,at);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+let W,H,S,dpr,kalite=1;const size=()=>{dpr=Math.max(1,Math.min(devicePixelRatio||1,2.5)*kalite);W=innerWidth;const sp_=$('stage').classList.contains('sp');H=innerHeight-(sp_?96:0);S=Math.min((H-(sp_?40:76))/3.42,W/1.5);for(const c of[cv,tx]){c.width=W*dpr;c.height=H*dpr}};addEventListener('resize',size);size();
+let drag=0,vel=0;
+/* t: mühre dokunmadan önce <0; saniye */
+function draw(t,clock){
+ const h=ss(0,1.1,t),flap=ss(.7,1.7,t),let_=ss(1.5,2.6,t)*.62,drop=ss(.8,2.4,t)*.3,M=clamp((t-7.6)/3),B=ss(10.4,15,t),G=clamp((t-8)/2.6)*1.05,yaw=drag+.12*Math.sin(clock*.35)+(1-ss(10,16,t))*1.1;
+ gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const go=(k,mode,x={})=>{const[P,A]=O[k];gl.useProgram(P.p);const v={uT:clock,uM:M,uB:B,uYaw:yaw,uPx:S*dpr,...x};for(const n in v)if(P.u[n])gl.uniform1f(P.u[n],v[n]);if(P.u.uV)gl.uniform2f(P.u.uV,2*S/W,2*S/H);gl.bindVertexArray(A.v);gl.drawArrays(mode,0,A.n)};
+ gl.disable(gl.DEPTH_TEST);go('amb',gl.POINTS,{uSp:.35+.65*ss(0,3,t)});
+ if(M>=1){gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);go('mesh',gl.TRIANGLES)}
+ if(G>0)go('stem',gl.POINTS,{uG:G});
+ if(M<=0){gl.enable(gl.SCISSOR_TEST);gl.scissor((W/2-EW/2*S)*dpr,(H/2+(.12-EH/2-drop)*S)*dpr,EW*S*dpr,EH*S*dpr);gl.clear(gl.COLOR_BUFFER_BIT);gl.disable(gl.SCISSOR_TEST)}
+ go('hero',gl.POINTS,{uFlap:flap,uLet:let_,uDrop:drop});gl.disable(gl.DEPTH_TEST);
+ if(t>14)go('fall',gl.POINTS,{uAge:t-14});
+ if(h<1)go('heart',gl.POINTS,{uH:h});
+ c2.setTransform(dpr,0,0,dpr,0,0);c2.clearRect(0,0,W,H);
+ const na=1-ss(0,.6,t);if(AYAR.isim&&na>0){let f=S*.1;c2.font=`italic 600 ${f}px "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif`;f*=Math.min(1,S*1.02/c2.measureText(AYAR.isim).width);c2.globalAlpha=na;c2.textAlign='center';c2.font=`italic 600 ${f}px "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif`;c2.shadowColor='#120609';c2.shadowBlur=9*dpr;c2.fillStyle='#fff3df';for(let i=0;i<3;i++)c2.fillText(AYAR.isim,W/2,H/2+(.27-.12)*S+f*.35,S*1);c2.shadowBlur=0;c2.globalAlpha=1}
+ const a=1-ss(7.3,7.9,t);if(let_>0&&a>0){const y1=H/2-(EH/2-drop+.12)*S,lh=let_*S;c2.globalAlpha=a;c2.fillStyle='#e6dac3';const m=.045*S;if(lh>m)c2.fillRect(W/2-.51*S,y1-lh+m,1.02*S,lh-m)}
+ if(t>2.6&&a>0){let n=Math.floor((t-2.7)*17),fs=S*.071;c2.globalAlpha=a;c2.fillStyle='#3a1a1c';c2.font=`italic 600 ${fs}px "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif`;c2.textAlign='left';
+  const top=H/2-(EH/2-.3+.62+.12)*S;AYAR.mektup.forEach((l,i)=>{if(n<=0)return;const w=c2.measureText(l).width,k=Math.min(1,.98*S/w);c2.save();c2.translate(W/2-w*k/2,top+S*(.31+(i-(AYAR.mektup.length-1)/2)*.135)+fs*.3);c2.scale(k,k);c2.fillText(l.slice(0,n),0,0);c2.restore();n-=l.length+5});c2.globalAlpha=1}
+ $('end').style.opacity=t>15?1:0;const sl=AYAR.sarkiLinki&&t>17;$('sarki').style.opacity=sl?1:0;$('sarki').style.pointerEvents=sl?'auto':'none';$('sarki').tabIndex=sl?0:-1;$('again').style.opacity=t>16?1:0;$('again').style.pointerEvents=t>16?'auto':'none';
+}
+/* müzik: dokunuşla başlar */
+const ses={no:0,sev:1,on:true,ac:null,g:null,el:null,tm:0,
+ basla(){try{this.dur();const C=window.AudioContext||window.webkitAudioContext;
+   const c=this.ac=this.ac||new C();c.resume();
+   if(sp.c){if(sp.basladi)sp.c.seek(0);sp.calan=false;this.on?sp.c.play():0;this.bek=setTimeout(()=>{if(!sp.calan)this.yedek()},2800)}else this.yedek()}catch(e){}},
+ /* Spotify yoksa: mp3; o da çalmazsa kodla üretilen melodi */
+ async yedek(){const no=++this.no;try{if(!AYAR.muzik)return this.kutu();
+   const el=this.el;this.cal=true;el.currentTime=0;if(this.on)await el.play()}catch(e){if(no===this.no&&!sp.calan&&e.name!=='AbortError'){this.cal=false;this.kutu()}}},
+ kutu(){try{this.sev=1.6;const ac=this.ac;const g=this.g=ac.createGain();g.gain.value=this.on?1.6:0;
+   const dl=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain(),lp=ac.createBiquadFilter();dl.delayTime.value=.43;fb.gain.value=.38;wet.gain.value=.35;lp.type='lowpass';lp.frequency.value=2200;
+   const bus=ac.createGain();bus.connect(g);bus.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(wet);wet.connect(g);g.connect(ac.destination);
+   const T=ac.currentTime+.15,hz=m=>440*2**((m-69)/12),AK=[[50,57,62,66,69],[47,54,59,62,69],[43,50,59,62,66],[45,52,57,61,64]],EZ=[78,76,74,69,71,74,73,69,74,78,81,78,79,76,73,76];
+   const ton=(m,t,d,v,type)=>{const o=ac.createOscillator(),e=ac.createGain();o.type=type;o.frequency.value=hz(m);if(type==='sine'){e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.008);e.gain.exponentialRampToValueAtTime(.0004,t+d)}else{e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+d*.4);e.gain.linearRampToValueAtTime(0,t+d)}o.connect(e);e.connect(bus);o.start(t);o.stop(t+d+.05)};
+   let bar=0;const B=2.6,yaz=()=>{while(T+bar*B<ac.currentTime+6){const t=T+bar*B,k=AK[bar%4],guc=Math.min(1,.45+bar*.11);
+     [0,2,3,4,3,2].forEach((n,i)=>{ton(k[n]+12,t+i*B/6,1.9,.085*guc,'sine');ton(k[n]+24,t+i*B/6,.7,.018*guc,'sine')});
+     if(bar>=2){const z=(bar-2)*2%16;ton(EZ[z],t,2.4,.12*guc,'sine');ton(EZ[z+1],t+B/2,2.2,.10*guc,'sine')}
+     if(bar>=4)[0,1,2].forEach(n=>ton(k[n],t,B*1.25,.028,'triangle'));bar++}};
+   yaz();this.tm=setInterval(yaz,1500)}catch(e){}},
+ dur(){this.no++;this.cal=false;if(this.el)this.el.pause();clearInterval(this.tm);clearTimeout(this.bek);if(this.g){const g=this.g,k=this.src;g.gain.setTargetAtTime(0,this.ac.currentTime,.3);setTimeout(()=>{try{k&&k.stop()}catch(e){}g.disconnect()},1800);this.g=this.src=null}},
+ yaz(){$('ses').textContent=this.on?'Ses açık':'Ses kapalı';$('ses').setAttribute('aria-pressed',this.on)},
+ degis(){this.on=!this.on;this.yaz();if(sp.calan&&!this.on)return sp.c.pause();if(sp.c&&sp.basladi&&this.on)return sp.c.resume();if(this.cal)this.on?this.el.play().catch(()=>{}):this.el.pause();if(this.g)this.g.gain.setTargetAtTime(this.on?this.sev:0,this.ac.currentTime,.1)}};
+if(AYAR.muzik){ses.el=new Audio(AYAR.muzik);ses.el.loop=true;ses.el.preload='auto'}
+/* Spotify'ın resmî gömülü çalar'ı */
+const sp={c:null,calan:false,basladi:false};
+if(AYAR.spotify&&location.protocol.startsWith('http')){
+ window.onSpotifyIframeApiReady=A=>A.createController($('calar-ic'),{uri:'spotify:track:'+AYAR.spotify,width:'100%',height:80},c=>{
+  c.addListener('ready',()=>{if(sp.c)return;sp.c=c;$('stage').classList.add('sp');size()});
+  c.addListener('playback_update',e=>{const d=e.data,cal=!d.isPaused&&!d.isBuffering&&d.position>0;if(cal&&!sp.calan){sp.basladi=true;ses.dur();if(!ses.on){ses.on=true;ses.yaz()}}if(cal||d.isPaused)sp.calan=cal})});
+ const k=document.createElement('script');k.src='https://open.spotify.com/embed/iframe-api/v1';k.async=true;document.head.appendChild(k)}
+$('ses').onclick=()=>ses.degis();
+document.addEventListener('visibilitychange',()=>{if(ses.ac)document.hidden?ses.ac.suspend():ses.ac.resume();if(ses.cal)document.hidden?ses.el.pause():ses.on&&ses.el.play().catch(()=>{});});
+let t0=null,manual=false;$('end').textContent=AYAR.son;$('sarki').textContent=AYAR.sarkiYazisi;$('sarki').href=AYAR.sarkiLinki;
+const start=()=>{t0=performance.now();ses.basla();$('open').style.display='none';$('hint').style.opacity=0};
+$('open').onclick=start;$('again').onclick=()=>{ses.dur();if(sp.calan)sp.c.pause();sp.calan=false;t0=null;drag=0;$('open').style.display='';$('hint').style.opacity=1};
+let px=null;const st=$('stage');st.addEventListener('pointerdown',e=>px=e.clientX);addEventListener('pointermove',e=>{if(px!==null&&t0){vel=(e.clientX-px)*.008;drag+=vel;px=e.clientX}});addEventListener('pointerup',()=>px=null);addEventListener('pointercancel',()=>px=null);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.seek=(t,c=t+3)=>{manual=true;draw(t,c);gl.finish()};
+let on_=0,fs_=0,fn_=0;
+(function loop(n){const dt=n-on_;on_=n;if(dt>0&&dt<250){fs_+=dt;if(++fn_>=45){if(fs_/fn_>25&&kalite>.45){kalite*=.8;size()}fs_=fn_=0}}if(!manual){if(px===null){drag+=vel;vel*=.94}let t=t0===null?-1:(n-t0)/1000;if(calm&&t>7.6)t+=8;draw(t,n/1000)}requestAnimationFrame(loop)})(performance.now());
+window.info={parcacik:nH,yaprak:tgt.length,zarf:src.length,sap:stem.length/8};
+</script></body></html>
