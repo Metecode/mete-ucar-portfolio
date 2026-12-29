@@ -147,7 +147,7 @@ const tr = {
   // ---------- mesai disinda ----------
   'off.title': 'Mesai dışında',
   'off.intro': 'Ekrandan uzaklaştığımda vaktimi nasıl geçirdiğim',
-  'off.photo.fishing.alt': 'Gece balık tutarken',
+  'off.photo.fishing.alt': 'Deniz kıyısında tuttuğum balıkla',
   'off.photo.hiking.alt': 'Dağ yürüyüşünde',
   'off.photo.paddleboard.alt': 'Deniz üzerinde SUP yaparken',
   'off.photo.fishing.caption': 'Balıkçılık',
@@ -337,7 +337,7 @@ const en: Record<UIKey, string> = {
   // ---------- mesai disinda ----------
   'off.title': 'Off the clock',
   'off.intro': 'How I spend my time when I step away from the screen',
-  'off.photo.fishing.alt': 'Night fishing',
+  'off.photo.fishing.alt': 'Holding a fish I caught by the sea',
   'off.photo.hiking.alt': 'On a mountain hike',
   'off.photo.paddleboard.alt': 'Paddleboarding at sea',
   'off.photo.fishing.caption': 'Fishing & coastline',
